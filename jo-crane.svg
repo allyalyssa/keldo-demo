@@ -1,0 +1,24 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-labelledby="title desc">
+<title id="title">A paper crane from Jo</title>
+<desc id="desc">A blue origami crane and a reminder of the fictional story of Jo and Maya.</desc>
+<rect width="800" height="800" fill="#edf4fa"/>
+<g transform="translate(62 80) scale(1.12)">
+<polygon points="280,249 307,37 367,224 374,304" fill="#93c8ff"/>
+<polygon points="307,37 330,249 277,298" fill="#2457ed"/>
+<polygon points="368,262 552,147 393,310" fill="#061e64"/>
+<polygon points="224,300 325,205 392,311 252,350" fill="#1435a5"/>
+<polygon points="325,205 519,109 392,311" fill="#5688ff"/>
+<polygon points="325,205 392,311 350,278" fill="#194de1"/>
+<polygon points="259,341 186,148 152,146 224,354" fill="#133aab"/>
+<polygon points="186,148 241,289 224,354 164,161" fill="#477eff"/>
+<polygon points="152,146 61,217 186,148" fill="#0f286a"/>
+<polygon points="152,146 61,217 163,163" fill="#4c85ff"/>
+<polygon points="224,354 241,289 325,205 350,278" fill="#729aff"/>
+<polygon points="224,354 350,278 392,311" fill="#0e2778"/>
+<polygon points="241,289 280,249 224,354" fill="#93c8ff"/>
+</g>
+<g fill="#10223c" text-anchor="middle" font-family="Verdana, sans-serif">
+<text x="400" y="590" font-size="38" font-weight="bold">“You can keep this one.”</text>
+<text x="400" y="649" font-size="24">Jo, Chair 4</text>
+<text x="400" y="739" font-size="18" fill="#194de1">Keldo  /  A fictional moment from the demo</text>
+</g></svg>

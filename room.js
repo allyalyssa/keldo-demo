@@ -1,0 +1,533 @@
+const SED = ["", "Hard to rouse", "Responds to touch", "Responds to a loud voice", "Drowsy", "Awake"];
+const POOL = ["A.R.", "J.M.", "T.L.", "Jo", "D.P.", "M.O.", "R.C.", "E.W.", "N.B.", "L.V.", "K.H.", "G.F."];
+const START = [98, 88, 61, 18, 47, 34, 4, -6],
+  PEAK = [3, 4, 3, 3, 4, 3, 3, 4],
+  DISS = [55, 30, 72, 60, 40, 82, 50, 35];
+const COL = {
+  calm: "#456282",
+  watch: "#ffc561",
+  alert: "#f78166",
+  ready: "#79c0ff",
+  wait: "#21262d",
+  off: "#21262d",
+};
+const LABEL = {
+  off: "Cleaning",
+  wait: "Waiting",
+  alert: "Alert",
+  ready: "Review",
+  watch: "Watch",
+  calm: "Stable",
+};
+const CX = [130, 335, 540, 745],
+  CY = [175, 465],
+  STATION = { x: 868, y: 330 };
+let chairs,
+  t,
+  speed = 4,
+  run = false,
+  sel = 3,
+  tour = -1,
+  poolI = 8,
+  lastLog = -1,
+  capAt = 0,
+  cur = [],
+  nurseAt = -1,
+  roomSeen = false;
+const hm = (m) => {
+  const x = Math.round(630 + m),
+    h = Math.floor(x / 60) % 24,
+    mm = ((x % 60) + 60) % 60;
+  return `${h}:${String(mm).padStart(2, "0")}`;
+};
+const mk = (i, e) => ({
+  i,
+  init: POOL[i % POOL.length],
+  e,
+  peak: PEAK[i],
+  diss: DISS[i],
+  sb: 96 + (i % 3),
+  hb: 68 + i * 3,
+  hist: [],
+  log: [],
+  bp0: `${118 + i * 2}/${76 + i}`,
+  bp40: null,
+  ev: null,
+  min: 100,
+  deep: 5,
+  off: 0,
+  flags: {},
+});
+function note(c, txt, dm = 0, a = false) {
+  c.log.push({ m: t + dm, txt, a });
+}
+function seed(c) {
+  if (c.e > 0) note(c, "Dose given, watch window started", -c.e);
+  if (c.e >= 42) {
+    c.bp40 = `${124 + c.i}/${80 + (c.i % 4)}`;
+    note(c, `BP check entered: ${c.bp40}`, 40 - c.e);
+  }
+  if (c.e >= 120) note(c, "Two hours complete", 120 - c.e);
+}
+function shape(e) {
+  if (e <= 0) return 0;
+  if (e < 40) return Math.sin(((Math.PI / 2) * e) / 40);
+  return Math.max(0, 1 - ((e - 40) / 75) ** 1.3);
+}
+function vit(c, e, quiet) {
+  const f = shape(e),
+    n = Math.sin(e * 1.7 + c.i * 2.1),
+    n2 = Math.cos(e * 1.3 + c.i);
+  let spo2 = c.sb - 1.4 * f + n * 0.6,
+    hr = c.hb + 9 * f + n2 * 2,
+    sed = Math.round(5 - (5 - c.peak) * f),
+    diss = Math.max(0, c.diss * f + n * 4),
+    ev = c.ev;
+  if (ev && !ev.done && e >= ev.start) {
+    if (ev.ack == null) {
+      spo2 = c.sb - Math.min(9.5, (e - ev.start) * 3.5);
+      sed = Math.min(sed, 2);
+      hr += 6;
+    } else {
+      const k = Math.min(1, (e - ev.ack) / 4);
+      spo2 = (c.sb - Math.min(9.5, (ev.ack - ev.start) * 3.5)) * (1 - k) + (c.sb - 1) * k;
+      sed = k < 1 ? 3 : sed;
+      if (k >= 1 && !quiet) {
+        ev.done = true;
+        note(c, `Simulated signal recovered, SpO2 ${Math.round(spo2)}%`);
+      }
+    }
+  }
+  return {
+    spo2: Math.round(Math.min(100, spo2)),
+    hr: Math.round(hr),
+    sed: Math.max(1, Math.min(5, sed)),
+    diss: Math.round(Math.min(100, diss)),
+  };
+}
+function status(c, v) {
+  if (c.off) return "off";
+  if (c.e < 0) return "wait";
+  if (v.spo2 < 90 || v.sed <= 2) return "alert";
+  if (c.e >= 120 && v.sed === 5 && v.spo2 >= 94 && c.bp40) return "ready";
+  if (v.spo2 < 93 || v.sed === 3 || v.diss > 65 || v.hr > 110) return "watch";
+  return "calm";
+}
+function reset() {
+  t = 0;
+  nurseAt = -2;
+  sel = 3;
+  poolI = 8;
+  chairs = START.map((e, i) => mk(i, e));
+  chairs[3].ev = { start: 36, ack: null, done: false, scripted: true };
+  chairs.forEach((c) => {
+    for (let k = Math.max(-60, Math.floor(c.e) - 60); k < Math.floor(c.e); k++)
+      if (k >= 0) c.hist.push(vit(c, k, true).spo2);
+    for (let k = 0; k < c.e; k++) {
+      const v = vit(c, k, true);
+      c.min = Math.min(c.min, v.spo2);
+      c.deep = Math.min(c.deep, v.sed);
+    }
+    seed(c);
+  });
+  lastLog = -1;
+}
+function buildRoom() {
+  const sv = $("svgroom");
+  let h =
+    '<title>Simulated eight-chair room</title><rect x="10" y="10" width="1080" height="620" rx="14" fill="#10223c" stroke="#2a313a"/><rect x="40" y="10" width="760" height="10" rx="3" fill="#1f2a37"/>';
+  for (let x = 60; x < 1060; x += 80) h += `<line x1="${x}" y1="30" x2="${x}" y2="610" stroke="#142b48"/>`;
+  h +=
+    '<rect x="905" y="250" width="160" height="140" rx="10" fill="#142b48" stroke="#2a313a"/><rect x="925" y="268" width="120" height="44" rx="4" fill="#0d1117" stroke="#456282"/><text x="985" y="296" text-anchor="middle" font-size="17" fill="#58a6ff">Wall screen</text><text x="985" y="365" text-anchor="middle" font-size="17" fill="#aec6db">Nurse station</text>';
+  START.forEach((_, i) => {
+    const x = CX[i % 4],
+      y = CY[i < 4 ? 0 : 1],
+      up = i < 4,
+      dir = up ? 1 : -1;
+    h += `<g class="chair" id="ch${i}" data-i="${i}" tabindex="0" role="button" aria-pressed="false" aria-label="Chair ${i + 1}, simulated patient">
+ <rect id="gl${i}" x="${x - 92}" y="${y - 118}" width="184" height="236" rx="14" fill="none" stroke="#456282" stroke-width="2"/><polygon id="cn${i}" points="${x + 80},${y - dir * 68} ${x + 12},${y - dir * 58} ${x + 12},${y - dir * 30}" fill="rgba(88,166,255,.10)"/><rect x="${x - 50}" y="${up ? y - 95 : y + 45}" width="100" height="50" rx="16" fill="#2a3440"/><rect x="${x - 58}" y="${y - 48}" width="116" height="96" rx="14" fill="#3e5b76"/><rect x="${x - 44}" y="${up ? y + 48 : y - 98}" width="88" height="50" rx="12" fill="#2a3440"/><rect x="${x - 34}" y="${up ? y - 10 : y - 50}" width="68" height="60" rx="12" fill="#5681a4" id="bk${i}"/><ellipse cx="${x}" cy="${y - dir * 22}" rx="30" ry="16" fill="#7d8fa0"/><circle id="hd${i}" cx="${x}" cy="${y - dir * 44}" r="17" fill="#c9a48a" stroke="#0d1117" stroke-width="2"/><rect x="${x + 66}" y="${y - dir * 20 - 22}" width="58" height="44" rx="6" fill="#0d1117" stroke="#456282"/><text id="sp${i}" x="${x + 95}" y="${y - dir * 20 + 8}" text-anchor="middle" font-size="22" font-weight="600" fill="#eef6ff" font-family="Manrope">96</text><rect x="${x + 68}" y="${y - dir * 68 - 8}" width="24" height="16" rx="6" fill="#e2e8f0"/><circle cx="${x + 80}" cy="${y - dir * 68}" r="4" fill="#1e40af"/><rect id="dm${i}" x="${x - 50}" y="${up ? y - 112 : y + 106}" width="0" height="6" rx="3" fill="#a5a0ff"/><text x="${x - 82}" y="${up ? y - 126 : y + 142}" font-size="19" font-weight="600" fill="#eef6ff">Chair ${i + 1}</text><text id="st${i}" x="${x + 84}" y="${up ? y - 126 : y + 142}" text-anchor="end" font-size="15" fill="#aec6db">Stable</text></g>`;
+  });
+  h +=
+    '<g class="nurse" id="nurse" style="pointer-events:none;transform:translate(868px,320px)"><ellipse cx="0" cy="34" rx="24" ry="7" fill="rgba(0,0,0,.4)"/><ellipse cx="0" cy="14" rx="23" ry="17" fill="#58a6ff"/><circle cx="0" cy="-10" r="13" fill="#b88a6e" stroke="#0d1117" stroke-width="2"/><text x="0" y="60" text-anchor="middle" font-size="15" fill="#eef6ff">Nurse</text></g>';
+  sv.innerHTML = h;
+  sv.addEventListener("click", (e) => {
+    const g = e.target.closest(".chair");
+    if (g) {
+      sel = +g.dataset.i;
+      draw(true);
+    }
+  });
+  sv.addEventListener("keydown", (e) => {
+    const g = e.target.closest(".chair");
+    if (g && (e.key === "Enter" || e.key === " ")) {
+      e.preventDefault();
+      sel = +g.dataset.i;
+      draw(true);
+    }
+  });
+}
+function step(dt) {
+  t += dt;
+  chairs.forEach((c) => {
+    if (c.off) {
+      c.off -= dt;
+      if (c.off <= 0) {
+        Object.assign(c, mk(c.i, -8), {
+          init: POOL[poolI++ % POOL.length],
+          peak: 3 + Math.floor(Math.random() * 2),
+          diss: 30 + Math.floor(Math.random() * 50),
+        });
+        note(c, "New patient seated, waiting for dose");
+      }
+      return;
+    }
+    const b = c.e;
+    c.e += dt;
+    if (b < 0 && c.e >= 0) note(c, "Dose given, watch window started", -c.e);
+    if (b < 40 && c.e >= 40) note(c, "BP check due", 40 - c.e);
+    if (b < 42 && c.e >= 42 && !c.bp40) {
+      c.bp40 = `${124 + c.i}/${80 + (c.i % 4)}`;
+      note(c, `BP check entered by nurse: ${c.bp40}`, 42 - c.e);
+    }
+    if (b < 120 && c.e >= 120) note(c, "Two hours complete", 120 - c.e);
+    if (Math.floor(b) < Math.floor(c.e) && c.e >= 0) {
+      for (let minute = Math.max(0, Math.floor(b) + 1); minute <= Math.floor(c.e); minute++) {
+        const v = vit(c, minute, true);
+        c.hist.push(v.spo2);
+        if (c.hist.length > 60) c.hist.shift();
+        c.min = Math.min(c.min, v.spo2);
+        c.deep = Math.min(c.deep, v.sed);
+      }
+    }
+  });
+}
+function draw(force) {
+  $("clock").textContent = hm(t);
+  $("ptime").textContent = hm(t);
+  let alarmC = null;
+  cur = chairs.map((c) => {
+    const v = vit(c, c.e, false),
+      s = status(c, v);
+    if (c.e >= 0 && !c.off) {
+      c.min = Math.min(c.min, v.spo2);
+      c.deep = Math.min(c.deep, v.sed);
+    }
+    if (s === "alert" && !c.flags.alerted) {
+      c.flags.alerted = true;
+      note(c, `Simulated alert: SpO2 ${v.spo2}%, ${SED[v.sed].toLowerCase()}. Nurse paged.`, 0, true);
+    }
+    if (s !== "alert") c.flags.alerted = false;
+    if (s === "alert" && (!c.ev || c.ev.ack == null) && !alarmC) alarmC = c;
+    return { v, s };
+  });
+  chairs.forEach((c, i) => {
+    const { v, s } = cur[i],
+      y = CY[i < 4 ? 0 : 1],
+      dir = i < 4 ? 1 : -1,
+      live = !c.off && c.e >= 0,
+      gl = $("gl" + i);
+    gl.setAttribute("stroke", i === sel ? "#eef6ff" : COL[s]);
+    gl.setAttribute("stroke-width", i === sel || s === "alert" ? 3 : 2);
+    gl.setAttribute(
+      "fill",
+      s === "alert"
+        ? "rgba(247,129,102,.16)"
+        : s === "watch"
+          ? "rgba(210,153,34,.10)"
+          : s === "ready"
+            ? "rgba(121,192,255,.10)"
+            : "none",
+    );
+    $("cn" + i).setAttribute("fill", s === "alert" ? "rgba(247,129,102,.28)" : "rgba(88,166,255,.10)");
+    $("sp" + i).textContent = live ? v.spo2 : "–";
+    $("sp" + i).setAttribute("fill", s === "alert" ? "#f78166" : "#eef6ff");
+    $("st" + i).textContent = LABEL[s];
+    $("st" + i).setAttribute("fill", s === "calm" || s === "wait" || s === "off" ? "#aec6db" : COL[s]);
+    $("dm" + i).setAttribute("width", live ? v.diss : 0);
+    $("hd" + i).setAttribute("cy", y - dir * (44 - (live ? (5 - v.sed) * 3 : 0)));
+    $("hd" + i).setAttribute("opacity", c.off ? 0 : 1);
+    $("bk" + i).setAttribute("opacity", c.off ? 0 : 1);
+    $("ch" + i).setAttribute("aria-pressed", String(i === sel));
+    const mobile = $("mobile" + i);
+    const label = LABEL[s] + (live ? " " + v.spo2 + "%" : "");
+    $("ch" + i).setAttribute("aria-label", "Chair " + (i + 1) + ", " + label);
+    mobile.setAttribute("aria-pressed", String(i === sel));
+    mobile.dataset.alert = s === "alert";
+    mobile.lastChild.textContent = label;
+  });
+  $("nhot").hidden = !alarmC;
+  if (alarmC) {
+    if ($("nhot").dataset.i !== String(alarmC.i))
+      $("nhott").textContent = `Chair ${alarmC.i + 1}, ${alarmC.init}`;
+    $("nhots").textContent = `SpO2 ${cur[alarmC.i].v.spo2}%, ${SED[cur[alarmC.i].v.sed].toLowerCase()}`;
+    $("nhot").dataset.i = alarmC.i;
+  }
+  const w = [],
+    r = [];
+  cur.forEach((x, i) => {
+    if (x.s === "watch") w.push(i + 1);
+    if (x.s === "ready") r.push(i + 1);
+  });
+  $("nsumt").textContent = alarmC
+    ? "Other chairs"
+    : cur.some((x) => x.s === "alert")
+      ? "Alert acknowledged"
+      : w.length || r.length
+        ? "Chairs to look at"
+        : "All chairs calm";
+  $("nsums").textContent =
+    [w.length ? `Watch: chair ${w.join(", ")}` : "", r.length ? `Review: chair ${r.join(", ")}` : ""]
+      .filter(Boolean)
+      .join(". ") || "Nothing needs you right now.";
+  const busy = chairs.findIndex((c) => c.ev && c.ev.ack != null && !c.ev.done);
+  if (busy !== nurseAt) {
+    nurseAt = busy;
+    const n = $("nurse");
+    if (busy < 0) n.style.transform = `translate(${STATION.x}px,${STATION.y - 10}px)`;
+    else n.style.transform = `translate(${CX[busy % 4] - 75}px,${busy < 4 ? CY[0] + 105 : CY[1] - 110}px)`;
+  }
+  detail(force);
+}
+const CHK =
+    '<svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/>',
+  OK = '<path d="M4 7.2l2 2 4-4.4" fill="none" stroke="currentColor" stroke-width="1.6"/>';
+function detail(force) {
+  const c = chairs[sel],
+    x = cur[sel],
+    live = c.e >= 0 && !c.off;
+  $("dtitle").textContent = `Chair ${sel + 1}${c.off ? "" : ", " + c.init}`;
+  $("ddose").textContent = live ? hm(t - c.e) : "Not yet";
+  $("dend").textContent = live ? hm(t - c.e + 120) : "-";
+  $("dbp0").textContent = c.off ? "-" : c.bp0;
+  $("dbp40").textContent = (live && c.bp40) || (live ? `Due at ${hm(t - c.e + 40)}` : "-");
+  $("dmin").textContent = live ? c.min + "%" : "-";
+  $("dsed").textContent = live ? SED[c.deep] : "-";
+  const sv = $("spark"),
+    w = sv.clientWidth || 300,
+    h = 60,
+    d = c.hist.slice(-60);
+  if (live && d.length > 1) {
+    const y = (v) => h - 6 - ((Math.max(85, Math.min(100, v)) - 85) / 15) * (h - 12),
+      pts = d
+        .map((v, k) => `${((k / (d.length - 1)) * (w - 8) + 4).toFixed(1)},${y(v).toFixed(1)}`)
+        .join(" ");
+    sv.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    sv.innerHTML = `<line x1="0" x2="${w}" y1="${y(90)}" y2="${y(90)}" stroke="var(--accent)" stroke-dasharray="4 4"/><text x="${w - 6}" y="${y(90) - 4}" text-anchor="end" font-size="11" fill="var(--accent)">90%</text><polyline fill="none" stroke="var(--primary)" stroke-width="2" points="${pts}"/>`;
+  } else sv.innerHTML = "";
+  const key = sel + ":" + c.log.length;
+  if (force || key !== lastLog) {
+    lastLog = key;
+    const ul = $("log");
+    ul.innerHTML = "";
+    c.log
+      .slice()
+      .reverse()
+      .forEach((l) => {
+        const li = document.createElement("li"),
+          tm = document.createElement("time"),
+          sp = document.createElement("span");
+        tm.textContent = hm(l.m);
+        sp.textContent = l.txt;
+        if (l.a) sp.className = "a";
+        li.append(tm, sp);
+        ul.append(li);
+      });
+  }
+  const v = x.v,
+    checks = [
+      ["At least 2 hours since the dose", c.e >= 120],
+      ["Awake and responsive", v.sed === 5],
+      ["SpO2 at 94% or above", v.spo2 >= 94],
+      ["BP rechecked after the dose", !!c.bp40],
+      ["No open alerts", x.s !== "alert"],
+    ];
+  $("checks").innerHTML = checks
+    .map(([l, ok]) => {
+      const y = ok && live;
+      return `<li style="color:${y ? "var(--primary)" : "var(--mute)"}">${CHK}${y ? OK : ""}</svg><span style="color:var(--ink)">${l}</span></li>`;
+    })
+    .join("");
+  $("sign").disabled = x.s !== "ready" || (tour >= 0 && (tour !== 3 || sel !== 0 || !chairs[3].ev.done));
+}
+function setRun(r) {
+  run = !!r;
+  $("play").textContent = run ? "Pause" : "Play";
+  $("play").setAttribute("aria-pressed", String(run));
+}
+function showCap(s, btn) {
+  $("cap").hidden = false;
+  $("capt").textContent = s;
+  $("capn").hidden = !btn;
+}
+$("ack").onclick = () => {
+  const i = +$("nhot").dataset.i,
+    c = chairs[i];
+  if (!c) return;
+  if (!c.ev || c.ev.done) c.ev = { start: c.e - 2, ack: null, done: false };
+  if (c.ev.ack == null) {
+    c.ev.ack = c.e;
+    note(c, "Nurse acknowledged and went to the chair");
+  }
+  sel = i;
+  if (tour === 2) {
+    tour = 3;
+    showCap(
+      "Maya is at Chair 4. Read the alert and response in the draft. The next stop is a simulated review at Chair 1.",
+      false,
+    );
+    setRun(true);
+  } else setRun(true);
+  draw(true);
+};
+$("sign").onclick = () => {
+  const c = chairs[sel];
+  if ($("sign").disabled) return;
+  note(c, "Signed by nurse, patient discharged");
+  c.off = 8;
+  if (tour === 3) {
+    endTour();
+    showCap(
+      "Review complete. The nurse’s sign-off is now in the log. Replay the tour or explore another chair.",
+      true,
+    );
+    setRun(false);
+  }
+  draw(true);
+};
+$("copy").onclick = async () => {
+  const c = chairs[sel],
+    txt = [
+      `Chair ${sel + 1} ${c.init} (simulated)`,
+      `Dose ${c.e < 0 ? "pending" : hm(c.log.find((x) => x.txt.startsWith("Dose given"))?.m ?? t - c.e)}; BP before ${c.bp0}; BP after ${c.bp40 || "pending"}; lowest SpO2 ${c.e < 0 ? "pending" : c.min + "%"}`,
+      ...c.log.map((l) => `${hm(l.m)} ${l.txt}`),
+    ].join("\n");
+  try {
+    await navigator.clipboard.writeText(txt);
+    $("copy").textContent = "Copied";
+  } catch {
+    $("copy").textContent = "Copy blocked";
+  }
+  setTimeout(() => ($("copy").textContent = "Copy record"), 1500);
+};
+$("dip").onclick = () => {
+  const c = chairs[sel];
+  if (c.ev && !c.ev.done && c.e >= c.ev.start) {
+    showCap(
+      "This chair already has an event in progress. Acknowledge the alert or wait for the scripted recovery.",
+      true,
+    );
+    return;
+  }
+  if (c.off || c.e < 0 || c.e > 110) {
+    showCap("Pick an active chair within 110 minutes of its dose.", true);
+    return;
+  }
+  $("cap").hidden = true;
+  c.ev = { start: Math.max(0, c.e - 2.25), ack: null, done: false, scripted: true };
+  setRun(true);
+  draw(true);
+  $("nhot").scrollIntoView({ block: "center" });
+};
+$("play").onclick = () => setRun(!run);
+document.querySelectorAll("[data-sp]").forEach(
+  (b) =>
+    (b.onclick = () => {
+      speed = +b.dataset.sp;
+      document.querySelectorAll("[data-sp]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    }),
+);
+function endTour() {
+  tour = -1;
+  $("tour").textContent = "Play the guided tour";
+  $("dip").disabled = false;
+  $("play").disabled = false;
+  document.querySelectorAll("[data-sp]").forEach((x) => (x.disabled = false));
+}
+$("reset").onclick = () => {
+  endTour();
+  $("cap").hidden = true;
+  reset();
+  setRun(false);
+  draw(true);
+};
+$("capn").onclick = () => {
+  $("cap").hidden = true;
+};
+$("tour").onclick = () => {
+  if (tour >= 0) {
+    endTour();
+    setRun(false);
+    $("cap").hidden = true;
+    draw(true);
+    return;
+  }
+  reset();
+  tour = 0;
+  sel = 3;
+  speed = 1;
+  $("tour").textContent = "Exit tour";
+  $("dip").disabled = true;
+  document.querySelectorAll("[data-sp]").forEach((x) => {
+    x.setAttribute("aria-pressed", x.dataset.sp === "1");
+    x.disabled = true;
+  });
+  setRun(true);
+  draw(true);
+  showCap(
+    "It’s 10:30. Look at Chair 4. Each number is a simulated fingertip oxygen reading. The purple bars are fictional dissociation estimates.",
+    false,
+  );
+  $("cap").scrollIntoView({ block: "start" });
+};
+function advanceTour() {
+  if (tour === 0 && t >= 5) {
+    tour = 1;
+    sel = 3;
+    showCap("Jo is in Chair 4. Watch her alert reach Maya’s phone as both simulated readings change.", false);
+  }
+  if (tour === 1 && t >= 20) {
+    tour = 2;
+    sel = 3;
+    setRun(false);
+    $("play").disabled = true;
+    showCap("Chair 4 needs a check. Acknowledge the alert on Maya’s phone to continue.", false);
+    $("nhot").scrollIntoView({ block: "center" });
+  }
+  if (tour === 3 && chairs[3].ev.done && cur[0].s === "ready") {
+    sel = 0;
+    setRun(false);
+    $("play").disabled = true;
+    draw(true);
+    showCap(
+      "Chair 1 has reached two hours. In this example, a clinician has assessed the patient. Select “Simulate sign-off” to finish.",
+      false,
+    );
+    $("sign").scrollIntoView({ block: "center" });
+  }
+}
+START.forEach((_, i) => {
+  const button = document.createElement("button");
+  button.id = "mobile" + i;
+  button.append("Chair " + (i + 1), document.createElement("span"));
+  button.onclick = () => {
+    sel = i;
+    draw(true);
+  };
+  $("chairList").append(button);
+});
+reset();
+buildRoom();
+setRun(false);
+draw(true);
+new ResizeObserver(() => detail(false)).observe($("spark"));
+new IntersectionObserver(([entry]) => (roomSeen = entry.isIntersecting)).observe($("demo"));
+setInterval(() => {
+  if (!roomSeen || document.hidden || !run) return;
+  // Compress uneventful time so the tour always stops on the alert itself.
+  const dt = tour === 1 ? Math.min(0.55, 20 - t) : speed * 0.25;
+  step(dt);
+  if (tour === 1 && t >= 18 && t < 20) step(20 - t);
+
+  draw(false);
+  if (tour >= 0) advanceTour();
+}, 250);
