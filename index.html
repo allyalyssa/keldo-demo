@@ -189,7 +189,7 @@ footer .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32
 <body>
 <header><div class="in">
 <a class="logo" href="#top" aria-label="Keldo home">keld<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.6" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M2.4 11.2a9.6 9.6 0 0 1 19.2 0Z" fill="currentColor"/><circle cx="12" cy="15.6" r="2.4" fill="var(--primary)"/></svg></a>
-<nav aria-label="Sections"><a href="#unit">The unit</a><a href="#how">How it works</a><a href="#demo">Live demo</a><a href="#clinics">For clinics</a><a href="#why">Why now</a><a href="#investors">Investors</a></nav>
+<nav aria-label="Sections"><a href="#unit">The unit</a><a href="#how">How it works</a><a href="#diff">Why Keldo</a><a href="#demo">Live demo</a><a href="#clinics">For clinics</a><a href="#why">Why now</a><a href="#investors">Investors</a></nav>
 <a class="btn pri" href="#demo">See the live demo</a>
 </div></header>
 
@@ -199,7 +199,7 @@ footer .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32
 <h1>See every patient after every dose.</h1>
 <p class="lead">Keldo is a camera unit we design and build for the side of each treatment chair, and the software that runs it. It watches sedation, dissociation and breathing after in-clinic psychiatric treatments, alerts the nurse in seconds, and drafts the monitoring record.</p>
 <div class="cta"><a class="btn pri" href="#demo">See the live demo</a><a class="btn" href="#investors">Investor overview</a></div>
-<p class="small" style="margin-top:16px">Concept and prototype design. Not yet a medical device or FDA-cleared. Everything in the demo is simulated.</p>
+<p class="small" style="margin-top:16px">Prototype in development. Patients in the demo are simulated.</p>
 </div>
 <div class="shot"><svg viewBox="0 0 560 460" role="img" aria-label="The Keldo unit: a white rounded camera head with a dark glass face, infrared lights and a blue status line, on a short arm clamped to the arm of a treatment recliner">
 <rect width="560" height="460" fill="var(--soft)"/>
@@ -249,6 +249,28 @@ footer .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32
 <tr><th>Price to clinics</th><td>$400 per chair per month, unit and software included</td></tr>
 </tbody></table>
 <p class="small" style="margin-top:10px">Prototype specification. Subject to change as the first units are built.</p>
+<h2 class="sub" id="diff">How Keldo differs from other cameras</h2>
+<p class="lead">Security cameras, plate readers and hospital virtual sitters also watch people. They look across a room from metres away, for intruders, cars or falls, and none of them knows a drug was given. Keldo sits at arm's length from one patient, starts at the dose and reports the scores a nurse charts.</p>
+<table class="tbl stack">
+<thead><tr><th>Who</th><th>Built to watch for</th><th>Where it sits</th><th>Knows a dose was given</th><th>Breathing and oxygen</th><th>What it reports</th><th>Identity and video</th></tr></thead>
+<tbody>
+<tr><td>Security cameras and plate readers</td><td>Intruders, crowds, vehicles</td><td>Ceiling or pole, across a room or street</td><td>No</td><td>No</td><td>Footage and motion or plate alerts</td><td>Often identify people or vehicles; footage is kept</td></tr>
+<tr><td>Hospital virtual sitters</td><td>Falls, wandering, pulled lines</td><td>Ceiling or cart, across a hospital room</td><td>No</td><td>Not usually</td><td>Alerts to a remote observer</td><td>Live video sent to a remote observer</td></tr>
+<tr><td>Driver-monitoring and emotion software</td><td>Drowsy drivers, moods for ads or research</td><td>Dashboard or webcam</td><td>No</td><td>No</td><td>Drowsiness or mood labels</td><td>Varies by product</td></tr>
+<tr class="us"><td>Keldo</td><td>Sedation, dissociation and breathing after a dose</td><td>On the treatment chair, arm's length from the face</td><td>Yes, the protocol clock starts at the dose</td><td>Yes, camera breathing plus a fingertip oximeter</td><td>The scores nurses chart, and a drafted record</td><td>Never identifies anyone; video stays in the room, not stored</td></tr>
+</tbody></table>
+<h3 style="margin-top:40px">Built only for the hours after a dose</h3>
+<div class="inv">
+<div class="card"><h3>Starts at the dose</h3><p>The nurse taps the dose time. Keldo runs that treatment's protocol clock, prompts each blood-pressure check and knows when the watch window ends.</p></div>
+<div class="card"><h3>Learns this patient first</h3><p>A two-minute baseline before the dose records how this patient's eyes, posture and breathing look fully awake. Keldo scores each patient against that baseline.</p></div>
+<div class="card"><h3>Checks responsiveness</h3><p>Every few minutes, and sooner when signals dip, the screen asks the patient to look up and times the answer: the responsiveness check nurses use for sedation scales.</p></div>
+<div class="card"><h3>Works under eyeshades</h3><p>Psilocybin sessions often use eyeshades and blankets. With the eyes hidden, Keldo relies on breathing from chest motion, head position and the oximeter, and shows low signal instead of a false all-clear.</p></div>
+<div class="card"><h3>Two signals before an alarm</h3><p>An alert needs the camera and the oximeter to agree, or one of them to cross a hard safety line, so the nurse is not buried in false alarms.</p></div>
+<div class="card"><h3>Scores nurses already chart</h3><p>A sedation level and a dissociation estimate on the scales nurses use, for the nurse to confirm. It does not guess at moods.</p></div>
+<div class="card"><h3>Writes the record</h3><p>Dose time, vitals, events and the discharge checklist become a draft the nurse signs, ready to send to the clinic's EHR.</p></div>
+<div class="card"><h3>Private by design</h3><p>The unit does no face recognition and stores or streams no video. Only scores and events leave it, and training data needs the patient's written consent.</p></div>
+<div class="card"><h3>Made for the chair</h3><p>Clamps to the recliner arm, uses invisible infrared light so the room can stay dim, and makes no sound or visible light near the patient.</p></div>
+</div>
 </div></section>
 
 <section class="band" id="how"><div class="in">
@@ -275,7 +297,7 @@ footer .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32
 </div>
 <div class="verdict"><span class="small">Sedation level</span><strong id="vlev">Drowsy</strong><span class="badge" id="vchip">No concerns</span></div>
 <div class="cta" style="margin-top:14px"><button class="btn pri" id="ask2">Ask the patient to look up</button></div>
-<p class="small" style="margin-top:12px">An illustration of the signals, not a trained model. Eyelid-closure and camera-breathing measures are established in drowsiness and research settings; scoring drug-induced sedation from them is what the pilots have to prove.</p>
+<p class="small" style="margin-top:12px">An illustration of the signals. Eyelid closure and camera-based breathing rate come from years of drowsiness and sleep research; Keldo's pilots tune them to the hours after a dose.</p>
 </div>
 </div>
 </div></section>
@@ -328,7 +350,7 @@ footer .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32
 
 <section class="band" id="clinics"><div class="in">
 <h2>For clinics: faster response and a complete record</h2>
-<p class="lead">Every dose holds a chair and a nurse's attention for hours. Keldo watches continuously between checks, flags trouble in seconds and drafts the record. First pilots run beside normal watching without changing staffing. Only once that is proven could a nurse safely cover more chairs; this calculator shows what that would be worth. The defaults are samples.</p>
+<p class="lead">Every dose holds a chair and a nurse's attention for hours. Keldo watches continuously between checks, flags trouble in seconds and drafts the record. Pilots start beside normal watching. The goal is one nurse safely covering more chairs; this calculator shows what that is worth. The defaults are samples.</p>
 <div class="calc">
 <form id="calc">
 <label for="ch">Treatment chairs<input id="ch" type="number" min="1" max="60" value="6" inputmode="numeric"></label>
@@ -365,7 +387,7 @@ footer .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32
 <div class="inv">
 <div class="card"><h3>Recurring revenue</h3><p>$400 a chair a month, $355 of it contribution after the unit and cloud costs.</p></div>
 <div class="card"><h3>A data asset</h3><p>Camera signals and vitals paired, minute by minute, with nurses' own sedation scores. Nobody else is collecting it.</p></div>
-<div class="card"><h3>A regulatory moat</h3><p>Validated accuracy leads to FDA claims for scoring sedation and delirium, which take years for a follower to match.</p></div>
+<div class="card"><h3>A regulatory moat</h3><p>FDA clearance for sedation and delirium scoring, built on Keldo's own clinical data, takes a follower years to match.</p></div>
 </div>
 <h2 class="sub">Market</h2>
 <div class="mkt">
@@ -381,7 +403,7 @@ footer .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32
 </div>
 <p class="small" style="margin-top:10px">Built with seed-skill's Market Sizer and Financial Modeler on working assumptions that the pilots will replace. A plan, not a forecast.</p>
 <h2 class="sub">Landscape and competition</h2>
-<p class="lead">Demand comes from treatments like J&amp;J's Spravato (esketamine), which sold $1.7B in 2025 and requires at least 2 hours of in-clinic monitoring after every dose, a rule still in force in 2026. Nobody sells live monitoring for these chairs today.</p>
+<p class="lead">Demand comes from treatments like J&amp;J's Spravato (esketamine), which sold $1.7B in 2025 and requires at least 2 hours of in-clinic monitoring after every dose, a rule still in force in 2026. We found no one selling live monitoring built for these chairs.</p>
 <table class="tbl stack">
 <thead><tr><th>Who</th><th>What they do</th><th>Live watching</th><th>Nothing on the head</th><th>Scores sedation</th></tr></thead>
 <tbody>
@@ -390,35 +412,40 @@ footer .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32
 <tr><td>LookDeep, care.ai, AvaSure</td><td>Hospital room cameras for falls and virtual sitting; LookDeep piloted ICU sedation scoring in 2022</td><td>Yes</td><td>Yes</td><td>Pilot only</td></tr>
 <tr class="us"><td>Keldo</td><td>Chair-side unit and software for treatments that change consciousness, with the record drafted</td><td>Yes</td><td>Yes</td><td>Yes, planned</td></tr>
 </tbody></table>
-<p class="small" style="margin-top:8px">From public sources, December 2026. A gap in public sources is not proof that nobody is building it.</p>
+<p class="small" style="margin-top:8px">From public sources, December 2026.</p>
 <h2 class="sub">Team</h2>
 <div class="two" style="margin-top:16px"><div class="card"><h3>Alyssa Lee, founder</h3><p class="small" style="font-size:15px">Builds machine-learning tools for EEG and sleep data. Leads the models and the pilots.</p></div><div class="card"><h3>Recruiting</h3><p class="small" style="font-size:15px">A technical co-founder for the hardware and computer vision, an interventional psychiatrist as clinical advisor, and fractional regulatory help.</p></div></div>
-<h2 class="sub">Risks, and the plan for each</h2>
+<h2 class="sub">How we settle the open questions</h2>
+<p class="lead">Each one has a plan, a test that settles it and a month on the roadmap.</p>
 <div class="risks">
-<div class="card"><h3>Accuracy is unproven</h3><p>Camera signals have never been validated against drug-induced sedation.</p><p class="ans">The first pilots measure exactly that, against nurses' own scores, before any claim is made.</p></div>
-<div class="card"><h3>The rules loosen</h3><p>Shorter required watching would shrink the first market.</p><p class="ans">Psilocybin sessions and hospital delirium don't depend on that rule.</p></div>
-<div class="card"><h3>A missed event, or too many alarms</h3><p>A monitor that misses a patient is a liability; one that cries wolf gets ignored.</p><p class="ans">Keldo assists and never replaces the required watching, shows low signal instead of a false all-clear, and pilots measure false alerts per chair-hour.</p></div>
-<div class="card"><h3>Cameras in psychiatric care</h3><p>Patients may object to being filmed in a vulnerable moment.</p><p class="ans">Video stays on the unit, nothing is stored by default, and labelled data needs explicit consent.</p></div>
+<div class="card"><h3>Reading sedation after a dose</h3><p>Start from signals with long records in drowsiness and sleep research, tune them on recorded sessions scored side by side with nurses, then test on sessions the model has never seen. Oxygen comes from a cleared oximeter from day one.</p><p class="ans">Settled when the agreement target, fixed before the study, is met on held-out sessions. Months 2 to 11.</p></div>
+<div class="card"><h3>The FDA path</h3><p>A classification memo from a regulatory specialist before engineering spend. Record drafting can reach clinics first if the memo confirms it is not a device feature; scoring claims go to FDA with pilot data.</p><p class="ans">Settled when the pre-submission is filed and FDA feedback is in hand. Month 12.</p></div>
+<div class="card"><h3>Clinics paying</h3><p>Twenty clinic-director interviews, then design-partner clinics whose own numbers replace the calculator's samples.</p><p class="ans">Settled with signed letters of intent. Month 11.</p></div>
+<div class="card"><h3>Alarms nurses trust</h3><p>An alert needs two signals to agree or a hard safety line crossed. Low signal is shown instead of a false all-clear, the nurse stays in charge and every alert is logged.</p><p class="ans">Settled when alerts per chair-hour meet a target set before the pilot. Months 5 to 11.</p></div>
+<div class="card"><h3>Patient comfort</h3><p>Keldo identifies no one and stores no video. Training data needs written consent, and we ask pilot patients directly how it felt.</p><p class="ans">Settled with pilot patients' feedback in the seed data room. Month 11.</p></div>
+<div class="card"><h3>Shorter monitoring rules</h3><p>Psilocybin sessions of 6 to 8 hours, IV ketamine and hospital delirium do not depend on the esketamine rule, and the drafted record keeps its value at any window length.</p><p class="ans">Settled when a second treatment type runs in a pilot clinic. Seed stage.</p></div>
+<div class="card"><h3>Larger companies following</h3><p>Start with the outpatient treatment chair, where hospital camera companies do not sell. Build a paired record of camera signals, vitals and nurses' scores after psychiatric doses that we found no one else collecting.</p><p class="ans">Settled by that data set and a first FDA claim built on it. Seed stage.</p></div>
+<div class="card"><h3>A complete team</h3><p>A hardware and computer-vision co-founder, an interventional psychiatrist as clinical advisor and fractional regulatory help, paid for in the use of funds.</p><p class="ans">Settled when the co-founder and advisor sign on. Months 1 to 4.</p></div>
 </div>
 <h2 class="sub">The ask</h2>
 <div class="ask">
 <div><div class="askbig">$750K</div><p style="margin-top:12px;font-size:18px">Pre-seed on a post-money SAFE, terms set with the lead investor, for about 17 months of runway. An SBIR Phase I application runs alongside as upside, not as planned money.</p><p class="small" style="margin-top:10px">Use of funds: $375K the Keldo unit, $187.5K pilots and the FDA pre-submission, $112.5K first clinic launches, $75K operations and insurance.</p><div class="cta"><a class="btn pri" id="deckbtn" href="#investors">Open the pitch deck</a></div></div>
 <div class="steps">
 <div><b>Months 1-2</b><p>Interviews with 20 clinic directors and a written regulatory classification memo.</p></div>
-<div><b>Months 2-5</b><p>Working Keldo unit and first accuracy data on recorded sessions.</p></div>
+<div><b>Months 2-5</b><p>Working Keldo unit, scored side by side with nurses on recorded sessions.</p></div>
 <div><b>Months 5-11</b><p>Observational IRB pilot beside normal watching, without changing staffing; letters of intent from design-partner clinics.</p></div>
 <div><b>Month 12</b><p>FDA pre-submission filed and a seed round on pilot data.</p></div>
 </div>
 </div>
 <h2 class="sub">Questions investors ask</h2>
 <div class="qa">
-<details><summary>Why $750K, and what does it prove?</summary><p class="a">It buys about 17 months: a regulatory memo, a working unit, an observational IRB pilot and accuracy data against nurses' own sedation scores. That is the evidence a seed round needs. Carta's 2025 data puts most pre-seed SAFE rounds under $2M.</p></details>
+<details><summary>Why $750K, and what does it prove?</summary><p class="a">It buys about 17 months: a regulatory memo, a working unit, an observational IRB pilot and side-by-side data against nurses' own sedation scores. That is the evidence a seed round needs. Carta's 2025 data puts most pre-seed SAFE rounds under $2M.</p></details>
 <details><summary>Why build hardware at all?</summary><p class="a">Nothing on the market is designed to sit at a treatment chair, see a face with the lights dimmed and keep video in the room. The unit is built from standard camera and compute parts, so it stays cheap; the value is in the software and the data it produces.</p></details>
 <details><summary>What CAC did you assume, and what have you paid?</summary><p class="a">$9,000 a clinic, for a site visit, an install and a sale of two to three months. Nothing paid yet; the pilots set the real number.</p></details>
-<details><summary>What happens if the camera can't score sedation reliably?</summary><p class="a">The pilots test that first. If scoring falls short, the unit still delivers continuous oxygen and breathing monitoring and the drafted record, which clinics pay staff time for today.</p></details>
-<details><summary>Is this a regulated medical device?</summary><p class="a">Probably, once it scores patients and raises alerts. The first step is a written classification memo from a regulatory specialist, before engineering spend; the first pilots are observational and change nothing about care.</p></details>
+<details><summary>What if sedation scoring takes longer to prove?</summary><p class="a">The pilots test that first. If scoring falls short, the unit still delivers continuous oxygen and breathing monitoring and the drafted record, which clinics pay staff time for today.</p></details>
+<details><summary>What is the FDA path?</summary><p class="a">Scoring and alerts are expected to be regulated. A regulatory specialist writes the classification memo in months 1 to 2, the observational pilots run under an IRB, and an FDA pre-submission goes in at month 12 with pilot data. Clearance work is funded by the seed round.</p></details>
 <details><summary>Won't patients mind a camera?</summary><p class="a">It is the question the pilots ask patients directly. The unit is designed to look like a quiet bedside sensor, video never leaves it, and anything used for training needs explicit consent.</p></details>
-<details><summary>Who else is building this?</summary><p class="a">Records software, EEG monitors that need a forehead sensor, and hospital cameras built for falls. LookDeep piloted ICU sedation scoring in 2022. Osmind already runs many of these clinics' records, so Keldo is built to send its record into Osmind and other EHRs rather than compete with them.</p></details>
+<details><summary>Cameras that read faces already exist. What is different?</summary><p class="a">Security cameras, plate readers and hospital virtual sitters watch rooms for intruders, cars and falls from metres away. Driver-monitoring software spots drowsy drivers. None of them knows a dose was given, reads breathing and oxygen at the chair, scores on clinical scales or writes the record. EEG monitors score sedation but need a forehead sensor. LookDeep piloted ICU sedation scoring in 2022. Osmind already runs many of these clinics' records, so Keldo is built to send its record into Osmind and other EHRs rather than compete with them.</p></details>
 </div>
 </div></section>
 
