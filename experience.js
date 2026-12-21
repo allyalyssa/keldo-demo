@@ -18,48 +18,91 @@
   const story = [
     [$("chapter").textContent, $("bodycopy").textContent, $("context").textContent, $("next").textContent],
     [
-      "A change at Chair 4.",
-      "Jo’s head dips. The separate fingertip sensor shows oxygen saturation falling. Maya’s phone flags both changes together.",
-      "Try the nurse’s part. Acknowledge the alert so the team knows who’s going.",
+      "What changed in Chair 4?",
+      "Jo’s head dips. A minute later, her fingertip reading falls from 96% to 89%. Both changes appear in one alert.",
+      "Rewind the last two minutes, or let the team know you’re going to Jo.",
       "Acknowledge & go to Jo",
     ],
     [
-      "Maya is with Jo.",
-      "She checks on Jo. In the background, Keldo has put the readings, the alert and Maya’s response into a draft.",
-      "Maya still needs to document her assessment. The camera can’t do that for her.",
-      "Finish the visit",
+      "Maya’s back at Jo’s side.",
+      "While Maya checks on Jo, Keldo drafts the timeline. Your tap added the time Maya responded.",
+      "Maya adds her assessment. Later, Jo hands her the crane. “You can keep this one.”",
+      "One week later…",
     ],
     [
-      "“You can keep this one.”",
-      "Later, Jo puts the crane on Maya’s desk. “Next week I’m bringing a penguin.”",
-      "The draft has the times and readings. Maya has a new bird on her desk.",
+      "“He needed a friend.”",
+      "Jo sets a paper penguin beside the crane. Maya slides them both a little closer. “Good. They can share a chair.”",
+      "The draft captured the readings. Maya remembered the joke.",
       "Replay Jo’s story",
     ],
   ];
-  const alertView =
-    '<div class="event"><div>Chair 4 <time>10:50</time></div><strong>96% → 89%</strong><span>SpO₂ from fingertip sensor</span><svg viewBox="0 0 370 95" role="img" aria-label="Oxygen saturation falling from 96 to 89 percent"><path d="M0 15H370M0 47H370M0 80H370" stroke="#334767"/><path class="trace" d="M0 15L45 20 92 12 128 20 164 16 202 28 233 25 276 53 304 56 358 82" fill="none" stroke="#ff967a" stroke-width="4"/><circle cx="358" cy="82" r="6" fill="#ff967a"/></svg><div>Camera signal <b>Head lowered</b></div></div>';
-  const chartView =
-    '<div class="event chart"><div>Chair 4 <b>Draft record</b></div><div><time>10:12</time> Dose recorded</div><div><time>10:49</time> Head position changed</div><div><time>10:50</time> SpO₂ 89% · Alert sent</div><div><time>10:51</time> Maya acknowledged</div><div>Clinical assessment pending</div></div>';
+  const moments = [
+    { time: "10:48", oxygen: 96, posture: "Upright", y: 16 },
+    { time: "10:49", oxygen: 95, posture: "Head lowered", y: 26 },
+    { time: "10:50", oxygen: 89, posture: "Head lowered", y: 86 },
+  ];
+  const alertView = `
+    <div class="event signal-event">
+      <div><b>Chair 4 · Jo</b><time id="signalTime"></time></div>
+      <div class="sensor"><strong id="oxygen"></strong><span>SpO₂<br>Fingertip sensor</span></div>
+      <svg viewBox="0 0 370 102" aria-hidden="true">
+        <path d="M8 16H362M8 51H362M8 86H362" stroke="#334767"/>
+        <path d="M8 16L185 26L362 86" fill="none" stroke="#54708d" stroke-dasharray="5 6" stroke-width="2"/>
+        <path class="trace" id="readingPath" fill="none" stroke="#ffa78e" stroke-width="4"/>
+        <circle id="readingDot" r="7" fill="#ffa78e" stroke="#071629" stroke-width="2"/>
+      </svg>
+      <div class="camera-readout"><span>Camera</span><b id="posture"></b></div>
+    </div>`;
+  const chartView = `
+    <div class="event chart">
+      <div>Chair 4 · Jo <b>Draft record</b></div>
+      <div><time>10:12</time> Dose recorded</div>
+      <div><time>10:49</time> Head position changed</div>
+      <div><time>10:50</time> SpO₂ 89% · Alert sent</div>
+      <div class="signed"><time>10:51</time> Maya acknowledged</div>
+      <div>Clinical assessment pending</div>
+    </div>`;
+  const seek = $("rewind");
+  function showMoment() {
+    const i = Number(seek.value),
+      m = moments[i];
+    $("signalTime").textContent = m.time;
+    $("oxygen").textContent = m.oxygen + "%";
+    $("posture").textContent = m.posture;
+    seek.setAttribute("aria-valuetext", m.time + ", oxygen saturation " + m.oxygen + "%, " + m.posture);
+    $("readingPath").setAttribute(
+      "d",
+      moments
+        .slice(0, i + 1)
+        .map((v, k) => (k ? "L" : "M") + (8 + 177 * k) + " " + v.y)
+        .join(""),
+    );
+    $("readingDot").setAttribute("cx", 8 + 177 * i);
+    $("readingDot").setAttribute("cy", m.y);
+  }
+  seek.addEventListener("input", showMoment);
   let chapter = 0;
   function scene(n) {
     chapter = n;
     ["chapter", "bodycopy", "context", "next"].forEach((k, i) => ($(k).textContent = story[n][i]));
+    $("meeting").hidden = n !== 0;
+    $("reunion").hidden = n !== 3;
     $("sceneOverlay").hidden = n === 0 || n === 3;
     $("sceneOverlay").innerHTML = n === 1 ? alertView : n === 2 ? chartView : "";
-    $("sceneArt").classList.toggle("finale", n === 3);
+    $("timeline").hidden = n !== 1;
+    if (n === 1) {
+      seek.value = "2";
+      showMoment();
+    }
     $("back").hidden = !n;
     $("save").hidden = n !== 3;
-    $("sceneArt").querySelector("img").alt =
-      n === 3
-        ? "Maya admires the blue paper crane Jo is giving her"
-        : "Illustration of Jo with Maya, her nurse";
     $("chapterNo").textContent = n + 1 + " / 4";
     $("position").style.width = (n + 1) * 25 + "%";
     $("chapter").focus({ preventScroll: true });
     $("story").scrollIntoView({ block: "start" });
   }
-  $("back").onclick = () => scene(chapter - 1);
-  $("next").onclick = () => scene((chapter + 1) % 4);
+  $("back").onclick = () => scene(Math.max(0, chapter - 1));
+  $("next").onclick = () => scene((chapter + 1) % story.length);
 
   const parts = [...document.querySelectorAll("#parts details")];
   const pins = [...document.querySelectorAll("[data-part]")];

@@ -12,6 +12,7 @@
     <link rel="icon" href="keldo-logo.png" />
     <link rel="stylesheet" href="fonts.css" />
     <link rel="stylesheet" href="keldo.css" />
+    <link rel="stylesheet" href="explore.css" />
   </head>
   <body>
     <header>
@@ -24,7 +25,7 @@
         ></a>
         <button type="button" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
         <nav id="links" aria-label="Sections">
-          <a href="#story">Jo’s story</a><a href="#demo">Simulator</a><a href="#unit">Camera</a
+          <a href="#story">Jo’s story</a><a href="#demo">Simulator</a><a href="#model">3D camera</a
           ><a href="#clinics">For clinics</a><a href="#investors">Investors</a>
         </nav>
         <a class="btn" href="deck.html"
@@ -42,17 +43,26 @@
               Eight chairs.<br /><span>One pair <br />of eyes.</span>
             </h1>
             <p class="lead">
-              Keldo is a chair-side camera concept for psychiatric treatment rooms. It would flag a change for
-              the nurse and draft the record while she’s at the bedside.
+              Keldo is a chair-side camera and software concept for psychiatric clinics. It would alert a
+              nurse to changes after treatment and draft the record during care.
             </p>
             <div class="cta">
               <a class="btn pri" href="#story"
                 ><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true">
                   <path d="M3 1 15 8 3 15Z" fill="currentColor" /></svg
-                >Try the story</a
-              ><a class="btn" href="#demo">Explore the room</a>
+                >Meet Jo in Chair 4</a
+              ><a class="btn" href="#model">Explore in 3D</a>
             </div>
             <p class="small">Simulated patients and readings. For demonstration only.</p>
+            <a class="beyond" href="#why"
+              >Where could Keldo help beyond psychiatry?<svg
+                aria-hidden="true"
+                viewBox="0 0 20 20"
+                width="17"
+                height="17"
+              >
+                <path d="M10 3v14M4 11l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" /></svg
+            ></a>
           </div>
           <figure class="product">
             <img
@@ -73,25 +83,49 @@
           <div class="scene">
             <div id="sceneArt">
               <img
-                src="jo.png"
-                alt="Fictional scene of Jo showing Maya a blue paper crane"
+                id="meeting"
+                src="first-visit.png"
+                alt="Jo’s blue paper crane perched on the armrest of Chair 4"
                 width="1536"
                 height="1024"
+              />
+              <img
+                id="reunion"
+                src="one-week-later.png"
+                alt="Jo’s blue paper crane beside a new paper penguin on Maya’s desk"
+                fetchpriority="low"
+                hidden
               />
               <div id="sceneOverlay" hidden></div>
             </div>
             <div class="narrative">
               <div id="lines" aria-live="polite" aria-atomic="true">
-                <h2 tabindex="-1" id="chapter">Jo brought a bird.</h2>
+                <h2 tabindex="-1" id="chapter">“Does he need a chart?”</h2>
                 <p id="bodycopy">
-                  Jo folds a paper bird before every visit. “This one’s a crane,” she tells Maya, her nurse.
-                  “Last week it was a receipt.”
+                  Jo sets a paper crane on the armrest. Maya, her nurse, smiles. “Only if he takes a chair.”
                 </p>
-                <p id="context">Jo settles into Chair 4. Maya steps away to check on another patient.</p>
+                <p id="context">
+                  Jo settles into Chair 4. Maya steps away to check on another patient. Then her phone lights
+                  up.
+                </p>
               </div>
+              <label id="timeline" hidden
+                ><span>10:48</span>
+                <input
+                  id="rewind"
+                  type="range"
+                  min="0"
+                  max="2"
+                  step="1"
+                  value="2"
+                  aria-label="Replay two minutes of simulated readings"
+                />
+                <span>10:50</span></label
+              >
               <div class="actions">
-                <button class="btn pri" id="next">See what changes</button
-                ><a id="save" href="jo-crane.svg" download="Jos-paper-crane.svg" hidden>Keep the crane</a
+                <button id="save" aria-haspopup="dialog" aria-controls="keepsake" hidden>
+                  Keep the crane</button
+                ><button class="btn pri" id="next">Open Maya’s alert</button
                 ><button id="back" hidden>Back</button>
               </div>
               <div class="progress">
@@ -202,6 +236,55 @@
         </div>
       </section>
 
+      <section class="band" id="model" aria-labelledby="model-title">
+        <div class="in">
+          <h2 id="model-title">Explore the chair in 3D.</h2>
+          <p class="lead">
+            Turn the chair, recline it or zoom in on the camera. This is a design study. Fit and viewing
+            angles still need physical testing.
+          </p>
+          <div class="studio">
+            <div id="stage3d">
+              <canvas
+                id="chair3d"
+                tabindex="0"
+                aria-label="Interactive 3D camera and recliner. Drag or use arrow keys to rotate. Plus and minus zoom. Home resets the view."
+              ></canvas>
+              <div id="placeholder">
+                <img src="camera.png" alt="Chair-side unit on the padded armrest" /><span id="loading-model"
+                  >Preparing the 3D model…</span
+                >
+              </div>
+              <div class="view-tools" hidden>
+                <button id="smaller" aria-label="Zoom out">−</button
+                ><button id="larger" aria-label="Zoom in">+</button>
+                <button id="home-view">Reset view</button>
+              </div>
+            </div>
+            <div class="studio-controls" inert>
+              <div id="views" role="group" aria-label="3D viewpoints">
+                <button aria-pressed="true">Chair</button><button aria-pressed="false">Camera</button
+                ><button aria-pressed="false">Clamp</button>
+              </div>
+              <div aria-live="polite">
+                <h3 id="view-title">One unit per chair</h3>
+                <p id="view-text">
+                  The backrest and footrest move together. Watch how the patient’s position would change
+                  relative to the fixed mount.
+                </p>
+              </div>
+              <label for="recline">Recline <output id="angle" for="recline">12°</output></label>
+              <input type="range" min="0" max="100" value="0" id="recline" />
+              <label for="aim">Camera tilt <output id="pitch" for="aim">14°</output></label>
+              <input type="range" min="-15" max="35" value="14" id="aim" />
+              <button id="beam" aria-pressed="false">Show viewing angle</button>
+              <p class="small" id="model-help">
+                Drag to rotate. Pinch or use + and − to zoom. The viewing angle is illustrative.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
       <section class="band" id="unit">
         <div class="in">
           <h2>What the camera can’t see matters, too.</h2>
@@ -422,22 +505,63 @@
         </div>
       </section>
 
-      <section class="band alt" id="why">
-        <div class="in">
-          <h2>Why start with esketamine?</h2>
-          <p class="lead">
-            After each SPRAVATO dose, a healthcare provider monitors the patient for at least two hours,
-            including pulse oximetry, then assesses whether they are clinically stable enough to leave.
-          </p>
-          <p class="lead">
-            That creates a clear place to test Keldo alongside usual care. Can the nurse spot a change and
-            document it with fewer interruptions?
-          </p>
-          <p class="lead">
-            <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/211243s019lbl.pdf"
-              >FDA prescribing information, sections 2.5 and 5.3</a
-            >
-          </p>
+      <section class="band alt" id="why" aria-labelledby="reach">
+        <div class="in reach">
+          <div>
+            <h2 id="reach">Where else could Keldo help?</h2>
+            <p class="lead">
+              We’re starting in interventional psychiatry, with esketamine and IV ketamine clinics. Hospital
+              wards are the next place we’d study.
+            </p>
+            <p class="small">
+              Each new setting needs its own clinical, privacy and regulatory review. Our financial model
+              covers psychiatric clinics only.
+            </p>
+          </div>
+          <div class="settings">
+            <div>
+              <h3>Psychiatric clinics</h3>
+              <p>
+                For SPRAVATO, providers monitor patients for at least two hours, including pulse oximetry,
+                then assess whether they can leave. Can Keldo help a nurse notice a change and spend less time
+                charting?
+              </p>
+              <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/211243s019lbl.pdf"
+                >FDA prescribing information</a
+              >
+            </div>
+            <div>
+              <h3>Hospital wards</h3>
+              <p>
+                A patient who was active this morning is moving less. Could a bedside timeline help the next
+                nurse see the change at handoff? Assessing the cause, including possible delirium, stays with
+                the clinical team.
+              </p>
+              <a href="https://www.nice.org.uk/guidance/cg103/chapter/Recommendations"
+                >NICE guidance on delirium</a
+              >
+            </div>
+            <div>
+              <h3>Recovery rooms</h3>
+              <p>
+                After anesthesia, could a draft put changes in responsiveness alongside readings from existing
+                monitors for the recovery nurse to review?
+              </p>
+              <a href="https://madeforthismoment.asahq.org/preparing-for-surgery/recovery/"
+                >American Society of Anesthesiologists on recovery</a
+              >
+            </div>
+            <div>
+              <h3>Infusion centers</h3>
+              <p>
+                Some medicines require observation after an infusion. Could a timer tied to the end of the
+                infusion help nurses track checks and document them?
+              </p>
+              <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761053s038lbl.pdf#page=8"
+                >One example from the OCREVUS label</a
+              >
+            </div>
+          </div>
         </div>
       </section>
       <section class="band" id="investors">
@@ -470,8 +594,11 @@
           <h2 class="sub">Market</h2>
           <div class="mkt">
             <div class="card">
-              <span class="k">Modeled annual market</span><strong>$153.6M</strong>
-              <p>Assume 8,000 US centers, four chairs each and $400 per chair per month for 12 months.</p>
+              <span class="k">Psychiatric clinics only</span><strong>$153.6M</strong>
+              <p>
+                Assume 8,000 US psychiatric treatment centers, four chairs each and $400 per chair per month
+                for 12 months.
+              </p>
             </div>
             <div class="card">
               <span class="k">Illustrative annual run rate</span><strong>$1.96M</strong>
@@ -481,11 +608,12 @@
               </p>
             </div>
             <div class="card">
-              <span class="k">Later, a separate market</span><strong>Hospitals</strong>
+              <span class="k">Future research</span><strong>Hospital wards</strong>
               <p>
-                Delirium and sedation monitoring could be explored later. Hospital use would require a
-                separate evaluation and is excluded from this model.
+                Wards come next in the research plan. The figures here exclude hospitals, recovery rooms and
+                infusion centers.
               </p>
+              <a href="#why">Explore other care settings</a>
             </div>
           </div>
           <h2 class="sub">The plan in numbers</h2>
@@ -846,7 +974,78 @@
       const $ = (id) => document.getElementById(id);
     </script>
     <script src="room.js"></script>
+    <dialog id="keepsake" aria-labelledby="bird-title">
+      <div class="bird-sheet">
+        <button id="fold-close" aria-label="Close crane" autofocus>
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+            <path d="M4 4l12 12M4 16 16 4" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </button>
+        <div class="bird-stage">
+          <div class="paper">
+            <svg
+              viewBox="0 0 600 400"
+              role="img"
+              aria-label="A cobalt origami crane with three folds to explore"
+            >
+              <defs>
+                <linearGradient id="wing" x1="0" x2=".72" y1=".1" y2=".82">
+                  <stop stop-color="#99c5ff" />
+                  <stop offset="1" stop-color="#164ed6" />
+                </linearGradient>
+                <linearGradient id="breast" x1=".7" x2=".2" y1="0" y2="1">
+                  <stop stop-color="#437fff" />
+                  <stop offset="1" stop-color="#102e8c" />
+                </linearGradient>
+                <radialGradient id="bird-shadow">
+                  <stop stop-color="#31527f" stop-opacity=".32" />
+                  <stop offset="1" stop-color="#31527f" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <ellipse cx="300" cy="351" rx="207" ry="21" fill="url(#bird-shadow)" />
+              <g id="farwing">
+                <path d="M266 252L304 24 380 283Z" fill="url(#wing)" />
+                <path d="M304 24L332 245 279 285Z" fill="#184ad1" />
+              </g>
+              <g id="tail">
+                <path d="M310 275L570 99 375 311Z" fill="#174abe" />
+                <path d="M570 99L322 261 420 214Z" fill="#80aaff" />
+              </g>
+              <path fill="url(#breast)" d="M200 315L302 185 397 287 251 339Z" />
+              <path fill="#1c49ad" d="M302 185L314 286 397 287Z" />
+              <g id="neck">
+                <path d="M20 203L126 105 176 109 268 315 222 341 140 145Z" fill="url(#breast)" />
+                <path d="M126 105L20 203 146 143Z" fill="#80aaff" />
+                <path d="M126 105L176 109 241 292 144 144Z" fill="#578cff" />
+                <path d="M140 145L176 109 222 341Z" fill="#133baf" />
+              </g>
+              <path d="M222 341L302 185 373 291Z" fill="#659dff" />
+              <g id="nearwing">
+                <path d="M222 341L326 225 559 167 399 300Z" fill="url(#wing)" />
+                <path d="M326 225L559 167 365 264Z" fill="#a5c9ff" />
+                <path d="M222 341L365 264 399 300Z" fill="#153b9c" />
+              </g>
+            </svg>
+            <button class="fold fold-head" aria-label="Fold 1, vision" aria-pressed="false">1</button>
+            <button class="fold fold-tip" aria-label="Fold 2, privacy" aria-pressed="false">2</button>
+            <button class="fold fold-wing" aria-label="Fold 3, the mount" aria-pressed="false">3</button>
+          </div>
+          <span id="discovered">0 of 3 folds opened</span>
+        </div>
+        <div class="bird-copy">
+          <div aria-live="polite" aria-atomic="true">
+            <h2 id="bird-title">Jo’s crane is yours.</h2>
+            <p id="bird-fact">Choose a numbered fold. Each one hides a design decision behind Keldo.</p>
+          </div>
+          <div class="bird-actions">
+            <a href="#model" class="btn pri" id="bird-link">Explore the chair in 3D</a>
+            <a href="jo-crane.svg" download="Jos-paper-crane.svg" id="bird-file">Download the crane</a>
+          </div>
+        </div>
+      </div>
+    </dialog>
     <script src="experience.js"></script>
+    <script src="explore.js"></script>
     <script>
       {
         function calc() {
