@@ -1,0 +1,125 @@
+.proof-try {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 300px);
+  gap: 28px;
+  align-items: center;
+  margin-top: 28px;
+}
+.breath-fig {
+  margin: 0;
+}
+.breath-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.breath-fig polyline {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2.5;
+  stroke-dasharray: none;
+  animation: none;
+  stroke-linejoin: round;
+}
+.breath-fig .held,
+#rest-strip rect {
+  fill: #fbe3df;
+}
+.breath-fig line {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+.breath-fig circle {
+  fill: var(--accent);
+}
+.breath-fig figcaption {
+  position: static;
+  padding: 0;
+  background: none;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--mute);
+}
+#rest-strip polyline {
+  stroke-width: 1.5;
+}
+.hold-panel .btn {
+  width: 100%;
+  justify-content: center;
+}
+.hold-panel #hold-go {
+  min-height: 64px;
+  font-size: 19px;
+}
+#hold-watch {
+  margin-top: 10px;
+}
+#hold-clock {
+  display: block;
+  min-height: 58px;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+#hold-say {
+  min-height: 6.4em;
+  margin-top: 14px;
+}
+.facts.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.proof-rest {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  margin-top: 36px;
+}
+.proof-rest .sub {
+  margin-top: 0;
+}
+#proof details {
+  margin-top: 28px;
+}
+@media (max-width: 860px) {
+  .proof-try,
+  .proof-rest,
+  .facts.three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #hold-say {
+    min-height: 5em;
+  }
+}
+@media (min-width: 801px) and (max-width: 960px) {
+  .logo {
+    margin-right: auto;
+  }
+  #menu {
+    display: block;
+    font-size: 15px;
+  }
+  header nav {
+    display: none;
+  }
+  header nav.open {
+    display: grid;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 12px;
+    background: white;
+    border-bottom: 1px solid var(--line);
+    justify-content: stretch;
+  }
+  header nav a {
+    font-size: 17px;
+    padding: 10px 4vw;
+  }
+}

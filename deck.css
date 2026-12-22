@@ -1217,3 +1217,16 @@ body {
 .hero-device.wide img {
   max-height: 350px;
 }
+.proof-trace {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 160px;
+  margin-bottom: 18px;
+  border: 1px solid #d1dfec;
+  border-radius: 10px;
+}
+.proof-trace text {
+  font-size: 20px;
+  font-weight: 600;
+}

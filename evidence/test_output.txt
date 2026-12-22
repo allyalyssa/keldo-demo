@@ -1,0 +1,6 @@
+people with holds 13 all holds 26 >=20s 22 caught 22 median 12.35 worst 35.9
+missed []
+short [(18, np.float64(69.0), np.float64(19.2), 12.0), (19, np.float64(97.9), np.float64(18.2), 11.1), (21, np.float64(81.0), np.float64(12.5), 11.5), (30, np.float64(138.8), np.float64(19.8), 10.2)]
+rest hours 2.66 alarms 23 real 23 not real [] people {18: 1, 19: 1, 28: 6, 29: 2, 30: 13}
+wired pauses 29 missed 10
+[] between [(17, [(146.5, 149.0)])]

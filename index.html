@@ -9,12 +9,22 @@
       name="description"
       content="Keldo is a chair-side camera and a soft, palm-sized crane for the drowsy hours after a treatment. Try the simulated demo."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://allyalyssa.github.io/keldo-demo/" />
+    <meta property="og:title" content="Keldo: it squeezes your hand. You squeeze back." />
+    <meta property="og:description" content="A chair-side camera and a soft, palm-sized crane for the drowsy hours after a treatment. Try the demo." />
+    <meta property="og:image" content="https://allyalyssa.github.io/keldo-demo/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A white Keldo camera and a cobalt paper crane on the arm of a recliner" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="keldo-logo.png" />
     <link rel="stylesheet" href="fonts.css" />
     <link rel="stylesheet" href="keldo.css" />
     <link rel="stylesheet" href="explore.css" />
     <link rel="stylesheet" href="drill.css" />
     <link rel="stylesheet" href="care.css" />
+    <link rel="stylesheet" href="proof.css" />
   </head>
   <body>
     <header>
@@ -27,7 +37,7 @@
         ></a>
         <button type="button" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
         <nav id="links" aria-label="Sections">
-          <a href="#story">Jo’s story</a><a href="#demo">Simulator</a><a href="#clinics">Safety</a
+          <a href="#story">Jo’s story</a><a href="#demo">Simulator</a><a href="#proof">First test</a><a href="#clinics">Safety</a
           ><a href="#model">3D model</a><a href="#why">Where it helps</a><a href="#investors">Investors</a>
         </nav>
         <a class="btn" href="deck.html"
@@ -81,7 +91,7 @@
               />
               <img
                 id="reunion"
-                src="one-week-later.png"
+                src="one-week-later.webp"
                 alt="Jo’s blue paper crane beside a new paper penguin on Maya’s desk"
                 fetchpriority="low"
                 hidden
@@ -229,6 +239,72 @@
           <p class="small" style="margin-top: 12px">
             All changes and responses are scripted. The example checks are illustrative. A clinician assesses
             stability and makes discharge decisions.
+          </p>
+        </div>
+      </section>
+
+      <section class="band" id="proof" aria-labelledby="proof-title">
+        <div class="in">
+          <h2 id="proof-title">That shift was pretend. This part is real.</h2>
+          <p class="lead">
+            We wrote a breathing alarm and ran it on public recordings of healthy volunteers, made by hospital staff with a radar over the chest. The volunteers held their breath for as long as they could. Try it with one of them.
+          </p>
+          <div class="proof-try">
+            <figure class="breath-fig">
+              <svg
+                id="breath"
+                viewBox="0 0 900 260"
+                role="img"
+                aria-label="Radar trace of a volunteer’s chest. It rises and falls, goes flat for a 47-second breath-hold, then starts again. The alarm noticed 12 seconds into the hold."
+              ></svg>
+              <figcaption>Volunteer 22’s chest, seen by radar. Shaded: holding their breath. Dashed: the alarm.</figcaption>
+            </figure>
+            <div class="hold-panel">
+              <span id="hold-clock" aria-hidden="true">0 s</span>
+              <button class="btn pri" id="hold-go">Hold your breath</button
+              ><button class="btn" id="hold-watch">Just show me</button>
+              <p id="hold-say" aria-live="polite">
+                Press, breathe in, and hold. Press again when you need air. Skip this one if holding your breath isn’t
+                a good idea for you.
+              </p>
+            </div>
+          </div>
+          <div class="facts three">
+            <div>
+              <strong>22 of 22</strong>
+              <p>breath-holds of 20 seconds or longer caught, in 13 people the alarm had never been tuned on</p>
+            </div>
+            <div>
+              <strong>12 seconds</strong>
+              <p>from the start of a hold to the alarm, typically. The slowest took 36</p>
+            </div>
+            <div>
+              <strong>19 of 29</strong>
+              <p>natural pauses at rest picked up too. A wired chest sensor saw the other 10, and the radar alarm didn’t</p>
+            </div>
+          </div>
+          <div class="proof-rest">
+            <figure class="breath-fig">
+              <svg
+                id="rest-strip"
+                viewBox="0 0 900 90"
+                role="img"
+                aria-label="Ten minutes of radar from a healthy volunteer at rest, with 13 alarms shaded"
+              ></svg>
+              <figcaption>Volunteer 30, healthy, ten minutes at rest. Shaded: 13 alarms.</figcaption>
+            </figure>
+            <div>
+              <h3 class="sub">Being right isn’t enough.</h3>
+              <p>
+                This volunteer’s breathing paused or went very shallow 13 times in ten minutes, and the wired sensor agreed each time. A nurse would have walked over 13 times to find someone who was fine. That’s why Keldo is designed to squeeze a hand first.
+              </p>
+            </div>
+          </div>
+          <p class="small" style="margin-top: 24px">
+            An early check of our software, not of a Keldo unit. The volunteers were healthy and lying still, the holds
+            were on purpose, and the radar was a different model from the one we plan to use. Sedated patients will be harder. Of the 23 alarms at rest, 21 came from three people. Recordings:
+            <a href="https://doi.org/10.1038/s41597-020-00629-5">Schellenberger, 2020</a>. We wrote the plan first, tuned the alarm on 15 people and tested it on the other 15, 13 of whom held their breath.
+            <a href="https://github.com/allyalyssa/keldo-demo/tree/main/evidence">Plan, code and every result</a>.
           </p>
         </div>
       </section>
@@ -1162,6 +1238,7 @@
     <script src="experience.js"></script>
     <script src="explore.js"></script>
     <script src="drill.js"></script>
+    <script src="proof.js"></script>
     <script src="offline.js"></script>
     <script>
       {
