@@ -4,16 +4,17 @@
     <meta charset="utf-8" />
     <meta name="robots" content="noindex" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Keldo • A second set of eyes for treatment rooms</title>
+    <title>Keldo • It squeezes your hand. You squeeze back.</title>
     <meta
       name="description"
-      content="Try an interactive simulation of Keldo’s proposed chair-side camera, nurse alerts and draft monitoring record."
+      content="Keldo is a chair-side camera and a soft, palm-sized crane for the drowsy hours after a treatment. Try the simulated demo."
     />
     <link rel="icon" href="keldo-logo.png" />
     <link rel="stylesheet" href="fonts.css" />
     <link rel="stylesheet" href="keldo.css" />
     <link rel="stylesheet" href="explore.css" />
     <link rel="stylesheet" href="drill.css" />
+    <link rel="stylesheet" href="care.css" />
   </head>
   <body>
     <header>
@@ -26,8 +27,8 @@
         ></a>
         <button type="button" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
         <nav id="links" aria-label="Sections">
-          <a href="#story">Jo’s story</a><a href="#demo">Simulator</a><a href="#model">3D camera</a
-          ><a href="#clinics">Safety drill</a><a href="#investors">Investors</a>
+          <a href="#story">Jo’s story</a><a href="#demo">Simulator</a><a href="#clinics">Safety</a
+          ><a href="#model">3D model</a><a href="#why">Where it helps</a><a href="#investors">Investors</a>
         </nav>
         <a class="btn" href="deck.html"
           >Pitch deck
@@ -40,42 +41,30 @@
       <section id="top">
         <div class="in hero">
           <div class="intro">
-            <h1>
-              Chair 4.<br /><span>Something <br />changed.</span>
-            </h1>
+            <h1>It squeezes your hand. <span>You squeeze back.</span></h1>
             <p class="lead">
-              Keldo is a chair-side camera and software concept for psychiatric clinics. It would alert a
-              nurse to changes after treatment and draft the record during care.
+              Keldo is a chair-side camera and a soft, palm-sized crane, for the hours after a treatment that makes
+              people drowsy. It’s designed to ask first. If a patient stops
+              squeezing back, or a reading turns urgent, it would call the care team and start drafting the record.
             </p>
             <div class="cta">
-              <a class="btn pri" href="#story"
-                ><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M3 1 15 8 3 15Z" fill="currentColor" /></svg
-                >Meet Jo in Chair 4</a
-              ><a class="btn" href="#model">Explore in 3D</a>
+              <button class="btn pri squeeze" id="squeeze">Squeeze back</button
+              ><a class="btn" id="meet-jo" href="#story">Meet Jo</a>
             </div>
-            <p class="small">Simulated patients and readings. For demonstration only.</p>
-            <a class="beyond" href="#why"
-              >Where could Keldo help beyond psychiatry?<svg
-                aria-hidden="true"
-                viewBox="0 0 20 20"
-                width="17"
-                height="17"
-              >
-                <path d="M10 3v14M4 11l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" /></svg
-            ></a>
+            <p id="squeeze-say" aria-live="polite">The crane squeezes every few seconds. Answer it.</p>
+            <p class="small">Concept in development. Patients and readings are simulated.</p>
           </div>
-          <figure class="product">
+          <figure class="product" id="hero-unit">
             <img
-              src="camera.png"
-              alt="Concept render of a white Keldo camera clamped to the arm of a navy recliner"
-              width="1254"
-              height="1254"
+              src="unit-open.webp"
+              alt="Keldo on the arm of a recliner: a white camera with a blue eye and a half-raised lid, and a cobalt paper crane resting below it"
+              width="1100"
+              height="1100"
               fetchpriority="high"
             />
-            <a class="pin lens" href="#unit" aria-label="Explore camera optics" data-part="0"></a
-            ><a class="pin arm" href="#unit" aria-label="Explore recliner mount" data-part="2"></a>
-            <figcaption>Concept render</figcaption>
+            <img class="shut" src="unit-closed.webp" alt="" width="1100" height="1100" />
+            <span class="ring" aria-hidden="true"></span>
+            <figcaption>Rendered from our CAD model</figcaption>
           </figure>
         </div>
       </section>
@@ -106,8 +95,8 @@
                   Jo holds out a paper crane. Maya, her nurse, smiles. “Only if he takes a chair.”
                 </p>
                 <p id="context">
-                  Jo settles into Chair 4. Maya steps away to check on another patient. Then her phone lights
-                  up.
+                  Jo settles into Chair 4. Maya puts a second crane in her palm, a soft one. “This one squeezes
+                  your hand now and then. Squeeze back, and I’ll know you’re all right.”
                 </p>
               </div>
               <label id="timeline" hidden
@@ -126,11 +115,11 @@
               <div class="actions">
                 <button id="save" aria-haspopup="dialog" aria-controls="keepsake" hidden>
                   Keep the crane</button
-                ><button class="btn pri" id="next">Open Maya’s alert</button
+                ><button class="btn pri" id="next">Hold the crane</button
                 ><button id="back" hidden>Back</button>
               </div>
               <div class="progress">
-                <span id="chapterNo">1 / 4</span><span class="rail"><i id="position"></i></span
+                <span id="chapterNo">1 / 6</span><span class="rail"><i id="position"></i></span
                 ><span>Fictional scenario</span>
               </div>
             </div>
@@ -141,12 +130,12 @@
         <div class="in">
           <h2>Take a shift with Maya.</h2>
           <p class="lead">
-            Select any chair to see its draft record. Trigger a change, follow the alert to the nurse’s phone
-            and see what gets logged. The clock runs faster than real time.
+            Eight chairs, three trained people. Cause some trouble, send someone to help, and watch the record
+            write itself. The clock runs faster than real time.
           </p>
           <p class="small">
-            Eight fictional patients. No real alerts are sent.
-            <a href="#clinics">Try three emergencies at once →</a>
+            Fictional patients. No real alerts are sent.
+            <a href="#clinics">See what happens when equipment fails, too</a>
           </p>
           <div class="bar">
             <button class="go" id="tour">Play the guided tour</button>
@@ -154,7 +143,8 @@
             <button data-sp="1" aria-pressed="false">1 min/s</button>
             <button data-sp="4" aria-pressed="true">4 min/s</button>
             <button data-sp="15" aria-pressed="false">15 min/s</button>
-            <button id="dip">Simulate a dip</button>
+            <button id="dip">Worry one chair</button>
+            <button id="trio">Three at once</button>
             <button id="reset">Reset</button>
             <span class="clock">Clinic time <strong id="clock">10:30</strong></span>
           </div>
@@ -168,7 +158,7 @@
                   id="svgroom"
                   viewBox="0 0 1100 640"
                   role="group"
-                  aria-label="Top-down view of a treatment room with eight recliners, a Keldo unit at each, and a nurse"
+                  aria-label="Top-down view of a recovery room with eight recliners, a Keldo unit at each, and three staff"
                 >
                   <title>Simulated eight-chair room</title>
                 </svg>
@@ -181,15 +171,15 @@
               </div>
             </div>
             <div class="side">
-              <div class="phone" role="group" aria-label="Nurse's phone">
+              <div class="phone" role="group" aria-label="Team phone">
                 <div class="notch"></div>
                 <div class="ptime" id="ptime">10:30</div>
-                <div class="pdate">Nurse's phone</div>
+                <div class="pdate">Team phone</div>
                 <div class="note hot" id="nhot" hidden>
                   <div class="app"><span>Keldo</span><span>now</span></div>
                   <b aria-live="polite" id="nhott" tabindex="-1">Chair 4</b
                   ><span id="nhots" class="small" style="color: #ffc2b8"></span
-                  ><button id="ack">Acknowledge</button
+                  ><button id="ack">Send Maya</button
                   ><button id="check-bed" hidden>Simulate bedside review</button>
                   <div id="pending" aria-live="polite"></div>
                 </div>
@@ -212,6 +202,8 @@
                   <dd id="dbp0"></dd>
                   <dt>BP about 40 min after</dt>
                   <dd id="dbp40"></dd>
+                  <dt>Last squeeze</dt>
+                  <dd id="dsqueeze"></dd>
                   <dt>Lowest SpO2</dt>
                   <dd id="dmin"></dd>
                   <dt>Deepest sedation</dt>
@@ -221,7 +213,7 @@
                   <p class="small">SpO₂ trend • up to 60 minutes</p>
                   <svg class="spark" id="spark" role="img" aria-label="Oxygen saturation trend"></svg>
                 </div>
-                <ul class="log" id="log"></ul>
+                <ul class="log" id="log" tabindex="0" aria-label="Event log"></ul>
                 <div>
                   <p class="small">Example checks for clinician review</p>
                   <ul class="checks" id="checks"></ul>
@@ -243,20 +235,20 @@
 
       <section class="band" id="model" aria-labelledby="model-title">
         <div class="in">
-          <h2 id="model-title">Explore the chair in 3D.</h2>
+          <h2 id="model-title">Pick it up. Turn it around.</h2>
           <p class="lead">
-            Turn the chair, recline it or zoom in on the camera. This is a design study. Fit and viewing
-            angles still need physical testing.
+            This is our working CAD model, drawn in millimeters. The two main boards are sized from Raspberry
+            Pi’s published 3D files. Fit, reach and comfort still need testing on real chairs.
           </p>
           <div class="studio">
             <div id="stage3d">
               <canvas
                 id="chair3d"
                 tabindex="0"
-                aria-label="Interactive 3D camera and recliner. Drag or use arrow keys to rotate. Plus and minus zoom. Home resets the view."
+                aria-label="Interactive 3D Keldo unit and recliner. Drag or use arrow keys to rotate. Plus and minus zoom. Home resets the view."
               ></canvas>
               <div id="placeholder">
-                <img src="camera.png" alt="Chair-side unit on the padded armrest" /><span id="loading-model"
+                <img src="unit-open.webp" alt="Keldo unit on a padded armrest" /><span id="loading-model"
                   >Preparing the 3D model…</span
                 >
               </div>
@@ -268,8 +260,8 @@
             </div>
             <div class="studio-controls" inert>
               <div id="views" role="group" aria-label="3D viewpoints">
-                <button aria-pressed="true">Chair</button><button aria-pressed="false">Camera</button
-                ><button aria-pressed="false">Clamp</button>
+                <button aria-pressed="true">Chair</button><button aria-pressed="false">Eye</button
+                ><button aria-pressed="false">Crane</button><button aria-pressed="false">Inside</button>
               </div>
               <div aria-live="polite">
                 <h3 id="view-title">One unit per chair</h3>
@@ -278,13 +270,24 @@
                   relative to the fixed mount.
                 </p>
               </div>
-              <label for="recline">Recline <output id="angle" for="recline">12°</output></label>
-              <input type="range" min="0" max="100" value="0" id="recline" />
-              <label for="aim">Camera tilt <output id="pitch" for="aim">14°</output></label>
-              <input type="range" min="-15" max="35" value="14" id="aim" />
-              <button id="beam" aria-pressed="false">Show viewing angle</button>
+              <div id="on-chair">
+                <label for="recline">Recline <output id="angle" for="recline">12°</output></label>
+                <input type="range" min="0" max="100" value="0" id="recline" />
+                <label for="aim">Camera tilt <output id="pitch" for="aim">8°</output></label>
+                <input type="range" min="-15" max="35" value="8" id="aim" />
+              </div>
+              <div id="in-unit" hidden>
+                <label for="apart">Take it apart <output id="gap" for="apart">0%</output></label>
+                <input type="range" min="0" max="100" value="0" id="apart" />
+                <div id="part-list" role="group" aria-label="Parts"></div>
+              </div>
+              <div class="model-buttons">
+                <button id="lid" aria-pressed="false">Close the eye</button
+                ><button id="beam" aria-pressed="false">Show viewing angle</button>
+              </div>
               <p class="small" id="model-help">
-                Drag to rotate. Pinch or use + and − to zoom. The viewing angle is illustrative.
+                Drag to rotate. Pinch or use + and − to zoom.
+                <a href="cad/keldo-concept-unit.step" download>Download the CAD file (STEP)</a>
               </p>
             </div>
           </div>
@@ -292,68 +295,69 @@
       </section>
       <section class="band" id="unit">
         <div class="in">
-          <h2>What the camera can’t see matters, too.</h2>
+          <h2>Four ways to notice.</h2>
           <p class="lead">
-            The proposed unit would sit within arm’s reach of one chair. Explore the design targets, then
-            block the view to see how the software should respond.
+            Cameras miss things. So do oximeters, radar and tired people. The proposed design puts four signals beside
+            each chair that fail for different reasons.
           </p>
           <div class="hardware">
             <figure class="product">
               <img
-                src="camera.png"
+                src="unit-inside.webp"
                 loading="lazy"
-                width="1254"
-                height="1254"
-                alt="Keldo camera concept with numbered points for the optics, housing and clamp"
+                width="1300"
+                height="780"
+                alt="The Keldo unit pulled apart: eyelid, eye, dark window, speaker, housing, green circuit boards, battery and back cover"
               />
-              <button data-part="0" class="pin lens" aria-label="Optics">1</button
-              ><button data-part="1" class="pin edge" aria-label="Processing">2</button
-              ><button data-part="2" class="pin arm" aria-label="Mount">3</button>
-              <figcaption>Concept render</figcaption>
+              <figcaption>Rendered from our CAD model</figcaption>
             </figure>
             <div id="parts">
               <details open>
-                <summary>01 &nbsp; Color and infrared</summary>
+                <summary>The crane</summary>
                 <p>
-                  Target about 15 frames per second with a wide-angle lens and near-infrared illumination for
-                  dim rooms. Before a dose, a proposed two-minute baseline would capture the patient’s usual
-                  posture and eye opening.
-                </p>
-                <p>
-                  Test focus, eye safety and signal quality across lighting conditions, skin tones, head
-                  positions and eyewear.
+                  A handpiece, soft in the final version, that gives a gentle squeeze every few minutes and feels for one in return. A
+                  missed one gets a second try a minute later. It
+                  works in the dark, under an eye mask and with the camera closed. A patient can squeeze first to
+                  ask for someone.
                 </p>
               </details>
               <details>
-                <summary>02 &nbsp; Local processing</summary>
+                <summary>The eye</summary>
                 <p>
-                  The design calls for processing frames on the unit, without facial identification or routine
-                  video storage. A proposed Wi-Fi link would carry measurements and events to the nurse’s
-                  display.
-                </p>
-                <p>
-                  If the link drops, show when data went stale. Test that buffered events sync exactly once
-                  after reconnection. Any study recording would require separate consent.
+                  A wide camera with infrared light for dim rooms, watching posture and eyelids. It has a real
+                  lid. Close it, and everyone in the room can see it’s closed. Images are processed on the unit,
+                  with no face identification and no routine video storage.
                 </p>
               </details>
               <details>
-                <summary>03 &nbsp; Recliner mount</summary>
+                <summary>The breathing radar</summary>
                 <p>
-                  An adjustable arm, clamp and single power cable would keep the lens near the patient without
-                  a forehead sensor. Recheck framing when the chair reclines.
+                  A small radio sensor follows the rise and fall of the chest through a blanket. It doesn’t take
+                  pictures.
                 </p>
+              </details>
+              <details>
+                <summary>The oximeter</summary>
                 <p>
-                  Prototype tests include clamp stability, cleaning compatibility, cable clearance and how
-                  easily the patient can ask for the camera to be moved.
+                  A separate, FDA-cleared fingertip sensor reports oxygen and pulse. Keldo plans to connect to one
+                  that already exists.
+                </p>
+              </details>
+              <details>
+                <summary>The part that keeps going</summary>
+                <p>
+                  The unit is designed to do its own processing, so an internet outage shouldn’t change anything at
+                  the chair. A battery would cover power cuts, with a four-hour target. Staff phones and the wall display use the clinic’s
+                  own network.
                 </p>
               </details>
             </div>
           </div>
           <div id="how">
-            <h2>Take away the view.</h2>
+            <h2>Now cover the camera.</h2>
             <p class="lead">
-              Try an eye mask or cover the lens. A missing measurement should be obvious. The fingertip
-              oximeter has its own signal, so it can keep reporting while the camera is blocked.
+              Put an eye mask on, or close the lid. The camera says what it can’t see and stops guessing. The
+              crane carries on.
             </p>
             <div class="cam">
               <div class="feed">
@@ -364,12 +368,12 @@
                   aria-label="Synthetic face landmark model"
                 ></svg
                 ><span class="tag">Illustrative tracking model</span
-                ><span class="prompt" id="prompt" role="status" hidden>Please look at the screen</span>
+                ><span class="prompt" id="prompt" role="status" hidden>The crane is squeezing</span>
               </div>
               <div class="ctrl">
                 <div id="modes">
                   <button aria-pressed="true">Clear view</button><button aria-pressed="false">Eye mask</button
-                  ><button aria-pressed="false">Lens covered</button>
+                  ><button aria-pressed="false">Eye closed</button>
                 </div>
                 <label for="fx">Simulated drowsiness</label
                 ><input id="fx" type="range" min="0" max="100" value="35" />
@@ -377,56 +381,56 @@
                   <div><span>Eye opening</span><strong id="opening"></strong></div>
                   <div><span>Head tilt</span><strong id="tilt"></strong></div>
                   <div><span>Blinks per minute</span><strong id="blinks"></strong></div>
-                  <div><span>Look-up response</span><strong id="response"></strong></div>
+                  <div><span>Squeeze back</span><strong id="response"></strong></div>
                 </div>
                 <div class="verdict" aria-live="polite">
                   <strong id="vlev"></strong><span class="badge" id="vchip"></span>
                 </div>
-                <div class="cta"><button class="btn pri" id="ask2">Send a look-up prompt</button></div>
+                <div class="cta"><button class="btn pri" id="ask2">Send a squeeze</button></div>
                 <p class="small" id="limitation"></p>
               </div>
             </div>
-            <p class="small">
-              This illustration uses synthetic values and never accesses your camera. Visible motion can
-              suggest a breathing pattern, but motion, occlusion and lighting can corrupt it.
-              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8895203/">Read the camera monitoring review</a
-              >.
-            </p>
+            <p class="small">This drawing uses made-up values and never turns on your camera.</p>
           </div>
           <div id="diff">
-            <h2 class="sub">One chair, three sources.</h2>
+            <h2 class="sub">What the research says so far</h2>
             <p class="lead">
-              A room camera might tell you someone moved. Keldo’s design ties the change to a dose, a time and
-              a record for a clinician to review.
+              Each piece has been studied by itself, in small groups. We haven’t found a study that puts them
+              together at an outpatient chair. That’s the work this round pays for.
             </p>
             <table class="spec">
               <tbody>
                 <tr>
-                  <th>Camera</th>
+                  <th>Asking for a response</th>
                   <td>
-                    Proposed inputs include eye opening, head position, upper-body motion and response timing.
-                    Estimating sedation or dissociation would require separate clinical studies.
+                    In a study of 20 volunteers sedated with propofol, people stopped answering an automated prompt
+                    before they lost consciousness, and the test never gave a false all-clear.
+                    <a href="https://doi.org/10.1097/00000542-200104000-00010">Doufas, 2001</a>. We need to repeat
+                    that with the medicines our clinics use.
                   </td>
                 </tr>
                 <tr>
-                  <th>Fingertip oximeter</th>
+                  <th>Watching with a camera</th>
                   <td>
-                    A separate device would supply oxygen saturation and pulse over Bluetooth. A quality check
-                    should flag missing or outdated readings.
+                    In 15 patients after surgery, a camera estimated breathing within 2.4 breaths a minute on
+                    average, but only for 63% of the usable footage.
+                    <a href="https://doi.org/10.1038/s41746-021-00543-z">Jorge, 2022</a>. That gap is why the camera
+                    isn’t alone.
                   </td>
                 </tr>
                 <tr>
-                  <th>Clinical team</th>
+                  <th>Following breaths by radar</th>
                   <td>
-                    The nurse records the dose and cuff blood pressure, assesses the patient and reviews the
-                    draft. The clinician decides when the patient can leave.
+                    In 30 healthy volunteers at rest, 97.2% of radar breathing rates fell within two breaths a minute
+                    of the reference. <a href="https://doi.org/10.1038/s41598-026-42517-9">Trần, 2026</a>.
                   </td>
                 </tr>
                 <tr>
-                  <th>Alert design</th>
+                  <th>Trusting the alarm</th>
                   <td>
-                    Test combining changes across signals with a separate urgent-alert path, then measure
-                    missed events and false alarms per chair-hour. All thresholds here are fictional.
+                    One review put false alarms at 72% to 99% of all clinical alarms.
+                    <a href="https://doi.org/10.1097/NCI.0b013e3182a903f9">Sendelbach, 2013</a>. A squeeze gives Keldo
+                    a cheap way to ask before it bothers anyone about a small change.
                   </td>
                 </tr>
               </tbody>
@@ -437,56 +441,93 @@
 
       <section class="band" id="clinics">
         <div class="in">
-          <h2>Three calls. One nurse on hand.</h2>
+          <h2>What if three people need help at once?</h2>
           <p class="lead">
-            Three emergency calls come in at the same moment. Maya can take one chair. Who’s on the way to the
-            other two?
-          </p>
-          <p class="small">
-            Standalone drill with fictional staff calls. Keldo cannot detect a flatline, dispatch help or
-            determine safe staffing.
+            Then three people should go. Keldo’s first safety rule applies before anyone feels drowsy: a new dose
+            clock can’t start unless someone is free to take the next call.
           </p>
           <div class="practice" id="drill">
             <div class="drillbar">
-              <button class="btn pri" id="start-calls">Start three calls</button>
-              <button id="no-team" aria-pressed="false">Remove backup</button>
-              <button id="wan" aria-pressed="false">Cut internet</button>
-              <button id="lan" aria-pressed="false">Cut local link</button>
+              <button id="three" aria-pressed="false">Three patients call</button>
+              <button id="dead" aria-pressed="false">Two units fail</button>
+              <button id="lunch" aria-pressed="false">Priya goes to lunch</button>
+              <button id="wan" aria-pressed="false">Internet drops</button>
+              <button id="lan" aria-pressed="false">Clinic network drops</button>
+              <button id="clear-drill">Start over</button>
             </div>
             <div id="dispatch" aria-live="polite" aria-atomic="true">
               <h3 id="call-title"></h3>
               <p id="call-note"></p>
             </div>
-            <button id="fallback" hidden>Simulate a separate emergency call</button>
-            <div id="calls"></div>
+            <ul id="board" aria-label="Eight chairs in the drill"></ul>
             <div class="wire">
               <span id="links-state"></span><span data-offline role="status">Checking offline copy…</span>
             </div>
+          </div>
+          <div class="odds">
+            <div>
+              <h3>Why one nurse isn’t enough</h3>
+              <p>
+                Phone companies have used this math for a century to work out how often every line is busy. It
+                works for nurses, too. Move the sliders and see how quickly a second and third person help.
+              </p>
+              <label for="c-chairs">Chairs <output id="o-chairs" for="c-chairs"></output></label>
+              <input id="c-chairs" type="range" min="2" max="12" value="8" />
+              <label for="c-people">People who can respond <output id="o-people" for="c-people"></output></label>
+              <input id="c-people" type="range" min="1" max="5" value="1" />
+              <label for="c-rate">Checks per chair each hour <output id="o-rate" for="c-rate"></output></label>
+              <input id="c-rate" type="range" min="0.25" max="2" step="0.25" value="0.5" />
+              <label for="c-mins">Time each check takes <output id="o-mins" for="c-mins"></output></label>
+              <input id="c-mins" type="range" min="3" max="20" value="10" />
+            </div>
+            <div class="odds-out">
+              <strong id="odds"></strong>
+              <p id="odds-text"></p>
+              <ul id="odds-bars" aria-label="Chance everyone is busy, by team size"></ul>
+              <p class="small">
+                Erlang B formula. The rates are placeholders until clinics give us real ones, and it assumes
+                calls are unrelated. It covers routine checks, not emergencies, and it’s no reason to go below a
+                clinic’s required staffing.
+              </p>
+            </div>
+          </div>
+          <div class="rules">
+            <h3>House rules</h3>
+            <ol>
+              <li><b>No free person, no new dose clock.</b> Start times are also spread out, so the drowsiest stretch doesn’t arrive for everyone together.</li>
+              <li><b>One person, one patient.</b> A second call goes to the next person. If nobody takes a call within 30 seconds, it goes to everyone. After 60, it goes to the clinic’s own emergency route.</li>
+              <li><b>Silence is an alarm.</b> Every unit checks in each second. Miss three, and a person watches that chair while a spare goes on.</li>
+              <li><b>Any signal can call. Only a person can close.</b> Three calm readings never cancel one worrying one.</li>
+            </ol>
+            <p class="small">These are design targets. We’ll test the timings with clinical staff.</p>
           </div>
           <div id="integrity">
             <div>
               <h3>Can you trust this number?</h3>
               <p>
-                Unplug Jo’s fingertip sensor or flag a disagreement with a bedside check. The camera can show
-                her posture, but it can’t supply the missing oxygen reading.
+                Break Jo’s signals one at a time. A bad reading disappears instead of lingering on the screen,
+                and somebody goes to look.
               </p>
               <div class="faults" role="group" aria-label="Simulate sensor faults">
                 <button id="drop" aria-pressed="false">Unplug sensor</button>
                 <button id="stale" aria-pressed="false">Freeze reading</button>
                 <button id="noise" aria-pressed="false">Poor signal</button>
-                <button id="blind" aria-pressed="false">Cover camera</button>
+                <button id="blind" aria-pressed="false">Close the eye</button>
+                <button id="lost" aria-pressed="false">Miss two squeezes</button>
                 <button id="conflict" aria-pressed="false">Readings disagree</button>
-                <button id="fresh">Restore inputs</button>
+                <button id="fresh">Fix everything</button>
               </div>
             </div>
             <div class="bed" aria-live="polite" aria-atomic="true">
-              <div class="bed-name">Chair 4 · Simulated bedside display</div>
+              <div class="bed-name">Chair 4 · Simulated display</div>
               <div class="bed-data">
                 <div><span>SpO₂</span><strong id="sample"></strong></div>
+                <div><span>Crane</span><b id="crane-state"></b></div>
+                <div><span>Breaths</span><b id="breath-state"></b></div>
                 <div><span>Camera</span><b id="image-state"></b></div>
               </div>
               <p id="quality"></p>
-              <button hidden id="verify-signal">Simulate independent check</button>
+              <button hidden id="verify-signal">Send Maya to look</button>
             </div>
           </div>
           <details id="safety-plan">
@@ -518,97 +559,98 @@
       </section>
 
       <section class="band alt" id="why" aria-labelledby="reach">
-        <div class="in reach">
-          <div>
-            <h2 id="reach">Where else could Keldo help?</h2>
-            <p class="lead">
-              We’re starting in interventional psychiatry, with esketamine and IV ketamine clinics. Hospital
-              wards are the next place we’d study.
-            </p>
-            <p class="small">
-              Each new setting needs its own clinical, privacy and regulatory review. Our financial model
-              covers psychiatric clinics only.
-            </p>
-          </div>
+        <div class="in">
+          <h2 id="reach">Anywhere someone is coming back around.</h2>
+          <p class="lead">
+            We start in walk-in clinics that give esketamine and ketamine for depression, because patients there
+            have to be watched after every single dose. They arrive awake, choose to be there and go home the same
+            day. The same few hours happen in much bigger places.
+          </p>
           <div class="settings">
-            <div>
-              <h3>Psychiatric clinics</h3>
+            <article class="first">
+              <span>First</span>
+              <h3>Depression treatment clinics</h3>
+              <strong>2 hours</strong>
               <p>
-                For SPRAVATO, providers monitor patients for at least two hours, including pulse oximetry,
-                then assess whether they can leave. Can Keldo help a nurse notice a change and spend less time
-                charting?
+                of required monitoring after every SPRAVATO dose, including pulse oximetry.
+                <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/211243s019lbl.pdf">FDA label</a>
               </p>
-              <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/211243s019lbl.pdf"
-                >FDA prescribing information</a
-              >
-            </div>
-            <div>
-              <h3>Hospital wards</h3>
+            </article>
+            <article>
+              <span>Next</span>
+              <h3>The night after surgery</h3>
+              <strong>46%</strong>
               <p>
-                A patient who was active this morning is moving less. Could a bedside timeline help the next
-                nurse see the change at handoff? Assessing the cause, including possible delirium, stays with
-                the clinical team.
+                of 1,335 ward patients on opioids had at least one episode of depressed breathing.
+                <a href="https://doi.org/10.1213/ANE.0000000000004788">PRODIGY, 2020</a>. In another study, routine
+                nursing checks missed 90% of the oxygen dips that lasted an hour or more.
+                <a href="https://doi.org/10.1213/ANE.0000000000000836">Sun, 2015</a>
               </p>
-              <a href="https://www.nice.org.uk/guidance/cg103/chapter/Recommendations"
-                >NICE guidance on delirium</a
-              >
-            </div>
-            <div>
-              <h3>Recovery rooms</h3>
+            </article>
+            <article>
+              <span>Next</span>
+              <h3>Scopes and same-day surgery</h3>
+              <strong>22.2 million</strong>
               <p>
-                After anesthesia, could a draft put changes in responsiveness alongside readings from existing
-                monitors for the recovery nurse to review?
+                GI endoscopies a year in the US, many under sedation.
+                <a href="https://doi.org/10.1053/j.gastro.2021.10.017">Peery, 2022</a>. There are 6,436
+                Medicare-certified surgery centers.
+                <a href="https://www.medpac.gov/wp-content/uploads/2026/03/Mar26_Ch11_MedPAC_Report_To_Congress_SEC.pdf">MedPAC, 2026</a>
               </p>
-              <a href="https://madeforthismoment.asahq.org/preparing-for-surgery/recovery/"
-                >American Society of Anesthesiologists on recovery</a
-              >
-            </div>
-            <div>
+            </article>
+            <article>
+              <span>Later</span>
               <h3>Infusion centers</h3>
+              <strong>1 hour</strong>
               <p>
-                Some medicines require observation after an infusion. Could a timer tied to the end of the
-                infusion help nurses track checks and document them?
+                of observation after some infusions, such as OCREVUS.
+                <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761053s038lbl.pdf#page=8">FDA label</a>
               </p>
-              <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761053s038lbl.pdf#page=8"
-                >One example from the OCREVUS label</a
-              >
-            </div>
+            </article>
           </div>
+          <p class="small">
+            Every setting needs its own study and regulatory review. Keldo isn’t designed for locked wards, and it
+            isn’t a substitute for staff in any of them.
+          </p>
         </div>
       </section>
       <section class="band" id="investors">
         <div class="in">
           <h2>Backing the first pilot.</h2>
           <p class="lead">
-            Keldo is raising $750K to build a working unit and test it alongside nurses. The proposed
-            subscription includes hardware and software. The figures below are planning assumptions.
+            Keldo is raising $750K to build a working unit and crane, then test them alongside nurses. The figures
+            below are planning assumptions.
           </p>
           <div class="cta">
-            <a href="deck.html" class="btn pri">View the 10-slide deck</a
+            <a href="deck.html" class="btn pri">View the 12-slide deck</a
             ><a class="btn" href="#plan">See the milestones</a>
           </div>
           <div class="inv">
             <div class="card">
               <h3>Recurring revenue</h3>
-              <p>$400 a chair a month, $355 of it contribution after the unit and cloud costs.</p>
+              <p>$400 a chair a month, hardware included. The model budgets $600 to build each unit, crane and oximeter set, which leaves $355 a month after unit and cloud costs.</p>
             </div>
             <div class="card">
               <h3>Evidence to collect</h3>
               <p>
-                With consent, pair camera signals and oximeter readings with independent nurse assessments.
+                With consent, pair all four signals with independent nurse assessments. We haven’t found a public
+                dataset like it.
               </p>
             </div>
             <div class="card">
               <h3>Regulatory work</h3>
-              <p>Clarify the pathway for each proposed use with regulatory counsel and seek FDA feedback.</p>
+              <p>
+                FDA has authorized camera software for spot checks of pulse and breathing (<a href="https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/denovo.cfm?id=DEN200019">DEN200019</a>) and
+                cleared a radar monitor (<a href="https://www.accessdata.fda.gov/cdrh_docs/pdf20/K202464.pdf">K202464</a>). Our use is different, so we ask FDA early.
+              </p>
             </div>
           </div>
           <h2 class="sub">Market</h2>
           <div class="mkt">
             <div class="card">
-              <span class="k">Psychiatric clinics only</span><strong>$153.6M</strong>
+              <span class="k">First market</span><strong>$153.6M</strong>
               <p>
-                Assume 8,000 US psychiatric treatment centers, four chairs each and $400 per chair per month
+                Assume 8,000 US treatment centers, four chairs each and $400 per chair per month
                 for 12 months.
               </p>
             </div>
@@ -620,12 +662,12 @@
               </p>
             </div>
             <div class="card">
-              <span class="k">Future research</span><strong>Hospital wards</strong>
+              <span class="k">If the same price holds elsewhere</span><strong>$711M</strong>
               <p>
-                Wards come next in the research plan. The figures here exclude hospitals, recovery rooms and
-                infusion centers.
+                Adds 6,436 surgery centers with six recovery bays each ($185.4M) and one in ten of 775,297
+                community hospital beds ($372.1M). Bays and share are our guesses, and none of it is in the model.
+                <a href="https://www.aha.org/statistics/fast-facts-us-hospitals">AHA beds</a>
               </p>
-              <a href="#why">Explore other care settings</a>
             </div>
           </div>
           <h2 class="sub">The plan in numbers</h2>
@@ -637,7 +679,7 @@
                 <div><span>Price per chair-month</span><b>$400</b></div>
                 <div><span>Contribution</span><b>$355</b></div>
                 <div><span>Cost to win a clinic</span><b>$9,000</b></div>
-                <div><span>Lifetime value to that cost</span><b>10.52x</b></div>
+                <div><span>Lifetime value to that cost, at 1.5% monthly churn</span><b>10.52x</b></div>
               </div>
             </div>
             <div class="card">
@@ -659,57 +701,70 @@
           </p>
           <h2 class="sub">Landscape and competition</h2>
           <p class="lead">
-            How does the proposed product compare with other approaches? This comparison reflects typical uses
-            and features vary by vendor.
+            Plenty of companies can point a camera at a patient. We looked for one that also holds their hand and
+            waits for an answer.
           </p>
           <table class="tbl stack">
             <thead>
               <tr>
                 <th>Who</th>
                 <th>What they do</th>
-                <th>Live watching</th>
-                <th>Nothing on the head</th>
-                <th>Scores sedation</th>
+                <th>Asks the patient for a response</th>
+                <th>Works with the camera covered</th>
+                <th>Starts at the dose</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Osmind</td>
-                <td>Records and REMS paperwork for ketamine and esketamine clinics</td>
-                <td>None found</td>
-                <td>Yes</td>
+                <td>LookDeep, care.ai, AvaSure</td>
+                <td>Hospital room cameras for falls and virtual sitting</td>
+                <td>By a remote sitter</td>
                 <td>No</td>
+                <td>None found</td>
+              </tr>
+              <tr>
+                <td>LIO Health (was Oxehealth)</td>
+                <td>Room camera that measures pulse and breathing, used on UK mental health wards</td>
+                <td>None found</td>
+                <td>No</td>
+                <td>None found</td>
+              </tr>
+              <tr>
+                <td>Videra Health</td>
+                <td>Video cart marketed to SPRAVATO clinics for REMS compliance</td>
+                <td>None found</td>
+                <td>No</td>
+                <td>Not stated</td>
               </tr>
               <tr>
                 <td>BIS, SedLine</td>
-                <td>EEG sedation monitors from Medtronic and Masimo, used in anesthesia</td>
-                <td>Yes</td>
-                <td>No, forehead sensor</td>
-                <td>Yes</td>
+                <td>Forehead EEG sedation monitors, used in anesthesia</td>
+                <td>No</td>
+                <td>No camera</td>
+                <td>No</td>
               </tr>
               <tr>
-                <td>LookDeep, care.ai, AvaSure</td>
-                <td>
-                  Hospital room cameras for falls and virtual sitting; LookDeep piloted ICU sedation scoring
-                  in 2022
-                </td>
-                <td>Yes</td>
-                <td>Yes</td>
-                <td>Pilot only</td>
+                <td>Osmind</td>
+                <td>Records and REMS paperwork. A partner we’d like to connect to</td>
+                <td>No</td>
+                <td>No camera</td>
+                <td>Paperwork only</td>
               </tr>
               <tr class="us">
                 <td>Keldo (proposed)</td>
-                <td>
-                  Chair-side unit and software for treatments that change consciousness, with the record
-                  drafted
-                </td>
+                <td>Crane, camera, radar and oximeter at one chair, with the record drafted</td>
+                <td>Yes, by hand</td>
                 <td>Yes</td>
                 <td>Yes</td>
-                <td>Yes, planned</td>
               </tr>
             </tbody>
           </table>
-          <p class="small" style="margin-top: 8px">Keldo features are design goals.</p>
+          <p class="small" style="margin-top: 8px">
+            From public materials, December 2026. Keldo’s column is a design goal. Asking a patient to squeeze isn’t
+            new in itself: Johnson &amp; Johnson’s SEDASYS <a href="https://www.accessdata.fda.gov/cdrh_docs/pdf8/P080009B.pdf">did it</a> for colonoscopy sedation and was
+            <a href="https://www.technologyreview.com/s/601141/automated-anesthesiologist-suffers-a-painful-defeat/">withdrawn in 2016</a>.
+            It gave the drug and competed with anesthesiologists. Keldo gives no drugs and works for the nurse.
+          </p>
           <h2 class="sub">Team</h2>
           <div class="two" style="margin-top: 16px">
             <div class="card">
@@ -726,8 +781,39 @@
               </p>
             </div>
           </div>
+          <h2 class="sub">Three chances to stop</h2>
+          <p class="lead">
+            The money goes out in stages. Each stage ends with a question, and a no still leaves something worth
+            building.
+          </p>
+          <ol class="gates">
+            <li>
+              <b>Month 2</b><span>$84K spent</span>
+              <h3>Do clinics want this?</h3>
+              <p>
+                Twenty directors interviewed and a regulatory memo in hand. If fewer than eight would host a pilot,
+                we take the same questions to same-day surgery recovery before building more.
+              </p>
+            </li>
+            <li>
+              <b>Month 5</b><span>$227K spent</span>
+              <h3>Do the signals hold up?</h3>
+              <p>
+                Crane, radar and camera tested on volunteers against reference devices, with pass marks written down
+                first. Whatever fails comes out. The crane, oximeter and record can stand without the camera.
+              </p>
+            </li>
+            <li>
+              <b>Month 11</b><span>$457K spent</span>
+              <h3>Does it help a real room?</h3>
+              <p>
+                Observational pilots beside normal care: missed events, false calls per chair each day, minutes of
+                charting, and what patients thought of the crane. Those results decide the seed round.
+              </p>
+            </li>
+          </ol>
           <h2 class="sub">What the pilots must prove</h2>
-          <p class="lead">The milestones below are targets. No clinical performance has been established.</p>
+          <p class="lead">These are targets. Nothing about Keldo’s clinical performance has been established yet.</p>
           <div class="risks">
             <div class="card">
               <h3>Reading sedation after a dose</h3>
@@ -760,8 +846,8 @@
             <div class="card">
               <h3>Alarms nurses trust</h3>
               <p>
-                Test paired signals, urgent exceptions and low-signal warnings. Nurses would review each alert
-                alongside the event log.
+                For small changes, the crane asks the patient first. Urgent readings skip that and call straight
+                away. Nurses review every call against the event log.
               </p>
               <p class="ans">
                 Months 5–11 · Compare false alarms and missed events against predefined targets.
@@ -770,8 +856,8 @@
             <div class="card">
               <h3>Patient comfort</h3>
               <p>
-                Design for local processing without identification or routine video storage. Training data
-                needs written consent, and we ask pilot patients directly how it felt.
+                A lid the patient can close, no identification and no routine video storage. Training data needs
+                written consent, and we ask pilot patients how it felt.
               </p>
               <p class="ans">Month 11 target · Summarize de-identified feedback, including objections.</p>
             </div>
@@ -786,8 +872,8 @@
             <div class="card">
               <h3>Larger companies following</h3>
               <p>
-                Focus on the outpatient chair. Test whether a consented dataset of paired signals and nurse
-                assessments can support a specific clinical claim.
+                A camera company can copy a camera. Responses to a squeeze, paired with doses, breathing and nurses’
+                scores, have to be collected one consenting patient at a time. We start early.
               </p>
               <p class="ans">Seed stage · Review evidence gaps with regulatory advisors.</p>
             </div>
@@ -863,8 +949,8 @@
             <details>
               <summary>What if sedation scoring takes longer to prove?</summary>
               <p class="a">
-                The pilots test that first. If scoring falls short, we’ll evaluate a narrower workflow for
-                importing oximeter readings and drafting records, subject to regulatory review.
+                Then we ship less, sooner. The crane, the oximeter link and the drafted record don’t depend on a
+                camera scoring anyone, though they still need regulatory review.
               </p>
             </details>
             <details>
@@ -877,18 +963,38 @@
               </p>
             </details>
             <details>
+              <summary>What if Keldo misses something and someone sues?</summary>
+              <p class="a">
+                Any monitor can miss something. We lower the odds by using signals that fail for different reasons,
+                hiding readings we can’t trust and keeping normal monitoring in place throughout the pilots. The
+                budget includes product liability cover. Before the first pilot, a lawyer reviews the consent forms,
+                the contracts and every claim we make.
+              </p>
+            </details>
+            <details>
+              <summary>Can one nurse run eight chairs with this?</summary>
+              <p class="a">
+                No, and we don’t sell it that way. Published guidance for the second phase of surgical recovery uses
+                <a href="https://reliasmedia.com/articles/36408-resource-9-patient-classification">one nurse to three patients</a>.
+                Our demo room has three people for eight chairs. Keldo is meant to help them reach the right chair
+                sooner and write less, and the pilots will test whether it does.
+              </p>
+            </details>
+            <details>
               <summary>Won't patients mind a camera?</summary>
               <p class="a">
-                We plan to ask patients directly. The proposed camera would process video at the chair. Any
-                recording for research or training would require separate, explicit consent.
+                Some will, and they can close it. In England, a patient on a mental health ward complained about remote monitoring and
+                <a href="https://www.doctors.net.uk/news/do-remote-monitoring-systems-compromise-patients-rights">the Ombudsman partly agreed, citing a lack of consent</a>.
+                We took that seriously: Keldo has a lid anyone can see, works with it shut, and belongs beside a
+                recliner for a few hours, not in a bedroom. Recording for research needs separate consent.
               </p>
             </details>
             <details>
               <summary>Cameras that read faces already exist. What is different?</summary>
               <p class="a">
-                Our proposed workflow starts when a nurse records a dose. It links a single chair to a
-                separate oximeter, a nurse alert and a draft record. We would test EHR integration with clinic
-                partners.
+                They watch. Keldo asks. The crane checks for a response by touch, so it still works in the dark, under an
+                eye mask or with the camera closed. It starts when a nurse records a dose, and it won’t start another
+                unless someone is free to respond.
               </p>
             </details>
           </div>
@@ -906,8 +1012,8 @@
           ></a>
           <p class="small" style="margin-top: 10px">
             Founded by Alyssa Lee. Concept only. Keldo has no FDA clearance. All patients and readings are
-            fictional. Original character illustrations and AI-generated renders show the concept. For
-            demonstration only.
+            fictional. The product images are rendered from our CAD model, the characters are illustrated and the
+            crane and penguin photo is AI-generated. For demonstration only.
           </p>
         </div>
         <ol class="src">
@@ -932,11 +1038,6 @@
             <a
               href="https://www.psychiatrictimes.com/view/nda-submission-complete-comp360-psilocybin-for-treatment-resistant-depression"
               >Psychiatric Times: psilocybin filing</a
-            >
-          </li>
-          <li>
-            <a href="https://compasspathways.com/wp-content/uploads/2022/05/Compass_APA_Poster_v5.1.pdf"
-              >Compass poster: session length</a
             >
           </li>
           <li>
@@ -987,6 +1088,7 @@
       const $ = (id) => document.getElementById(id);
     </script>
     <script src="room.js"></script>
+    <script src="crane.js"></script>
     <dialog id="keepsake" aria-labelledby="bird-title">
       <div class="bird-sheet">
         <button id="fold-close" aria-label="Close crane" autofocus>
@@ -1039,16 +1141,16 @@
                 <path d="M222 341L365 264 399 300Z" fill="#153b9c" />
               </g>
             </svg>
-            <button class="fold fold-head" aria-label="Fold 1, vision" aria-pressed="false">1</button>
+            <button class="fold fold-head" aria-label="Fold 1, the eye mask" aria-pressed="false">1</button>
             <button class="fold fold-tip" aria-label="Fold 2, privacy" aria-pressed="false">2</button>
-            <button class="fold fold-wing" aria-label="Fold 3, the mount" aria-pressed="false">3</button>
+            <button class="fold fold-wing" aria-label="Fold 3, the crane" aria-pressed="false">3</button>
           </div>
           <span id="discovered">0 of 3 folds opened</span>
         </div>
         <div class="bird-copy">
           <div aria-live="polite" aria-atomic="true">
             <h2 id="bird-title">Jo’s crane is yours.</h2>
-            <p id="bird-fact">Choose a numbered fold. Each one hides a design decision behind Keldo.</p>
+            <p id="bird-fact">Choose a numbered fold. Each one hides a reason Keldo is built this way.</p>
           </div>
           <div class="bird-actions">
             <a href="#model" class="btn pri" id="bird-link">Explore the chair in 3D</a>

@@ -34,28 +34,40 @@
   const story = [
     [$("chapter").textContent, $("bodycopy").textContent, $("context").textContent, $("next").textContent],
     [
-      "What changed in Chair 4?",
-      "Jo’s head dips. A minute later, her fingertip reading falls from 96% to 89%. Both changes appear in one alert.",
-      "Rewind the last two minutes, or let the team know you’re going to Jo.",
-      "Acknowledge & go to Jo",
+      "Squeeze back.",
+      "You’re Jo now. The treatment is starting to work and your eyelids weigh about as much as the chair.",
+      "When the crane squeezes, squeeze back.",
+      "Skip ahead",
     ],
     [
-      "Maya’s back at Jo’s side.",
-      "While Maya checks on Jo, Keldo drafts the timeline. Your tap added the time Maya responded.",
-      "Maya adds her assessment. Later, Jo hands her the crane. “You can keep this one.”",
+      "Maya’s phone lights up.",
+      "Two squeezes, no answer. Jo’s breathing has slowed, and her oxygen reading fell from 96% to 89%. One call carries all of it.",
+      "Rewind the last two minutes, or go to Jo.",
+      "I’m going to Jo",
+    ],
+    [
+      "“I missed one, didn’t I?”",
+      "“That’s how I knew to come,” says Maya. She’s been beside Chair 4 since 10:51.",
+      "While Maya looks after Jo, Keldo drafts the timeline. Maya adds her own assessment and signs it.",
       "One week later…",
     ],
     [
       "“He needed a friend.”",
       "Jo sets a paper penguin beside the crane. Maya slides them both a little closer. “Good. They can share a chair.”",
-      "The draft captured the readings. Maya remembered the joke.",
+      "The draft kept the times. Maya remembered the joke.",
+      "Who gets the crane next?",
+    ],
+    [
+      "Every chair has a Jo.",
+      "People get drowsy in ordinary places: after a scope, on infusion day, the night after surgery.",
+      "Pick someone. Send them the crane.",
       "Replay Jo’s story",
     ],
   ];
   const moments = [
-    { time: "10:48", oxygen: 96, posture: "Upright", y: 16 },
-    { time: "10:49", oxygen: 95, posture: "Head lowered", y: 26 },
-    { time: "10:50", oxygen: 89, posture: "Head lowered", y: 86 },
+    { time: "10:48", oxygen: 96, crane: "Squeezed back", breath: 14, y: 16 },
+    { time: "10:49", oxygen: 95, crane: "Missed one", breath: 10, y: 26 },
+    { time: "10:50", oxygen: 89, crane: "Missed two", breath: 8, y: 86 },
   ];
   const alertView = `
     <div class="event signal-event">
@@ -67,25 +79,92 @@
         <path class="trace" id="readingPath" fill="none" stroke="#ffa78e" stroke-width="4"/>
         <circle id="readingDot" r="7" fill="#ffa78e" stroke="#071629" stroke-width="2"/>
       </svg>
-      <div class="camera-readout"><span>Camera</span><b id="posture"></b></div>
+      <div class="camera-readout"><span>Crane</span><b id="posture"></b></div>
+      <div class="camera-readout"><span>Breaths a minute</span><b id="breaths"></b></div>
     </div>`;
   const chartView = `
     <div class="event chart">
       <div>Chair 4 · Jo <b>Draft record</b></div>
       <div><time>10:12</time> Dose recorded</div>
-      <div><time>10:49</time> Head position changed</div>
-      <div><time>10:50</time> SpO₂ 89% · Alert sent</div>
-      <div class="signed"><time>10:51</time> Maya acknowledged</div>
-      <div>Clinical assessment pending</div>
+      <div><time>10:49</time> First squeeze missed</div>
+      <div><time>10:50</time> Second missed · SpO₂ 89% · Call sent</div>
+      <div class="signed"><time>10:51</time> Maya at the chair</div>
+      <div>Maya’s assessment goes here</div>
     </div>`;
+  const squeezeView = `
+    <div id="palm">
+      <img src="crane.webp" alt="A cobalt handpiece shaped like a folded paper crane" width="800" height="640">
+      <span class="ring" aria-hidden="true"></span>
+      <i class="lids" aria-hidden="true"></i>
+      <button id="answer" class="squeeze">Squeeze back</button>
+    </div>`;
+  const people = [
+    ["Ray", "After a scope", "Ray’s colonoscopy is done and he’s telling the nurse about the sandwich he’s going to have. He nods off at “mustard.” The crane squeezes. He squeezes back and finishes the order."],
+    ["Lena", "Infusion day", "Lena grades homework through every infusion. When her pen stops moving, the crane checks in. She squeezes back. She isn’t asleep. It’s just a very long essay."],
+    ["Ivy", "The night after surgery", "Ivy asked for the camera’s eye to be closed, so it’s closed. At 3 a.m. the crane and her oximeter are still keeping her company."],
+    ["Theo", "Wisdom teeth", "Theo wakes up convinced the crane is a real bird. He has named it. Nobody corrects him."],
+  ];
+  const flockView =
+    '<div id="flock"><div class="perches">' +
+    people
+      .map(([name, place], i) => '<button data-perch="' + i + '" aria-pressed="false"><b>' + name + "</b><span>" + place + "</span></button>")
+      .join("") +
+    '</div><img class="flyer" src="crane-flyer.svg" alt=""><p id="landing" aria-live="polite"></p></div>';
+  let hold;
+  function playSqueeze() {
+    let n = 0;
+    const palm = $("palm"),
+      answer = $("answer");
+    hold = squeezer({
+      button: answer,
+      pulse: palm,
+      every: 4200,
+      onAnswer(seconds) {
+        if (n > 1) return;
+        n++;
+        $("context").textContent =
+          (seconds === null ? "You got there first." : seconds.toFixed(1) + " seconds.") +
+          (n === 1 ? " Maya’s phone stays quiet. One more." : " Good. Now close your eyes for a moment.");
+        palm.dataset.sleep = n;
+        if (n === 2) {
+          hold.stop();
+          answer.disabled = true;
+          setTimeout(() => {
+            if (chapter !== 1) return;
+            palm.dataset.sleep = 3;
+            palm.classList.remove("beat");
+            void palm.offsetWidth;
+            palm.classList.add("beat");
+            answer.textContent = "Jo is asleep";
+            $("chapter").textContent = "The crane squeezes again.";
+            $("bodycopy").textContent = "It waits. It squeezes a second time, a little longer.";
+            $("context").textContent = "Nobody squeezes back.";
+            $("next").textContent = "Who notices?";
+          }, 1500);
+        }
+      },
+    });
+    hold.start();
+  }
+  function perch() {
+    const buttons = [...document.querySelectorAll("[data-perch]")];
+    const land = (i) => {
+      $("flock").dataset.at = i;
+      buttons.forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+      $("landing").textContent = people[i][2];
+    };
+    buttons.forEach((b, i) => (b.onclick = () => land(i)));
+    land(0);
+  }
   const seek = $("rewind");
   function showMoment() {
     const i = Number(seek.value),
       m = moments[i];
     $("signalTime").textContent = m.time;
     $("oxygen").textContent = m.oxygen + "%";
-    $("posture").textContent = m.posture;
-    seek.setAttribute("aria-valuetext", m.time + ", oxygen saturation " + m.oxygen + "%, " + m.posture);
+    $("posture").textContent = m.crane;
+    $("breaths").textContent = m.breath;
+    seek.setAttribute("aria-valuetext", m.time + ", oxygen saturation " + m.oxygen + "%, crane " + m.crane);
     $("readingPath").setAttribute(
       "d",
       moments
@@ -100,21 +179,24 @@
   let chapter = 0;
   function scene(n) {
     chapter = n;
+    hold?.stop();
     ["chapter", "bodycopy", "context", "next"].forEach((k, i) => ($(k).textContent = story[n][i]));
     $("meeting").hidden = n !== 0;
     if (!n) greet();
-    $("reunion").hidden = n !== 3;
-    $("sceneOverlay").hidden = n === 0 || n === 3;
-    $("sceneOverlay").innerHTML = n === 1 ? alertView : n === 2 ? chartView : "";
-    $("timeline").hidden = n !== 1;
-    if (n === 1) {
+    $("reunion").hidden = n !== 4;
+    $("sceneOverlay").hidden = n === 0 || n === 4;
+    $("sceneOverlay").innerHTML = ["", squeezeView, alertView, chartView, "", flockView][n];
+    $("timeline").hidden = n !== 2;
+    if (n === 1) playSqueeze();
+    if (n === 2) {
       seek.value = "2";
       showMoment();
     }
+    if (n === 5) perch();
     $("back").hidden = !n;
-    $("save").hidden = n !== 3;
-    $("chapterNo").textContent = n + 1 + " / 4";
-    $("position").style.width = (n + 1) * 25 + "%";
+    $("save").hidden = n < 4;
+    $("chapterNo").textContent = n + 1 + " / " + story.length;
+    $("position").style.width = ((n + 1) / story.length) * 100 + "%";
     $("chapter").focus({ preventScroll: true });
     $("story").scrollIntoView({ block: "start" });
   }
@@ -122,31 +204,14 @@
   $("next").onclick = () => scene((chapter + 1) % story.length);
 
   const parts = [...document.querySelectorAll("#parts details")];
-  const pins = [...document.querySelectorAll("[data-part]")];
-  function indicate() {
-    pins
-      .filter((x) => x.tagName === "BUTTON")
-      .forEach((x) => x.setAttribute("aria-pressed", parts[x.dataset.part].open));
-  }
-  parts.forEach((item, i) =>
+  parts.forEach((item) =>
     item.addEventListener("toggle", () => {
       if (item.open)
         parts.forEach((other) => {
           if (other !== item) other.open = false;
         });
-      indicate();
     }),
   );
-  pins.forEach(
-    (pin) =>
-      (pin.onclick = () => {
-        const i = +pin.dataset.part;
-        parts.forEach((d, k) => (d.open = i === k));
-        indicate();
-        if (pin.tagName === "BUTTON" && innerWidth < 850) parts[i].scrollIntoView({ block: "center" });
-      }),
-  );
-  indicate();
 
   // Parametric visualization, no image capture or model inference.
   const face = $("face"),
@@ -204,7 +269,7 @@
     face.innerHTML =
       '<path stroke="#6392c2" stroke-width="1.5" fill="none" d="M25 64V42H47M353 42H375V64M25 236V258H47M353 258H375V236"/>' +
       (mode === 2
-        ? '<text x="200" y="148" text-anchor="middle" fill="#ffd4a4" font-size="19">Camera view blocked</text>'
+        ? '<text x="200" y="148" text-anchor="middle" fill="#ffd4a4" font-size="19">Eye closed</text>'
         : '<g transform="rotate(' +
           tilt +
           ' 200 175)">' +
@@ -214,27 +279,26 @@
             ? '<rect x="116" y="97" width="168" height="58" rx="25" fill="#253c60" stroke="#92aac5"/><text x="200" y="131" fill="white" text-anchor="middle">Eye mask</text>'
             : eye(167) + eye(233)) +
           "</g>") +
-      '<text x="200" y="284" fill="#97f1dd" text-anchor="middle" font-size="14">Fingertip SpO₂  96%  ·  Pulse  72 bpm</text>';
+      '<text x="200" y="284" fill="#97f1dd" text-anchor="middle" font-size="14">Still reporting: crane, breathing, oxygen 96%</text>';
     $("opening").textContent = mode ? "—" : open + "%";
     $("tilt").textContent = mode === 2 ? "—" : tilt + "°";
     $("blinks").textContent = mode ? "—" : Math.round(17 - f * 0.12);
     $("vlev").textContent = mode
-      ? "Estimate withheld"
+      ? "No guess from the camera"
       : SED[f < 20 ? 5 : f < 45 ? 4 : f < 70 ? 3 : f < 88 ? 2 : 1];
-    $("vchip").textContent = mode ? "Low signal" : f >= 70 ? "Alert" : f >= 45 ? "Watch" : "Simulated";
+    $("vchip").textContent = mode ? "Crane still on" : f >= 70 ? "Alert" : f >= 45 ? "Watch" : "Simulated";
     $("vchip").className = "badge " + (mode || (f >= 45 && f < 70) ? "watch" : f >= 70 ? "alert" : "");
     $("limitation").textContent = mode
-      ? "Visual prompt unavailable. Check the view and assess the patient directly."
-      : "Illustrative response only. Move the slider and try the prompt again.";
+      ? "With no view of the eyes, the camera says so and stops guessing. Send a squeeze: the crane doesn’t need to see."
+      : "Slide toward drowsy, then send another squeeze.";
   }
   function update() {
     clearTimeout(timer);
     clearInterval(timing);
     clearTimeout(done);
-    ask.disabled = !!mode;
-    fx.disabled = mode === 2;
+    ask.disabled = false;
     $("prompt").hidden = true;
-    $("response").textContent = mode ? "—" : "Unsent";
+    $("response").textContent = "Not sent";
     render();
   }
   modes.forEach(

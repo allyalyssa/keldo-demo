@@ -5,21 +5,21 @@
   const facts = [
     [
       "What if Jo wears an eye mask?",
-      "The design would mark eye signals as unavailable. The fingertip sensor can still report oxygen independently. Try covering the lens in the simulation.",
+      "The camera admits it can’t see her eyes. The crane still squeezes, the radar still follows her breathing and the oximeter still reads her oxygen.",
       "#how",
-      "Block the camera",
+      "Cover the camera",
     ],
     [
-      "What leaves the room?",
-      "The plan is to process images on the unit and share readings and events with the care team. No routine video storage or facial identification is planned.",
-      "#unit",
-      "Explore local processing",
-    ],
-    [
-      "Why attach it to the chair?",
-      "A fixed mount keeps the camera close, but Jo’s face moves when she reclines. Tilt the camera in the 3D model to see how the angle changes.",
+      "Who can close the eye?",
+      "Jo can. The lid is a real piece of plastic, so everyone in the room can see whether the camera is open. No routine video is stored.",
       "#model",
-      "Adjust the camera in 3D",
+      "Close it in 3D",
+    ],
+    [
+      "Why a crane?",
+      "A folded crane is a wish for someone to get well. This one is soft, fits in a palm and gives a doctor’s old question a gentler voice: are you still with me?",
+      "#diff",
+      "Read the research behind it",
     ],
   ];
   const seen = new Set();
@@ -32,7 +32,6 @@
     if (e.target === layer) layer.close();
   };
   $("bird-link").onclick = () => {
-    if ($("bird-link").hash === "#unit") document.querySelector('[data-part="1"]').click();
     if ($("bird-link").hash === "#how") document.querySelector("#modes button:last-child").click();
     layer.close();
   };
@@ -69,6 +68,7 @@
       if (!$("chair3d").getContext("webgl2", { antialias: true, alpha: true }))
         throw new Error("WebGL2 unavailable");
       await load("vendor/three.min.js");
+      await load("keldo-unit.js");
       await load("chair.js");
       window.createChair();
       panel.querySelector(".studio-controls").inert = false;
@@ -78,7 +78,7 @@
       $("chair3d").hidden = true;
       panel.querySelector(".view-tools").hidden = true;
       panel.querySelector(".studio-controls").innerHTML =
-        '<h3>Explore the camera design</h3><p>This view requires WebGL 2. Try the interactive close-up below to inspect the lens, processor and chair mount.</p><a href="#unit" class="btn pri">View camera details</a>';
+        '<h3>Explore the camera design</h3><p>This view requires WebGL 2. Try the interactive close-up below to see what’s inside.</p><a href="#unit" class="btn pri">View camera details</a>';
     }
   }
   const watcher = new IntersectionObserver(

@@ -21,7 +21,9 @@ const LABEL = {
 };
 const CX = [130, 335, 540, 745],
   CY = [175, 465],
-  STATION = { x: 868, y: 330 };
+  STATION = { x: 884, y: 330 },
+  STAFF = ["Maya", "Sam", "Priya"],
+  SCRUBS = ["#58a6ff", "#7ee0c0", "#f2b66d"];
 let chairs,
   t,
   speed = 4,
@@ -32,7 +34,7 @@ let chairs,
   lastLog = -1,
   capAt = 0,
   cur = [],
-  nurseAt = -1,
+  staffAt = [],
   roomSeen = false;
 const hm = (m) => {
   const x = Math.round(630 + m),
@@ -85,7 +87,7 @@ function vit(c, e) {
     ev = c.ev;
   if (ev && !ev.done && e >= ev.start) {
     spo2 = c.sb - Math.min(9.5, (e - ev.start) * 3.5);
-    sed = Math.min(sed, 2);
+    sed = Math.min(sed, e >= ev.start + 2 ? 2 : 3);
     hr += 6;
   }
   return {
@@ -105,7 +107,7 @@ function status(c, v) {
 }
 function reset() {
   t = 0;
-  nurseAt = -2;
+  staffAt = STAFF.map(() => null);
   sel = 3;
   poolI = 8;
   chairs = START.map((e, i) => mk(i, e));
@@ -137,8 +139,9 @@ function buildRoom() {
     h += `<g class="chair" id="ch${i}" data-i="${i}" tabindex="0" role="button" aria-pressed="false" aria-label="Chair ${i + 1}, simulated patient">
  <rect id="gl${i}" x="${x - 92}" y="${y - 118}" width="184" height="236" rx="14" fill="none" stroke="#456282" stroke-width="2"/><polygon id="cn${i}" points="${x + 80},${y - dir * 68} ${x + 12},${y - dir * 58} ${x + 12},${y - dir * 30}" fill="rgba(88,166,255,.10)"/><rect x="${x - 50}" y="${up ? y - 95 : y + 45}" width="100" height="50" rx="16" fill="#2a3440"/><rect x="${x - 58}" y="${y - 48}" width="116" height="96" rx="14" fill="#3e5b76"/><rect x="${x - 44}" y="${up ? y + 48 : y - 98}" width="88" height="50" rx="12" fill="#2a3440"/><rect x="${x - 34}" y="${up ? y - 10 : y - 50}" width="68" height="60" rx="12" fill="#5681a4" id="bk${i}"/><ellipse cx="${x}" cy="${y - dir * 22}" rx="30" ry="16" fill="#7d8fa0"/><circle id="hd${i}" cx="${x}" cy="${y - dir * 44}" r="17" fill="#c9a48a" stroke="#0d1117" stroke-width="2"/><rect x="${x + 66}" y="${y - dir * 20 - 22}" width="58" height="44" rx="6" fill="#0d1117" stroke="#456282"/><text id="sp${i}" x="${x + 95}" y="${y - dir * 20 + 8}" text-anchor="middle" font-size="22" font-weight="600" fill="#eef6ff" font-family="Manrope">96</text><rect x="${x + 68}" y="${y - dir * 68 - 8}" width="24" height="16" rx="6" fill="#e2e8f0"/><circle cx="${x + 80}" cy="${y - dir * 68}" r="4" fill="#1e40af"/><rect id="dm${i}" x="${x - 50}" y="${up ? y - 112 : y + 106}" width="0" height="6" rx="3" fill="#a5a0ff"/><text x="${x - 82}" y="${up ? y - 126 : y + 142}" font-size="19" font-weight="600" fill="#eef6ff">Chair ${i + 1}</text><text id="st${i}" x="${x + 84}" y="${up ? y - 126 : y + 142}" text-anchor="end" font-size="15" fill="#aec6db">Stable</text></g>`;
   });
-  h +=
-    '<g class="nurse" id="nurse" style="pointer-events:none;transform:translate(868px,320px)"><ellipse cx="0" cy="34" rx="24" ry="7" fill="rgba(0,0,0,.4)"/><ellipse cx="0" cy="14" rx="23" ry="17" fill="#58a6ff"/><circle cx="0" cy="-10" r="13" fill="#b88a6e" stroke="#0d1117" stroke-width="2"/><text x="0" y="60" text-anchor="middle" font-size="15" fill="#eef6ff">Nurse</text></g>';
+  STAFF.forEach((name, i) => {
+    h += `<g class="nurse" id="nurse${i}" style="pointer-events:none;transform:translate(${STATION.x}px,${STATION.y - 85 + i * 74}px)"><ellipse cx="0" cy="34" rx="24" ry="7" fill="rgba(0,0,0,.4)"/><ellipse cx="0" cy="14" rx="23" ry="17" fill="${SCRUBS[i]}"/><circle cx="0" cy="-10" r="13" fill="${["#b88a6e", "#e0b08c", "#8d5f48"][i]}" stroke="#0d1117" stroke-width="2"/><text x="0" y="50" text-anchor="middle" font-size="16" font-weight="600" fill="#eef6ff">${name}</text></g>`;
+  });
   sv.innerHTML = h;
   sv.addEventListener("click", (e) => {
     const g = e.target.closest(".chair");
@@ -173,6 +176,12 @@ function step(dt) {
     }
     const b = c.e;
     c.e += dt;
+    if (b < 0 && c.e >= 0 && chairs.filter(attended).length + waiting() >= STAFF.length) {
+      c.e = -0.01;
+      if (!c.flags.held) note(c, "Dose held. Nobody is free to take the next call.");
+      c.flags.held = true;
+      return;
+    }
     if (b < 0 && c.e >= 0) note(c, "Dose given, watch window started", -c.e);
     if (b < 40 && c.e >= 40) note(c, "BP check due", 40 - c.e);
     if (b < 42 && c.e >= 42 && !c.bp40) {
@@ -191,6 +200,8 @@ function step(dt) {
     }
   });
 }
+const waiting = () => chairs.filter((c) => c.flags.alerted && !attended(c)).length;
+const attended = (c) => !!c.ev && c.ev.ack != null && !c.ev.done;
 function draw(force) {
   $("clock").textContent = hm(t);
   $("ptime").textContent = hm(t);
@@ -207,7 +218,7 @@ function draw(force) {
       c.flags.assessed = false;
       note(
         c,
-        `Simulated alert: SpO2 ${v.spo2}%, ${SED[v.sed].toLowerCase()}. Added to the demo board.`,
+        `Simulated call: no squeeze back, SpO2 ${v.spo2}%, ${SED[v.sed].toLowerCase()}.`,
         0,
         true,
       );
@@ -251,12 +262,13 @@ function draw(force) {
     mobile.dataset.alert = s === "alert";
     mobile.lastChild.textContent = label;
   });
-  const busy = chairs.findIndex((c) => c.ev && c.ev.ack != null && !c.ev.done);
+  const posts = STAFF.map((_, who) => chairs.findIndex((c) => attended(c) && c.ev.who === who));
+  const free = posts.indexOf(-1);
   const alarmC = open.find((c) => c.i === sel) || open[0];
   $("nhot").hidden = !alarmC;
   if (alarmC) {
     const id = alarmC.i,
-      owner = busy === id;
+      owner = attended(alarmC);
     const title =
       "Chair " +
       (id + 1) +
@@ -265,7 +277,7 @@ function draw(force) {
       " · " +
       open.length +
       " open" +
-      (open.length > 1 ? " · Backup needed" : "");
+      (free < 0 && open.some((c) => !attended(c)) ? " · Call backup" : "");
     if ($("nhott").textContent !== title) $("nhott").textContent = title;
     $("nhots").textContent =
       "SpO₂ " +
@@ -273,17 +285,16 @@ function draw(force) {
       "% · " +
       (owner
         ? alarmC.ev.reviewed
-          ? "Reviewed · awaiting follow-up"
-          : "Acknowledged · needs bedside review"
-        : "Unclaimed");
+          ? STAFF[alarmC.ev.who] + " checked · awaiting follow-up"
+          : STAFF[alarmC.ev.who] + " is at the chair"
+        : "No squeeze back · unclaimed");
     $("nhot").dataset.i = id;
     $("ack").hidden = owner;
-    $("ack").disabled = busy >= 0;
-    $("ack").textContent =
-      busy >= 0 ? "Maya is at Chair " + (busy + 1) + " · escalate for backup" : "Acknowledge";
+    $("ack").disabled = free < 0;
+    $("ack").textContent = free < 0 ? "All three are with patients · call backup" : "Send " + STAFF[free];
     $("check-bed").hidden = !owner;
     $("check-bed").textContent = alarmC.ev?.reviewed ? "Load scripted follow-up" : "Simulate bedside review";
-    const key = open.map((c) => c.i).join(",") + "|" + id + "|" + busy;
+    const key = open.map((c) => c.i).join(",") + "|" + id + "|" + posts;
     const pending = $("pending");
     if (pending.dataset.key !== key) {
       pending.dataset.key = key;
@@ -296,12 +307,12 @@ function draw(force) {
           "Chair " +
           (c.i + 1) +
           " · " +
-          (busy === c.i ? "Maya responding" : "Unclaimed · backup needed") +
+          (attended(c) ? STAFF[c.ev.who] + " responding" : "Unclaimed") +
           " →";
         button.onclick = () => {
           sel = c.i;
           draw(true);
-          $(sel === busy ? "check-bed" : "nhott").focus({ preventScroll: true });
+          $(attended(c) ? "check-bed" : "nhott").focus({ preventScroll: true });
         };
         pending.append(button);
       }
@@ -319,12 +330,14 @@ function draw(force) {
       .filter(Boolean)
       .join(". ") || "No simulated alerts at this time.";
 
-  if (busy !== nurseAt) {
-    nurseAt = busy;
-    const n = $("nurse");
-    if (busy < 0) n.style.transform = `translate(${STATION.x}px,${STATION.y - 10}px)`;
-    else n.style.transform = `translate(${CX[busy % 4] - 75}px,${busy < 4 ? CY[0] + 105 : CY[1] - 110}px)`;
-  }
+  posts.forEach((at, who) => {
+    if (at === staffAt[who]) return;
+    staffAt[who] = at;
+    $("nurse" + who).style.transform =
+      at < 0
+        ? `translate(${STATION.x}px,${STATION.y - 85 + who * 74}px)`
+        : `translate(${CX[at % 4] - 75}px,${at < 4 ? CY[0] + 105 : CY[1] - 110}px)`;
+  });
   detail(force);
 }
 const CHK =
@@ -339,6 +352,11 @@ function detail(force) {
   $("dend").textContent = live ? hm(t - c.e + 120) : "-";
   $("dbp0").textContent = c.off ? "-" : c.bp0;
   $("dbp40").textContent = (live && c.bp40) || (live ? `Due at ${hm(t - c.e + 40)}` : "-");
+  $("dsqueeze").textContent = !live
+    ? "-"
+    : x.v.sed <= 2
+      ? "Missed two in a row"
+      : hm(t - (c.e % 3)) + " · answered";
   $("dmin").textContent = live ? c.min + "%" : "-";
   $("dsed").textContent = live ? SED[c.deep] : "-";
   const sv = $("spark"),
@@ -409,11 +427,12 @@ $("ack").onclick = () => {
     c = chairs[i];
   if (!c || cur[i].s !== "alert" || $("ack").disabled) return;
   if (!c.ev || c.ev.done) c.ev = { start: c.e - 2, ack: null, done: false };
+  c.ev.who = STAFF.findIndex((_, who) => !chairs.some((o) => attended(o) && o.ev.who === who));
   c.ev.ack = c.e;
-  note(c, "Maya acknowledged. Bedside review pending.");
+  note(c, STAFF[c.ev.who] + " accepted the call. Bedside review pending.");
   sel = i;
   setRun(false);
-  if (tour === 2) showCap("The call is still open. Simulate Maya’s bedside review to continue.", false);
+  if (tour === 2) showCap("The call is still open. Simulate Maya’s bedside check to continue.", false);
   draw(true);
   $("check-bed").focus();
 };
@@ -491,10 +510,33 @@ $("dip").onclick = () => {
     return;
   }
   $("cap").hidden = true;
-  c.ev = { start: Math.max(0, c.e - 2.25), ack: null, done: false, scripted: true };
+  startEvent(c);
+};
+function startEvent(...list) {
+  for (const c of list) c.ev = { start: Math.max(0, c.e - 2.25), ack: null, done: false };
   setRun(true);
   draw(true);
   $("nhot").scrollIntoView({ block: "center" });
+}
+$("trio").onclick = () => {
+  const ready = chairs.filter(
+    (c) => !c.off && c.e >= 3 && c.e < 105 && !(c.ev && !c.ev.done && c.e >= c.ev.start),
+  );
+  if (ready.length < 3) {
+    showCap("Fewer than three patients are free for this test. Reset the room and try again.", true);
+    return;
+  }
+  const picks = ready.slice(0, 3);
+  sel = picks[0].i;
+  showCap(
+    `Chairs ${picks.map((c) => c.i + 1).join(", ")} all need someone. ${
+      chairs.some(attended)
+        ? "Someone is already with a patient, so the last call will need backup."
+        : "Send Maya, then open the next call and send Sam, then Priya."
+    }`,
+    true,
+  );
+  startEvent(...picks);
 };
 $("play").onclick = () => setRun(!run);
 document.querySelectorAll("[data-sp]").forEach(
@@ -507,7 +549,7 @@ document.querySelectorAll("[data-sp]").forEach(
 function endTour() {
   tour = -1;
   $("tour").textContent = "Play the guided tour";
-  $("dip").disabled = false;
+  $("dip").disabled = $("trio").disabled = false;
   $("play").disabled = false;
   document.querySelectorAll("[data-sp]").forEach((x) => (x.disabled = false));
 }
@@ -534,7 +576,7 @@ $("tour").onclick = () => {
   sel = 3;
   speed = 1;
   $("tour").textContent = "Exit tour";
-  $("dip").disabled = true;
+  $("dip").disabled = $("trio").disabled = true;
   document.querySelectorAll("[data-sp]").forEach((x) => {
     x.setAttribute("aria-pressed", x.dataset.sp === "1");
     x.disabled = true;
@@ -542,7 +584,7 @@ $("tour").onclick = () => {
   setRun(true);
   draw(true);
   showCap(
-    "It’s 10:30. Look at Chair 4. Each number is a simulated fingertip oxygen reading. The purple bars are fictional dissociation estimates.",
+    "It’s 10:30. Jo is in Chair 4. The number beside each chair is a simulated oxygen reading. Every few minutes the crane squeezes, and she squeezes back.",
     false,
   );
   $("cap").scrollIntoView({ block: "start" });
@@ -551,14 +593,14 @@ function advanceTour() {
   if (tour === 0 && t >= 5) {
     tour = 1;
     sel = 3;
-    showCap("Jo is in Chair 4. Watch her alert reach Maya’s phone as both simulated readings change.", false);
+    showCap("Watch Chair 4. When Jo misses two squeezes, one call reaches the whole team.", false);
   }
   if (tour === 1 && t >= 20) {
     tour = 2;
     sel = 3;
     setRun(false);
     $("play").disabled = true;
-    showCap("Chair 4 needs a check. Acknowledge the alert on Maya’s phone to continue.", false);
+    showCap("Jo didn’t squeeze back. Send Maya to Chair 4. Sam and Priya stay free for anyone else.", false);
     $("ack").focus({ preventScroll: true });
     $("nhot").scrollIntoView({ block: "center" });
   }

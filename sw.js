@@ -1,7 +1,7 @@
-﻿// Bump the release on every change to the demo or deck. Let older tabs finish
+// Bump the release on every change to the demo or deck. Let older tabs finish
 // with their own bundle before activating an update.
 const prefix = "keldo-shell:" + self.registration.scope + ":";
-const current = prefix + "2026-12-21.1";
+const current = prefix + "2026-12-21.2";
 const files = [
   "index.html",
   "deck.html",
@@ -17,7 +17,14 @@ const files = [
   "visit.svg",
   "drill.css",
   "drill.js",
-  "camera.png",
+  "care.css",
+  "crane.js",
+  "keldo-unit.js",
+  "unit-open.webp",
+  "unit-closed.webp",
+  "unit-inside.webp",
+  "crane.webp",
+  "crane-flyer.svg",
   "one-week-later.png",
   "jo-crane.svg",
   "keldo-logo.png",

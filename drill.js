@@ -1,149 +1,164 @@
 (() => {
-  // Fictional staff calls. No physiological reading can start or close a call.
-  const ids = [2, 4, 6],
-    people = ["Maya", "Team A", "Team B"];
-  const rows = ids.map((id, i) => {
-    const row = document.createElement("div");
-    row.className = "call";
-    row.innerHTML = "<b>Chair " + id + "</b><span></span><button></button>";
-    $("calls").append(row);
-    const button = row.querySelector("button");
-    button.onclick = () => advance(i);
-    return { row, button, text: row.querySelector("span") };
-  });
+  // A tabletop drill. Nothing here reads a patient or calls anyone.
+  const crew = ["Maya", "Sam", "Priya"],
+    CALLS = [2, 4, 6],
+    DEAD = [3, 7];
   const pressed = (id) => $(id).getAttribute("aria-pressed") === "true";
   const set = (id, on) => $(id).setAttribute("aria-pressed", String(on));
-  let calls = [],
-    fallback = false;
-  $("fallback").onclick = () => {
-    fallback = true;
+  const tiles = Array.from({ length: 8 }, (_, i) => {
+    const li = document.createElement("li");
+    li.innerHTML = "<b>Chair " + (i + 1) + "</b><span></span>";
+    $("board").append(li);
+    return li;
+  });
+  // chair -> { who, here }. People keep the patient they have until that chair is settled.
+  const post = new Map();
+  let timer, note;
+  const away = () => pressed("lunch") && ![...post.values()].some((p) => p.who === "Priya");
+  const idle = () => crew.filter((n) => !(n === "Priya" && away()) && ![...post.values()].some((p) => p.who === n));
+  function assign() {
+    const calls = pressed("three") ? CALLS : [],
+      dead = pressed("dead") ? DEAD : [];
+    note = "";
+    for (const chair of [...post.keys()]) if (![...calls, ...dead].includes(chair)) post.delete(chair);
+    for (const chair of [...calls, ...dead]) {
+      if (post.has(chair)) continue;
+      let who = idle()[0];
+      if (!who && calls.includes(chair)) {
+        // A patient in trouble outranks watching a chair whose unit is down.
+        const from = dead.find((d) => post.has(d));
+        if (from) {
+          who = post.get(from).who;
+          post.delete(from);
+          note = who + " left Chair " + from + " for a patient who needs hands. Backup covers Chair " + from + ". ";
+        }
+      }
+      if (who) post.set(chair, { who, here: false });
+    }
+    if (pressed("lunch") && !away()) note += "Priya is with a patient, so lunch waits. ";
+    clearTimeout(timer);
+    if ([...post.values()].some((p) => !p.here))
+      timer = setTimeout(() => {
+        for (const p of post.values()) p.here = true;
+        render();
+      }, 1600);
     render();
-  };
-  function nextPerson() {
-    return people.findIndex(
-      (_, person) => (person === 0 || !pressed("no-team")) && !calls.some((c) => c.person === person),
-    );
   }
-  function advance(i) {
-    const call = calls[i];
-    if (!call || pressed("lan") || call.arrived) return;
-    if (call.person === null) {
-      const person = nextPerson();
-      if (person < 0) return;
-      call.person = person;
-    } else call.arrived = true;
-    render();
-  }
-  $("start-calls").onclick = () => {
-    fallback = false;
-    calls = calls.length ? [] : ids.map(() => ({ person: null, arrived: false }));
-    if (!calls.length) for (const id of ["wan", "lan", "no-team"]) set(id, false);
-    render();
-  };
-  for (const id of ["wan", "lan", "no-team"])
+  const switches = ["three", "dead", "lunch", "wan", "lan"];
+  for (const id of switches)
     $(id).onclick = () => {
       set(id, !pressed(id));
-      if (id === "lan" && pressed(id)) {
-        for (const c of calls) c.arrived = false;
-      }
-      if (id !== "wan" && pressed(id)) fallback = false;
-      if (id === "no-team" && pressed(id))
-        for (const c of calls) {
-          if (c.person > 0) {
-            c.person = null;
-            c.arrived = false;
-          }
-        }
-      render();
+      if (id === "wan" || id === "lan") render();
+      else assign();
     };
+  $("clear-drill").onclick = () => {
+    for (const id of switches) set(id, false);
+    assign();
+  };
   function render() {
-    const active = calls.length > 0,
-      broken = pressed("lan"),
-      short = pressed("no-team");
-    const unmet = calls.filter((c) => c.person === null).length;
-    const waiting = calls.filter((c) => !c.arrived).length;
-    $("start-calls").textContent = active ? "Reset drill" : "Start three calls";
-    $("wan").disabled = !navigator.onLine;
-    $("wan").textContent = !navigator.onLine
-      ? "Browser offline"
-      : pressed("wan")
-        ? "Restore internet"
-        : "Cut internet";
-    $("lan").textContent = broken ? "Restore local link" : "Cut local link";
-    $("no-team").textContent = short ? "Restore backup" : "Remove backup";
-    $("links-state").textContent =
-      "Drill · Internet " +
-      (!navigator.onLine || pressed("wan") ? "off" : "on") +
-      " / Local link " +
-      (broken ? "down" : "up");
-    $("dispatch").dataset.warn = active && (broken || waiting > 0);
-    $("call-title").textContent = broken
-      ? "Local link lost · delivery unknown"
-      : !active
-        ? "Choose a failure or start the drill"
-        : unmet
-          ? unmet + " of 3 calls unclaimed"
-          : waiting
-            ? waiting + " of 3 awaiting arrival"
-            : "Three arrivals confirmed";
-    $("call-note").textContent = broken
-      ? "Chair alarms stay local. The board cannot confirm who is responding. Use the clinic’s separate emergency call route."
-      : !active
-        ? "All three chairs will request help together. Choose where Maya responds first."
-        : !waiting
-          ? "The drill ends at arrival. All three patients still need clinical assessment."
-          : short
-            ? "Backup unavailable. Escalate through the clinic’s emergency plan. Maya can only take one call."
-            : unmet
-              ? "All three calls are open to the response team. Simulate each responder accepting a single call."
-              : "An accepted call stays open. Confirm each arrival separately.";
-    $("fallback").hidden = !active || (!broken && !short);
-    $("fallback").disabled = fallback;
-    $("fallback").textContent = fallback
-      ? "Separate call simulated · response unconfirmed"
-      : "Simulate a separate emergency call";
-    rows.forEach(({ row, text, button }, i) => {
-      const call = calls[i],
-        owner = people[call?.person],
-        next = nextPerson();
-      row.dataset.stage = !active
-        ? "idle"
-        : broken
-          ? "lost"
-          : call.arrived
-            ? "arrived"
-            : owner
-              ? "accepted"
-              : "open";
-      text.textContent = !active
-        ? "On standby"
-        : broken
-          ? "Local alarm · status unknown"
-          : owner
-            ? owner + (call.arrived ? " at bedside · call open" : " accepted · en route")
-            : short && next < 0
-              ? "Uncovered · escalate"
-              : "Emergency call · unclaimed";
-      button.hidden = !active;
-      button.disabled = broken || !!call?.arrived || (!owner && next < 0);
-      button.textContent = broken
-        ? "Link down"
-        : call?.arrived
-          ? "At bedside"
-          : owner
-            ? "Confirm arrival"
-            : next < 0
-              ? "No backup"
-              : people[next] + " accepts";
-      button.setAttribute("aria-label", button.textContent + " · Chair " + ids[i]);
+    const calls = pressed("three") ? CALLS : [],
+      dead = pressed("dead") ? DEAD : [],
+      jobs = calls.length + dead.length,
+      cut = pressed("lan"),
+      short = jobs - post.size,
+      free = idle().length;
+    tiles.forEach((li, i) => {
+      const chair = i + 1,
+        p = post.get(chair),
+        call = calls.includes(chair),
+        fault = dead.includes(chair);
+      li.dataset.state = !call && !fault ? "ok" : p?.here ? "here" : cut ? "local" : p ? "going" : "open";
+      li.lastChild.textContent = call
+        ? p?.here
+          ? p.who + " is here"
+          : cut
+            ? "Alarm at the chair"
+            : p
+              ? p.who + " is going"
+              : "Backup called"
+        : fault
+          ? p?.here
+            ? "Unit down · " + p.who + " watching"
+            : cut
+              ? "Unit silent"
+              : p
+                ? "Unit down · " + p.who + " is going"
+                : "Unit down · backup called"
+          : cut
+            ? "On its own"
+            : "Squeezed back";
     });
+    $("dispatch").dataset.warn = short > 0 || cut;
+    $("call-title").textContent = cut
+      ? "The units can’t reach the board."
+      : !jobs
+        ? free + " people free. New doses can start."
+        : short
+          ? "Short by " + short + ". Backup is already being called."
+          : jobs + " chairs, " + jobs + " people. Everyone has someone.";
+    $("call-note").textContent = cut
+      ? "Each unit is designed to run on its own battery and sound its own alarm. The board says it’s out of touch and tells staff to walk the room. It never shows an old reading as if it were live."
+      : note +
+        (short
+          ? "More help is needed than there are people in the room, so the clinic’s own emergency route gets the overflow. No new dose can start."
+          : jobs
+            ? (free
+                ? free + (free === 1 ? " person is" : " people are") + " still free. "
+                : "Nobody is free for the next call, so no new dose can start. ") +
+              (dead.length
+                ? "A unit that goes quiet is treated as an alarm, and a person watches that chair until it’s replaced."
+                : "Each person takes one patient. Nobody is asked to be in two places.")
+            : "Pick something to go wrong. Then pick something else on top of it.");
+    $("links-state").textContent =
+      (pressed("wan") ? "Internet down · nothing changes in the room" : "Internet up") +
+      (cut ? " · Clinic network down" : " · Clinic network up");
   }
-  addEventListener("online", render);
-  addEventListener("offline", render);
-  render();
+  assign();
+
+  // Erlang's loss formula: the chance a new call finds every responder already with someone.
+  const inputs = ["c-chairs", "c-people", "c-rate", "c-mins"].map($);
+  function blocked(people, load) {
+    let b = 1;
+    for (let k = 1; k <= people; k++) b = (load * b) / (k + load * b);
+    return b;
+  }
+  const pct = (v) => (v >= 0.0995 ? Math.round(v * 100) : v >= 0.00095 ? (v * 100).toFixed(1) : "<0.1") + "%";
+  function odds() {
+    const [chairs, people, rate, mins] = inputs.map((x) => +x.value),
+      load = (chairs * rate * mins) / 60;
+    $("o-chairs").textContent = chairs;
+    $("o-people").textContent = people;
+    $("o-rate").textContent = rate.toFixed(2).replace(/0$/, "");
+    $("o-mins").textContent = mins + " min";
+    $("odds").textContent = pct(blocked(people, load));
+    $("odds-text").textContent =
+      "of calls would find " +
+      (people === 1 ? "that one person" : "all " + people + " people") +
+      " already busy.";
+    $("odds-bars").innerHTML = [1, 2, 3, 4, 5]
+      .map((n) => {
+        const v = blocked(n, load);
+        return (
+          '<li data-on="' +
+          (n === people) +
+          '"><span>' +
+          n +
+          (n === 1 ? " person" : " people") +
+          '</span><i style="--w:' +
+          Math.max(0.6, v * 100).toFixed(1) +
+          '%"></i><b>' +
+          pct(v) +
+          "</b></li>"
+        );
+      })
+      .join("");
+  }
+  inputs.forEach((x) => (x.oninput = odds));
+  odds();
+
   // Synthetic samples have an illustrative freshness window. A good packet
   // cannot dismiss the need for review after any interruption.
-  const faults = ["drop", "stale", "noise", "blind", "conflict"];
+  const faults = ["drop", "stale", "noise", "blind", "lost", "conflict"];
   let needsCheck = false,
     holdOxygen = false;
   function bedside() {
@@ -163,21 +178,33 @@
           ? "Poor signal quality"
           : "";
     const blind = pressed("blind");
-    const mismatch = pressed("conflict");
+    const mismatch = pressed("conflict"),
+      lost = pressed("lost");
     if (problem || mismatch) holdOxygen = true;
-    const reason = [problem, mismatch ? "Bedside check disagrees" : "", blind ? "Camera blocked" : ""]
+    const reason = [
+      problem,
+      mismatch ? "Bedside check disagrees" : "",
+      lost ? "Two squeezes missed" : "",
+      blind ? "Camera eye closed" : "",
+    ]
       .filter(Boolean)
       .join(" · ");
-    if (reason) needsCheck = true;
+    // A closed eye is a choice the patient can make, so it is shown but never raises a call by itself.
+    if (problem || mismatch || lost) needsCheck = true;
     $("sample").textContent = holdOxygen ? "—" : packet.spo2 + "%";
-    $("image-state").textContent = blind ? "No view" : "Head upright";
+    $("image-state").textContent = blind ? "Eye closed" : "Head upright";
+    $("crane-state").textContent = lost ? "No answer" : "Squeezed back";
+    $("breath-state").textContent = "14 a minute";
     $("quality").dataset.warn = needsCheck;
-    $("quality").textContent = reason
-      ? reason + ". Check at bedside. Restore inputs to retest."
+    const urgent = problem || mismatch || lost;
+    $("quality").textContent = urgent
+      ? reason + ". Someone goes to look. The other signals can’t talk Keldo out of it."
       : needsCheck
-        ? "Inputs restored. Independent check still pending."
-        : "Inputs available. A reading alone cannot confirm Jo’s condition.";
-    $("verify-signal").hidden = !!reason || !needsCheck;
+        ? "Everything is back. The call stays open until a person has checked on Jo."
+        : blind
+          ? "Camera eye closed. The crane, breathing and oxygen carry on without it."
+          : "All four agree. That still isn’t a diagnosis.";
+    $("verify-signal").hidden = !!urgent || !needsCheck;
   }
   for (const id of faults)
     $(id).onclick = () => {
@@ -189,11 +216,11 @@
     bedside();
   };
   $("verify-signal").onclick = () => {
-    if (faults.some(pressed)) return;
+    if (faults.some((id) => id !== "blind" && pressed(id))) return;
     needsCheck = false;
     holdOxygen = false;
     bedside();
-    $("quality").textContent = "Simulated check logged. Sensor accuracy remains unverified.";
+    $("quality").textContent = "A person checked on Jo and closed the call.";
     $("fresh").focus({ preventScroll: true });
   };
   bedside();
