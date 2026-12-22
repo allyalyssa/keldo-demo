@@ -20,7 +20,7 @@
           </svg>
         </div>
         <div class="body">
-          <h1>Eight chairs.<br />One pair<br />of eyes.</h1>
+          <h1>Chair 4.<br />Something<br />changed.</h1>
           <p class="tagline">A chair-side camera concept for the hours after a dose.</p>
           <p class="meta">Alyssa Lee &nbsp; · &nbsp; $750K pre-seed</p>
         </div>
@@ -38,7 +38,7 @@
         </div>
         <h2>Jo brought a paper crane.</h2>
         <div class="split">
-          <img class="pair" src="first-visit.png" alt="A blue paper crane on the arm of a recliner" />
+          <img class="pair" src="visit.svg" alt="Jo offers her paper crane to Maya in a sunlit clinic" />
           <div>
             <p class="quote">“Does he need <em>a chart?</em>”</p>
             <p class="lead">
@@ -46,7 +46,7 @@
               if Jo needs her?
             </p>
             <p class="small">
-              Fictional scene, illustrated with AI. SPRAVATO requires at least two hours of monitoring,
+              Fictional visit with original characters. SPRAVATO requires at least two hours of monitoring,
               including pulse oximetry, and a provider assessment before a patient leaves.
             </p>
           </div>
@@ -100,17 +100,17 @@
           </div>
           <div class="step">
             <b>03</b><strong>Check</strong>
-            <p>Combine the camera signal with oxygen and pulse from the oximeter.</p>
+            <p>Withhold stale or poor readings. Flag missing inputs at the chair.</p>
             <span class="connector"></span>
           </div>
           <div class="step">
             <b>04</b><strong>Act</strong>
-            <p>Show one state per chair and ask the nurse to assess and respond.</p>
+            <p>Keep every open call visible. Request backup for simultaneous calls.</p>
           </div>
         </div>
         <p class="assumption">
-          The pilot would test each signal against independent observations. Clinical staff remain responsible
-          for assessment.
+          Test against independent measurements and rehearse outages with clinical teams. No clinical accuracy
+          has been established.
         </p>
         <div class="num">4 / 10</div>
       </section>
@@ -129,7 +129,7 @@
             <div class="chairs">
               <div class="chair">
                 <div class="dot"></div>
-                <b>Chair 1</b><span>Ready</span>
+                <b>Chair 1</b><span>Review</span>
               </div>
               <div class="chair">
                 <div class="dot"></div>
@@ -137,7 +137,7 @@
               </div>
               <div class="chair">
                 <div class="dot"></div>
-                <b>Chair 3</b><span>Calm</span>
+                <b>Chair 3</b><span>No alert</span>
               </div>
               <div class="chair alert">
                 <div class="dot"></div>
@@ -145,7 +145,7 @@
               </div>
               <div class="chair">
                 <div class="dot"></div>
-                <b>Chair 5</b><span>Calm</span>
+                <b>Chair 5</b><span>No alert</span>
               </div>
               <div class="chair">
                 <div class="dot"></div>
@@ -153,11 +153,11 @@
               </div>
               <div class="chair">
                 <div class="dot"></div>
-                <b>Chair 7</b><span>Calm</span>
+                <b>Chair 7</b><span>No alert</span>
               </div>
               <div class="chair">
                 <div class="dot"></div>
-                <b>Chair 8</b><span>Calm</span>
+                <b>Chair 8</b><span>No alert</span>
               </div>
             </div>
           </div>
@@ -428,5 +428,6 @@
       fit();
       fromHash();
     </script>
+    <script src="offline.js"></script>
   </body>
 </html>

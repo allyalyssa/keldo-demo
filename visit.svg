@@ -1,0 +1,107 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="title">
+<title id="title">Jo shows Maya her paper crane in Chair 4</title>
+<style>
+@media (prefers-reduced-motion:no-preference){
+#maya {transform-origin:555px 261px;animation:nod 4.6s ease-in-out 1}
+#jo {transform-origin:239px 307px;animation:tilt 4.6s ease-in-out 1}
+#gift {transform-origin:231px 432px;animation:offer 4.6s ease-in-out 1}
+#hand {transform-origin:488px 415px;animation:hello 4.6s ease-in-out 1}
+.eyes {transform-box:fill-box;transform-origin:center;animation:blink 4.5s linear 1}
+#jo .eyes {animation-delay:.28s}
+}
+@keyframes nod{0%,36%,71%,100%{transform:rotate(0)}49%,64%{transform:rotate(-8deg)}57%{transform:rotate(-3deg)}}
+@keyframes tilt{0%,100%{transform:rotate(0)}30%,68%{transform:rotate(6deg)}}
+@keyframes offer{0%,100%{transform:rotate(0)}32%,72%{transform:rotate(-9deg)}}
+@keyframes hello{0%,35%,100%{transform:rotate(0)}59%,76%{transform:rotate(12deg)}}
+@keyframes blink{0%,23%,27%,74%,78%,100%{transform:scaleY(1)}25%,76%{transform:scaleY(.09)}}
+</style>
+<defs>
+ <linearGradient id="wall" x2="1" y2="1"><stop stop-color="#ffe9c2"/><stop offset="1" stop-color="#fef4e8"/></linearGradient>
+ <linearGradient id="sky" x2=".3" y2="1"><stop stop-color="#98d2ff"/><stop offset="1" stop-color="#e5faf9"/></linearGradient>
+ <linearGradient id="seat" x2="1" y2=".25"><stop stop-color="#274778"/><stop offset="1" stop-color="#46689d"/></linearGradient>
+ <linearGradient id="scrub" x2="1" y2=".4"><stop stop-color="#308aff"/><stop offset="1" stop-color="#194ac9"/></linearGradient>
+ <linearGradient id="sweater" x2="1" y2=".3"><stop stop-color="#ef7b4b"/><stop offset="1" stop-color="#ffad65"/></linearGradient>
+ <linearGradient id="skin" x2=".6" y2="1"><stop stop-color="#ffd7ae"/><stop offset="1" stop-color="#f6ae80"/></linearGradient>
+ <linearGradient id="brown" x2=".7" y2="1"><stop stop-color="#cb8253"/><stop offset="1" stop-color="#a5533d"/></linearGradient>
+ <linearGradient id="hair"><stop stop-color="#2b2336"/><stop offset="1" stop-color="#503342"/></linearGradient>
+</defs>
+<path fill="url(#wall)" d="M0 0h800v600H0z"/>
+<rect x="274" y="-70" width="423" height="380" rx="12" fill="#ecc899"/>
+<rect x="262" y="-72" width="424" height="369" rx="12" fill="url(#sky)" stroke="#fffdf2" stroke-width="18"/>
+<circle cx="391" cy="92" r="50" fill="#fff6c9"/>
+<path d="M271 208Q320 143 386 205Q438 138 540 222V285H271" fill="#a7d5c9"/>
+<path d="M271 255Q348 199 398 245Q516 183 596 234L676 210V289H271" fill="#7fbaae"/>
+<path stroke="#fffdf5" stroke-width="15" d="M478 0V294M268 155H676"/>
+<rect x="224" y="282" width="499" height="25" fill="#fffcf4" rx="7"/>
+<path fill="#fffaeb" d="M253 307H474L0 516V402z" opacity=".8"/>
+<path fill="#ebc49e" d="M0 504H800V600H0z"/>
+<path fill="#c7997c" d="M0 504H800V511H0z"/>
+<g transform="translate(738 415)">
+<path stroke="#376557" stroke-width="6" fill="none" d="M3 8Q5-134-53-175M6 4Q-8-136 41-202M8 3L62-100"/>
+<path fill="#438572" d="M-5-77Q-78-87-86-211Q-5-169-5-77M11-113Q2-230 61-246Q79-164 11-113"/>
+<path fill="#72a887" d="M5-65Q28-142 97-148Q80-68 5-65M0-12Q-76-60-69-109Q-9-108 0-12"/>
+<path d="M-54 0H61L46 107H-39z" fill="#c57553"/><rect x="-60" y="-10" width="126" height="24" rx="7" fill="#e79466"/>
+</g>
+<!-- Upholstery and folded blanket -->
+<path d="M75 520L5 211Q-3 166 46 162L225 144Q279 138 295 196L380 487Z" fill="#182f56"/>
+<path d="M117 510L39 208Q28 167 78 160L237 144Q277 140 295 198L375 497Z" fill="url(#seat)"/>
+<path d="M77 206L145 456" fill="none" stroke="#7895b7" stroke-width="3"/>
+<rect x="53" y="205" width="47" height="52" rx="11" fill="#fdf6e5" transform="rotate(-13 53 205)"/>
+<path d="M81 215L70 235L91 230M83 218L88 242" fill="none" stroke="#214078" stroke-width="5" stroke-linejoin="round"/>
+<path d="M125 481Q94 373 167 337Q243 280 291 354L345 463L376 527H148Z" fill="url(#sweater)"/>
+<path d="M163 348Q212 388 268 338" stroke="#ffe0a6" stroke-width="10" fill="none"/>
+<path d="M191 283L203 343Q237 368 256 335L241 279" fill="#de895d"/>
+<g id="jo">
+ <path d="M143 315Q101 313 107 253L103 201Q88 130 165 126Q262 109 281 178L287 269Q291 315 244 326Z" fill="#512e34"/>
+ <rect x="148" y="160" width="167" height="161" rx="58" fill="url(#skin)" transform="rotate(-6 231 240)"/>
+ <path d="M116 278Q87 215 112 159Q149 92 238 124Q298 125 304 182Q254 191 232 167Q222 222 170 225L166 282Z" fill="#683934"/>
+ <path d="M127 177Q143 138 193 143" stroke="#945044" stroke-width="9" stroke-linecap="round" fill="none"/>
+ <circle cx="158" cy="259" r="20" fill="#f5b07f"/><circle cx="156" cy="275" r="7" fill="#ffdf81"/>
+ <g class="eyes" fill="#402830"><rect x="229" y="223" width="11" height="20" rx="6"/><rect x="284" y="216" width="10" height="20" rx="5"/></g>
+ <g stroke="#693939" stroke-width="6" fill="none" stroke-linecap="round"><path d="M220 209q9-8 19-4M282 200q8-4 15 1M251 266q14 13 28-5"/></g>
+ <ellipse cx="217" cy="258" rx="16" ry="9" fill="#eb8568" opacity=".64"/>
+</g>
+<path d="M241 471Q366 415 442 484L575 607H161Z" fill="#97c5cf"/>
+<path d="M300 484Q386 454 432 516L486 600H393Z" fill="#77adb9"/>
+<!-- Maya wears blue scrubs and a staff badge -->
+<path d="M490 495H675L713 610H467Z" fill="#183875"/>
+<path d="M523 262L599 257Q673 257 688 320L724 494L652 512L651 480L660 536L471 542L487 365L452 361L461 313Q475 273 523 262" fill="url(#scrub)"/>
+<path d="M516 250L522 272L552 310L594 267L585 211H526Z" fill="#904330"/>
+<path d="M509 262L551 314L602 258" fill="none" stroke="#1748b0" stroke-width="11"/>
+<path d="M489 369L454 356L435 400Q428 430 455 445Q485 467 511 425L523 381" fill="url(#brown)"/>
+<path d="M666 395L714 381L730 489Q732 537 689 539Q660 540 664 503L669 470Z" fill="url(#brown)"/>
+<path d="M646 297Q674 285 691 315L718 385L645 411L621 339Q617 313 646 297" fill="#205edb"/>
+<path d="M458 317Q471 276 508 293Q541 301 535 340L524 393L445 367Z" fill="#368aff"/>
+<g transform="rotate(-6 584 357)"><rect x="566" y="345" width="59" height="43" rx="6" fill="#fafaf7"/><rect x="589" y="336" width="13" height="15" rx="3" fill="#13396a"/><circle cx="581" cy="366" r="7" fill="#4285da"/><path d="M594 363h22m-22 8h15" stroke="#6282b5" stroke-width="4"/></g>
+<g id="maya">
+ <circle cx="620" cy="86" r="61" fill="url(#hair)"/>
+ <path d="M591 95q26 0 47 35" fill="none" stroke="#e59250" stroke-width="12"/>
+ <rect x="454" y="68" width="186" height="172" rx="66" fill="url(#hair)"/>
+ <rect x="453" y="104" width="168" height="156" rx="59" fill="url(#brown)" transform="rotate(7 537 182)"/>
+ <path d="M446 142Q433 74 512 60Q608 54 630 146L609 207Q554 179 535 126Q495 158 446 142" fill="url(#hair)"/>
+ <path d="M467 105Q488 81 520 84" fill="none" stroke="#654052" stroke-width="9" stroke-linecap="round"/>
+ <circle cx="607" cy="203" r="20" fill="#b96543"/><circle cx="612" cy="220" r="7" fill="#ffcd74"/>
+ <g class="eyes" fill="#2e1b28"><rect x="470" y="171" width="10" height="19" rx="5"/><rect x="525" y="179" width="11" height="19" rx="6"/></g>
+ <path d="M468 158q9-5 18-1M526 164q9-4 18 5M482 210q12 17 30 5" fill="none" stroke="#3f2126" stroke-width="6" stroke-linecap="round"/>
+ <ellipse cx="550" cy="211" rx="17" ry="8" fill="#d27659"/>
+</g>
+<g id="hand">
+ <path d="M496 403Q507 433 482 448Q445 458 413 409L402 392Q393 377 409 374Q424 372 437 383Q422 359 438 354Q452 350 464 377Z" fill="url(#brown)"/>
+</g>
+<rect x="38" y="459" width="335" height="152" rx="40" fill="#193662"/>
+<rect x="37" y="454" width="332" height="67" rx="33" fill="url(#seat)"/>
+<path d="M78 506H329" stroke="#5272a0" stroke-width="3"/>
+<g id="gift">
+ <path d="M224 419L290 418L323 403Q339 392 342 411L380 407Q409 404 404 427Q394 451 354 457L229 469Z" fill="url(#skin)"/>
+ <path d="M220 410L279 411L283 473L217 474Q165 474 157 422Q153 390 179 384Q206 378 220 410Z" fill="#f79456"/>
+ <path stroke="#ffba75" stroke-width="9" d="M263 410L267 474"/>
+ <g stroke-linejoin="round">
+  <path d="M352 385L383 323L415 337L390 338L372 403Z" fill="#16398c"/>
+  <path d="M378 371L302 300L319 386L359 411Z" fill="#398cfa"/>
+  <path d="M304 390L264 343L364 383L361 409Z" fill="#1554dc"/>
+  <path d="M301 386L374 378L351 413L322 409Z" fill="#163aa7"/>
+  <path d="M323 390L274 398L349 410L374 378Z" fill="#56acff"/>
+  <path d="M351 413L354 387L374 378Z" fill="#2266ea"/>
+ </g>
+</g>
+</svg>

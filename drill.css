@@ -1,0 +1,335 @@
+#demo .small a,
+#safety-plan a {
+  color: var(--primary);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+#clinics .lead {
+  max-width: 64ch;
+}
+#clinics h3 {
+  font-size: clamp(22px, 2.3vw, 32px);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.practice,
+.bed {
+  background: #10223c;
+  color: #fff;
+  border-radius: 20px;
+  padding: clamp(16px, 3vw, 38px);
+}
+.practice {
+  margin: 28px 0 50px;
+}
+.drillbar,
+.wire {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#clinics button,
+.dbtn #assess {
+  font: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  min-height: 46px;
+  border-radius: 10px;
+  padding: 9px 16px;
+  border: 1px solid #607799;
+  background: transparent;
+  color: inherit;
+  line-height: 1.3;
+}
+#clinics #start-calls,
+#clinics .call button:not(:disabled),
+#clinics #verify-signal {
+  background: #e1edff;
+  color: #10223c;
+  border-color: transparent;
+}
+#clinics #start-calls {
+  background: #fff;
+  margin-right: auto;
+}
+#clinics button:enabled:hover,
+.dbtn #assess:enabled:hover {
+  background: #315ad8;
+  color: white;
+}
+#clinics button[aria-pressed="true"] {
+  background: #ffb597;
+  color: #391b16;
+  border-color: transparent;
+}
+#dispatch {
+  margin: 30px 0 20px;
+}
+#dispatch h3,
+.practice p,
+.bed p,
+.call b {
+  color: inherit;
+}
+#dispatch[data-warn="true"] h3,
+#quality[data-warn="true"],
+.call:is([data-stage="lost"], [data-stage="open"]) span {
+  color: #ffba9f;
+}
+#call-note,
+.wire,
+#quality,
+.bed-data span,
+#pending {
+  font-size: 15px;
+  color: #d0e1fd;
+  line-height: 1.55;
+  margin-top: 8px;
+}
+.call {
+  display: grid;
+  grid-template-columns: 100px 1fr minmax(170px, auto);
+  gap: 8px 16px;
+  border-top: 1px solid #38506d;
+  align-items: center;
+  padding: 12px 0;
+  min-height: 72px;
+}
+.call span {
+  color: #cee2ff;
+  font-weight: 600;
+}
+.call[data-stage="arrived"] span {
+  color: #83e8cd;
+}
+#clinics button:disabled {
+  cursor: default;
+  color: #c9d8ec;
+  opacity: 1;
+}
+.wire {
+  border-top: 1px solid #38506d;
+  padding-top: 18px;
+  justify-content: space-between;
+  gap: 4px 16px;
+  font-size: 14px;
+}
+#integrity {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 6%;
+}
+#integrity p {
+  margin: 14px 0 18px;
+}
+#integrity .bed p {
+  margin-bottom: 0;
+}
+#integrity #verify-signal {
+  margin-top: 14px;
+}
+.bed-name {
+  font-size: 16px;
+  font-weight: 700;
+  border-bottom: 1px solid #38506d;
+  padding-bottom: 16px;
+}
+.bed-data {
+  display: flex;
+  align-items: flex-start;
+  gap: 12%;
+  margin-top: 14px;
+}
+.bed-data span {
+  display: block;
+}
+.bed-data strong {
+  font-size: clamp(42px, 4.2vw, 60px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+.bed-data b {
+  display: block;
+  font-size: clamp(20px, 2vw, 27px);
+  margin-top: 8px;
+}
+#safety-plan {
+  margin-top: 32px;
+  border-top: 1px solid var(--line);
+  padding: 22px 0;
+}
+#safety-plan summary {
+  font-weight: 700;
+  cursor: pointer;
+  font-size: clamp(18px, 1.7vw, 23px);
+}
+#safety-plan p {
+  margin-top: 16px;
+  max-width: 86ch;
+}
+#pending {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+#pending:empty {
+  display: none;
+}
+#pending button {
+  text-align: left;
+  padding: 10px 12px;
+  color: white;
+  border: 1px solid #eab1a6;
+  background: #49242e;
+}
+
+#nhot {
+  min-width: 0;
+}
+#nhot button:disabled {
+  color: #ffe1da;
+  background: transparent;
+  opacity: 1;
+}
+#nhot button {
+  padding: 8px;
+}
+#nhot #check-bed {
+  background: #fce5dc;
+}
+
+#demo .dbtn button {
+  min-height: 44px;
+  white-space: normal;
+}
+#demo .dbtn #assess {
+  font-size: 14px;
+  padding: 8px 12px;
+}
+#demo .dbtn #assess:disabled {
+  cursor: default;
+}
+#demo .bar,
+#clinics button,
+#demo button {
+  scroll-margin-top: 100px;
+}
+#clinics button:focus-visible,
+#nhot button:focus-visible {
+  outline: 3px solid #5bafff;
+  outline-offset: 3px;
+}
+#sceneArt #meeting {
+  object-fit: cover;
+  object-position: 50% 44%;
+}
+@media (max-width: 850px) {
+  #integrity {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .practice {
+    margin-bottom: 36px;
+  }
+  #clinics #start-calls {
+    margin-right: 0;
+  }
+}
+@media (max-width: 620px) {
+  .call {
+    grid-template-columns: 1fr auto;
+    gap: 5px;
+    font-size: 15px;
+    min-height: 60px;
+  }
+  .call button {
+    grid-column: 2;
+    grid-row: 1/3;
+    max-width: 115px;
+  }
+  .call span {
+    grid-column: 1;
+    font-size: 14px;
+  }
+  .drillbar,
+  .faults {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  #clinics button {
+    font-size: 14px;
+    padding: 8px 6px;
+  }
+  #dispatch {
+    margin: 20px 0 14px;
+  }
+  #call-note,
+  .wire,
+  #quality {
+    font-size: 14px;
+  }
+  .bed-data {
+    gap: 22px;
+  }
+  .wire span {
+    display: block;
+  }
+  #sceneArt:has(#meeting:not([hidden])) {
+    aspect-ratio: 4/3;
+  }
+}
+
+#clinics #fallback {
+  margin: 0 0 16px;
+  color: white;
+  background: #733747;
+  border-color: #ffb597;
+}
+#clinics #fallback:disabled {
+  background: transparent;
+}
+#clinics .bed-data strong {
+  color: white;
+}
+#clinics .call button:enabled:hover,
+#clinics #start-calls:hover,
+#clinics #verify-signal:hover {
+  background: #c6ddff;
+  color: #10223c;
+}
+#clinics .call button:enabled:active {
+  transform: translateY(1px);
+}
+#clinics .bed {
+  align-self: stretch;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+#clinics #verify-signal {
+  align-self: flex-start;
+}
+#clinics #safety-plan summary {
+  line-height: 1.45;
+}
+
+.faults {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+#clinics .faults button {
+  padding-inline: 6px;
+}
+#clinics #fresh {
+  background: #194de1;
+  color: white;
+  border-color: transparent;
+}
+#clinics #fresh:hover {
+  background: #103aaa;
+}

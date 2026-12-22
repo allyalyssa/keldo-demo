@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="fonts.css" />
     <link rel="stylesheet" href="keldo.css" />
     <link rel="stylesheet" href="explore.css" />
+    <link rel="stylesheet" href="drill.css" />
   </head>
   <body>
     <header>
@@ -26,7 +27,7 @@
         <button type="button" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
         <nav id="links" aria-label="Sections">
           <a href="#story">Jo’s story</a><a href="#demo">Simulator</a><a href="#model">3D camera</a
-          ><a href="#clinics">For clinics</a><a href="#investors">Investors</a>
+          ><a href="#clinics">Safety drill</a><a href="#investors">Investors</a>
         </nav>
         <a class="btn" href="deck.html"
           >Pitch deck
@@ -40,7 +41,7 @@
         <div class="in hero">
           <div class="intro">
             <h1>
-              Eight chairs.<br /><span>One pair <br />of eyes.</span>
+              Chair 4.<br /><span>Something <br />changed.</span>
             </h1>
             <p class="lead">
               Keldo is a chair-side camera and software concept for psychiatric clinics. It would alert a
@@ -84,10 +85,10 @@
             <div id="sceneArt">
               <img
                 id="meeting"
-                src="first-visit.png"
-                alt="Jo’s blue paper crane perched on the armrest of Chair 4"
-                width="1536"
-                height="1024"
+                src="visit.svg"
+                alt="Jo offers a blue paper crane to Maya, her nurse, beside Chair 4"
+                width="800"
+                height="600"
               />
               <img
                 id="reunion"
@@ -102,7 +103,7 @@
               <div id="lines" aria-live="polite" aria-atomic="true">
                 <h2 tabindex="-1" id="chapter">“Does he need a chart?”</h2>
                 <p id="bodycopy">
-                  Jo sets a paper crane on the armrest. Maya, her nurse, smiles. “Only if he takes a chair.”
+                  Jo holds out a paper crane. Maya, her nurse, smiles. “Only if he takes a chair.”
                 </p>
                 <p id="context">
                   Jo settles into Chair 4. Maya steps away to check on another patient. Then her phone lights
@@ -144,7 +145,8 @@
             and see what gets logged. The clock runs faster than real time.
           </p>
           <p class="small">
-            Eight simulated chairs. This is a software demonstration. Clinical staffing needs vary.
+            Eight fictional patients. No real alerts are sent.
+            <a href="#clinics">Try three emergencies at once →</a>
           </p>
           <div class="bar">
             <button class="go" id="tour">Play the guided tour</button>
@@ -171,32 +173,34 @@
                   <title>Simulated eight-chair room</title>
                 </svg>
               </div>
-              <div id="chairList" aria-label="Select a chair"></div>
+              <div id="chairList" role="group" aria-label="Select a chair"></div>
               <div class="legend">
-                <span><i style="--c: #30363d"></i>Stable</span><span><i style="--c: #d29922"></i>Watch</span
+                <span><i style="--c: #30363d"></i>No alert</span><span><i style="--c: #d29922"></i>Watch</span
                 ><span><i style="--c: #f78166"></i>Alert</span><span><i style="--c: #79c0ff"></i>Review</span
                 ><span><i style="--c: #a5a0ff"></i>Dissociation estimate</span><span>Number = SpO₂ (%)</span>
               </div>
             </div>
             <div class="side">
-              <div class="phone" aria-label="Nurse's phone">
+              <div class="phone" role="group" aria-label="Nurse's phone">
                 <div class="notch"></div>
                 <div class="ptime" id="ptime">10:30</div>
                 <div class="pdate">Nurse's phone</div>
                 <div class="note hot" id="nhot" hidden>
                   <div class="app"><span>Keldo</span><span>now</span></div>
-                  <b aria-live="polite" id="nhott">Chair 4</b
+                  <b aria-live="polite" id="nhott" tabindex="-1">Chair 4</b
                   ><span id="nhots" class="small" style="color: #ffc2b8"></span
-                  ><button id="ack">Acknowledge, I'm going</button>
+                  ><button id="ack">Acknowledge</button
+                  ><button id="check-bed" hidden>Simulate bedside review</button>
+                  <div id="pending" aria-live="polite"></div>
                 </div>
                 <div class="note" id="nsum">
                   <div class="app"><span>Keldo</span><span>live</span></div>
-                  <b id="nsumt">All chairs calm</b><span id="nsums" class="small"></span>
+                  <b id="nsumt">No open alerts</b><span id="nsums" class="small"></span>
                 </div>
               </div>
               <aside class="rec" aria-label="Selected chair record">
                 <div>
-                  <h3 id="dtitle">Chair 4</h3>
+                  <h3 id="dtitle" tabindex="-1">Chair 4</h3>
                   <p class="small">Monitoring record, drafted live. The nurse reviews and signs.</p>
                 </div>
                 <dl class="kv">
@@ -223,7 +227,8 @@
                   <ul class="checks" id="checks"></ul>
                 </div>
                 <div class="dbtn">
-                  <button class="sign" id="sign" disabled>Simulate sign-off</button
+                  <button id="assess" disabled>Simulate assessment</button
+                  ><button class="sign" id="sign" disabled>Simulate sign-off</button
                   ><button id="copy">Copy record</button>
                 </div>
               </aside>
@@ -432,76 +437,83 @@
 
       <section class="band" id="clinics">
         <div class="in">
-          <h2>What would change for a clinic?</h2>
+          <h2>Three calls. One nurse on hand.</h2>
           <p class="lead">
-            Explore capacity with two hypothetical staffing scenarios. Keldo hasn’t demonstrated any increase
-            in capacity. Actual staffing depends on clinical judgment and local requirements.
+            Three emergency calls come in at the same moment. Maya can take one chair. Who’s on the way to the
+            other two?
           </p>
-          <div class="calc">
-            <form id="calc">
-              <label for="ch"
-                >Treatment chairs<input id="ch" type="number" min="1" max="60" value="6" inputmode="numeric"
-              /></label>
-              <label for="st"
-                >Staff watching patients<input
-                  id="st"
-                  type="number"
-                  min="1"
-                  max="20"
-                  value="2"
-                  inputmode="numeric"
-              /></label>
-              <label for="r0"
-                >Chairs one person watches today<input
-                  id="r0"
-                  type="number"
-                  min="1"
-                  max="10"
-                  value="2"
-                  inputmode="numeric"
-              /></label>
-              <label for="ratio"
-                >Chairs per staff member in your scenario<input
-                  id="ratio"
-                  type="number"
-                  min="1"
-                  max="12"
-                  value="3"
-                  inputmode="numeric"
-              /></label>
-              <label for="hr"
-                >Hours open a day<input id="hr" type="number" min="2" max="16" value="8" inputmode="numeric"
-              /></label>
-              <label for="dy"
-                >Days open a week<input id="dy" type="number" min="1" max="7" value="5" inputmode="numeric"
-              /></label>
-              <label for="rv"
-                >Revenue per session, optional<input
-                  id="rv"
-                  type="number"
-                  min="0"
-                  step="10"
-                  placeholder="$"
-                  inputmode="decimal"
-              /></label>
-              <p class="small" style="margin-top: 10px">
-                Each modeled session uses two hours for monitoring and 15 minutes for turnover. Only full
-                sessions count.
-              </p>
-            </form>
-            <div>
-              <div class="rrow">
-                <div class="lab"><span>Sessions a week today</span><b id="o0"></b></div>
-                <div class="track"><i id="b0"></i></div>
-              </div>
-              <div class="rrow">
-                <div class="lab"><span>Sessions a week in your scenario</span><b id="o1"></b></div>
-                <div class="track us"><i id="b1"></i></div>
-              </div>
-              <div class="gain" id="gain"></div>
-              <p class="small" id="gainx"></p>
+          <p class="small">
+            Standalone drill with fictional staff calls. Keldo cannot detect a flatline, dispatch help or
+            determine safe staffing.
+          </p>
+          <div class="practice" id="drill">
+            <div class="drillbar">
+              <button class="btn pri" id="start-calls">Start three calls</button>
+              <button id="no-team" aria-pressed="false">Remove backup</button>
+              <button id="wan" aria-pressed="false">Cut internet</button>
+              <button id="lan" aria-pressed="false">Cut local link</button>
+            </div>
+            <div id="dispatch" aria-live="polite" aria-atomic="true">
+              <h3 id="call-title"></h3>
+              <p id="call-note"></p>
+            </div>
+            <button id="fallback" hidden>Simulate a separate emergency call</button>
+            <div id="calls"></div>
+            <div class="wire">
+              <span id="links-state"></span><span data-offline role="status">Checking offline copy…</span>
             </div>
           </div>
+          <div id="integrity">
+            <div>
+              <h3>Can you trust this number?</h3>
+              <p>
+                Unplug Jo’s fingertip sensor or flag a disagreement with a bedside check. The camera can show
+                her posture, but it can’t supply the missing oxygen reading.
+              </p>
+              <div class="faults" role="group" aria-label="Simulate sensor faults">
+                <button id="drop" aria-pressed="false">Unplug sensor</button>
+                <button id="stale" aria-pressed="false">Freeze reading</button>
+                <button id="noise" aria-pressed="false">Poor signal</button>
+                <button id="blind" aria-pressed="false">Cover camera</button>
+                <button id="conflict" aria-pressed="false">Readings disagree</button>
+                <button id="fresh">Restore inputs</button>
+              </div>
+            </div>
+            <div class="bed" aria-live="polite" aria-atomic="true">
+              <div class="bed-name">Chair 4 · Simulated bedside display</div>
+              <div class="bed-data">
+                <div><span>SpO₂</span><strong id="sample"></strong></div>
+                <div><span>Camera</span><b id="image-state"></b></div>
+              </div>
+              <p id="quality"></p>
+              <button hidden id="verify-signal">Simulate independent check</button>
+            </div>
+          </div>
+          <details id="safety-plan">
+            <summary>What would a clinic need before using this?</summary>
+            <p>
+              <b>Independent checks.</b> Even a fresh reading can be wrong. Skin pigmentation, poor
+              circulation and other factors can affect pulse oximetry. Compare each signal with independent
+              reference measurements across skin tones, motion, lighting and chair positions. Measure missed
+              events, false alarms, unavailable readings and delays.
+              <a href="https://www.fda.gov/consumers/consumer-updates/pulse-oximeter-basics"
+                >FDA guidance on oximeter limitations</a
+              >
+            </p>
+            <p>
+              <b>People on call.</b> A clinic would need trained responders, a backup call route and a
+              rehearsed emergency plan for simultaneous calls. Test unanswered calls and handoffs with staff.
+              <a href="https://psnet.ahrq.gov/primer/rapid-response-systems"
+                >AHRQ overview of rapid response systems</a
+              >
+            </p>
+            <p>
+              <b>Local operation.</b> The proposed unit would check inputs and sound an alarm at the chair
+              without cloud access. Test battery backup, broken local links, power failure, clock errors and
+              reconnection on real hardware. The offline demo only saves the site files. Reloading starts a
+              fresh simulation.
+            </p>
+          </details>
         </div>
       </section>
 
@@ -740,8 +752,8 @@
             <div class="card">
               <h3>Willingness to pay</h3>
               <p>
-                Twenty clinic-director interviews, then design-partner clinics whose own numbers replace the
-                calculator's samples.
+                Ask 20 clinic directors about time spent documenting each visit. Compare their estimates with
+                observations at pilot sites.
               </p>
               <p class="ans">Month 11 target · Seek letters of intent and test price sensitivity.</p>
             </div>
@@ -867,8 +879,8 @@
             <details>
               <summary>Won't patients mind a camera?</summary>
               <p class="a">
-                It is the question the pilots ask patients directly. The unit is designed to look like a quiet
-                bedside sensor, video never leaves it, and anything used for training needs explicit consent.
+                We plan to ask patients directly. The proposed camera would process video at the chair. Any
+                recording for research or training would require separate, explicit consent.
               </p>
             </details>
             <details>
@@ -894,7 +906,8 @@
           ></a>
           <p class="small" style="margin-top: 10px">
             Founded by Alyssa Lee. Concept only. Keldo has no FDA clearance. All patients and readings are
-            fictional. AI-generated scenes and product renders illustrate the design. For demonstration only.
+            fictional. Original character illustrations and AI-generated renders show the concept. For
+            demonstration only.
           </p>
         </div>
         <ol class="src">
@@ -1046,58 +1059,10 @@
     </dialog>
     <script src="experience.js"></script>
     <script src="explore.js"></script>
+    <script src="drill.js"></script>
+    <script src="offline.js"></script>
     <script>
       {
-        function calc() {
-          const g = (id) => {
-              const x = $(id);
-              return Math.min(Number(x.max || 1e7), Math.max(+x.min, Math.floor(+x.value || 0)));
-            },
-            ch = g("ch"),
-            st = g("st"),
-            r0 = g("r0"),
-            r1 = g("ratio"),
-            hr = g("hr"),
-            dy = g("dy"),
-            rv = g("rv");
-          const slots = Math.floor((hr * 60) / 135),
-            a0 = Math.min(ch, st * r0),
-            a1 = Math.min(ch, st * r1),
-            s0 = a0 * slots * dy,
-            s1 = a1 * slots * dy,
-            mx = Math.max(s1, s0, 1),
-            d = s1 - s0;
-          $("o0").textContent = s0;
-          $("o1").textContent = s1;
-          $("b0").style.width = (s0 / mx) * 100 + "%";
-          $("b1").style.width = (s1 / mx) * 100 + "%";
-          $("gain").textContent =
-            d === 0 ? "No change" : Math.abs(d) + (d > 0 ? " more" : " fewer") + " sessions a week";
-          $("gainx").textContent =
-            d > 0
-              ? rv
-                ? `About $${Math.round((d * rv * 50) / 1000)}K a year at your revenue per session, over 50 weeks.`
-                : "Add revenue per session to see a yearly figure."
-              : d < 0
-                ? "Your scenario has fewer available slots."
-                : a0 >= ch
-                  ? "Chair count limits both scenarios."
-                  : "";
-        }
-        ["ch", "st", "r0", "ratio", "hr", "dy", "rv"].forEach((id) => $(id).addEventListener("input", calc));
-        $("calc").addEventListener("submit", (e) => e.preventDefault());
-        document.querySelectorAll("#calc input").forEach(
-          (x) =>
-            (x.onchange = () => {
-              if (x.value !== "" || x.id !== "rv") {
-                x.value = Math.min(Number(x.max || 1e7), Math.max(+x.min, Math.floor(+x.value || 0)));
-                calc();
-              }
-            }),
-        );
-        calc();
-        addEventListener("load", calc);
-
         const Y = [
             ["Year 1", 81600],
             ["Year 2", 593600],

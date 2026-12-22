@@ -15,6 +15,22 @@
     }
   });
 
+  // Start the short animation when Jo enters view, including on a story replay.
+  let visit = 0;
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  function greet() {
+    if (!motion.matches) $("meeting").src = "visit.svg?greeting=" + ++visit;
+  }
+  const arrival = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) {
+        greet();
+        arrival.disconnect();
+      }
+    },
+    { threshold: 0.4 },
+  );
+  arrival.observe($("meeting"));
   const story = [
     [$("chapter").textContent, $("bodycopy").textContent, $("context").textContent, $("next").textContent],
     [
@@ -86,6 +102,7 @@
     chapter = n;
     ["chapter", "bodycopy", "context", "next"].forEach((k, i) => ($(k).textContent = story[n][i]));
     $("meeting").hidden = n !== 0;
+    if (!n) greet();
     $("reunion").hidden = n !== 3;
     $("sceneOverlay").hidden = n === 0 || n === 3;
     $("sceneOverlay").innerHTML = n === 1 ? alertView : n === 2 ? chartView : "";
