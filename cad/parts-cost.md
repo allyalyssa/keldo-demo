@@ -23,4 +23,6 @@ An earlier version of the plan said $600. It left out the crane and the radar, a
 
 At $850 over 24 months, a chair costs about $35 a month in hardware and $20 in cloud, support and replacement sensors. That leaves $345 of the $400.
 
+The battery in the CAD model has room for roughly 17 watt-hours. If the unit draws 6 watts, which is our estimate until a board exists to measure, that lasts a little over two hours after losses. Longer backup needs a bigger battery and a deeper housing.
+
 The oximeter price is one seller's. Others ranged from $159 on sale to $364. Certification, shipping and medical-grade electrical testing aren't in this table.
