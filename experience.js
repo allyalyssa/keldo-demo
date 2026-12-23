@@ -34,20 +34,20 @@
   const story = [
     [$("chapter").textContent, $("bodycopy").textContent, $("context").textContent, $("next").textContent],
     [
-      "Squeeze back.",
-      "You’re Jo now. The treatment is starting to work and your eyelids weigh about as much as the chair.",
-      "When the crane squeezes, squeeze back.",
-      "Skip ahead",
+      "Jo dozes off.",
+      "Her eyelids are getting heavy, and now Maya is needed at Chair 2.",
+      "Keldo stays on Jo. Her breathing and oxygen are steady, so Maya’s phone stays quiet.",
+      "Two minutes later",
     ],
     [
       "Maya’s phone lights up.",
-      "Two squeezes, no answer. Jo’s breathing has slowed, and her oxygen reading fell from 96% to 89%. One call carries all of it.",
+      "Jo’s breathing has slowed from 14 breaths a minute to 8, and her oxygen reading fell from 96% to 89%. She hasn’t answered the crane, either. One call carries all of it.",
       "Rewind the last two minutes, or go to Jo.",
       "I’m going to Jo",
     ],
     [
-      "“I missed one, didn’t I?”",
-      "“That’s how I knew to come,” says Maya. She’s been beside Chair 4 since 10:51.",
+      "“Did I fall asleep?”",
+      "“You did, and your breathing slowed down,” says Maya. She’s been beside Chair 4 since 10:51.",
       "While Maya looks after Jo, Keldo drafts the timeline. Maya adds her own assessment and signs it.",
       "One week later…",
     ],
@@ -65,9 +65,9 @@
     ],
   ];
   const moments = [
-    { time: "10:48", oxygen: 96, crane: "Squeezed back", breath: 14, y: 16 },
-    { time: "10:49", oxygen: 95, crane: "Missed one", breath: 10, y: 26 },
-    { time: "10:50", oxygen: 89, crane: "Missed two", breath: 8, y: 86 },
+    { time: "10:48", oxygen: 96, crane: "Answered", breath: 14, y: 16 },
+    { time: "10:49", oxygen: 95, crane: "No answer", breath: 10, y: 26 },
+    { time: "10:50", oxygen: 89, crane: "No answer", breath: 8, y: 86 },
   ];
   const alertView = `
     <div class="event signal-event">
@@ -75,33 +75,26 @@
       <div class="sensor"><strong id="oxygen"></strong><span>SpO₂<br>Fingertip sensor</span></div>
       <svg viewBox="0 0 370 102" aria-hidden="true">
         <path d="M8 16H362M8 51H362M8 86H362" stroke="#334767"/>
-        <path d="M8 16L185 26L362 86" fill="none" stroke="#54708d" stroke-dasharray="5 6" stroke-width="2"/>
+        <path id="ahead" d="M8 16L185 26L362 86" fill="none" stroke="#54708d" stroke-dasharray="5 6" stroke-width="2"/>
         <path class="trace" id="readingPath" fill="none" stroke="#ffa78e" stroke-width="4"/>
         <circle id="readingDot" r="7" fill="#ffa78e" stroke="#071629" stroke-width="2"/>
       </svg>
-      <div class="camera-readout"><span>Crane</span><b id="posture"></b></div>
       <div class="camera-readout"><span>Breaths a minute</span><b id="breaths"></b></div>
+      <div class="camera-readout"><span>Crane</span><b id="posture"></b></div>
     </div>`;
   const chartView = `
     <div class="event chart">
       <div>Chair 4 · Jo <b>Draft record</b></div>
       <div><time>10:12</time> Dose recorded</div>
-      <div><time>10:49</time> First squeeze missed</div>
-      <div><time>10:50</time> Second missed · SpO₂ 89% · Call sent</div>
+      <div><time>10:49</time> Breathing slowed to 10 a minute</div>
+      <div><time>10:50</time> Breathing 8 a minute · SpO₂ 89% · Call sent</div>
       <div class="signed"><time>10:51</time> Maya at the chair</div>
       <div>Maya’s assessment goes here</div>
     </div>`;
-  const squeezeView = `
-    <div id="palm">
-      <img src="crane.webp" alt="A cobalt handpiece shaped like a folded paper crane" width="800" height="640">
-      <span class="ring" aria-hidden="true"></span>
-      <i class="lids" aria-hidden="true"></i>
-      <button id="answer" class="squeeze">Squeeze back</button>
-    </div>`;
   const people = [
-    ["Ray", "After a scope", "Ray’s colonoscopy is done and he’s telling the nurse about the sandwich he’s going to have. He nods off at “mustard.” The crane squeezes. He squeezes back and finishes the order."],
-    ["Lena", "Infusion day", "Lena grades homework through every infusion. Her pen has stopped moving when the crane squeezes. She squeezes back. She isn’t asleep. It’s just a very long essay."],
-    ["Ivy", "The night after surgery", "Ivy asked for the camera’s eye to be closed, so it’s closed. At 3 a.m. the crane and her oximeter are still keeping her company."],
+    ["Ray", "After a scope", "Ray’s colonoscopy is done and he’s telling the nurse about the sandwich he’s going to have. He nods off at “mustard.” His breathing and oxygen hold steady, so nobody wakes him."],
+    ["Lena", "Infusion day", "Lena grades homework through every infusion. Her pen has stopped moving, but her breathing and oxygen haven’t changed. It’s just a very long essay."],
+    ["Ivy", "The night after surgery", "Ivy asked for the camera’s eye to be closed, so it’s closed. At 3 a.m. the breathing radar and her oximeter are still keeping her company."],
     ["Theo", "Wisdom teeth", "Theo wakes up convinced the crane is a real bird. He has named it. Nobody corrects him."],
   ];
   const flockView =
@@ -110,42 +103,6 @@
       .map(([name, place], i) => '<button data-perch="' + i + '" aria-pressed="false"><b>' + name + "</b><span>" + place + "</span></button>")
       .join("") +
     '</div><img class="flyer" src="crane-flyer.svg" alt=""><p id="landing" aria-live="polite"></p></div>';
-  let hold;
-  function playSqueeze() {
-    let n = 0;
-    const palm = $("palm"),
-      answer = $("answer");
-    hold = squeezer({
-      button: answer,
-      pulse: palm,
-      every: 4200,
-      onAnswer(seconds) {
-        if (n > 1) return;
-        n++;
-        $("context").textContent =
-          (seconds === null ? "You got there first." : seconds.toFixed(1) + " seconds.") +
-          (n === 1 ? " Maya’s phone stays quiet. One more." : " Good. Now close your eyes for a moment.");
-        palm.dataset.sleep = n;
-        if (n === 2) {
-          hold.stop();
-          answer.disabled = true;
-          setTimeout(() => {
-            if (chapter !== 1) return;
-            palm.dataset.sleep = 3;
-            palm.classList.remove("beat");
-            void palm.offsetWidth;
-            palm.classList.add("beat");
-            answer.textContent = "Jo is asleep";
-            $("chapter").textContent = "The crane squeezes again.";
-            $("bodycopy").textContent = "It waits. It squeezes a second time, a little longer.";
-            $("context").textContent = "Nobody squeezes back.";
-            $("next").textContent = "Who notices?";
-          }, 1500);
-        }
-      },
-    });
-    hold.start();
-  }
   function perch() {
     const buttons = [...document.querySelectorAll("[data-perch]")];
     const land = (i) => {
@@ -179,17 +136,16 @@
   let chapter = 0;
   function scene(n) {
     chapter = n;
-    hold?.stop();
     ["chapter", "bodycopy", "context", "next"].forEach((k, i) => ($(k).textContent = story[n][i]));
     $("meeting").hidden = n !== 0;
     if (!n) greet();
     $("reunion").hidden = n !== 4;
     $("sceneOverlay").hidden = n === 0 || n === 4;
-    $("sceneOverlay").innerHTML = ["", squeezeView, alertView, chartView, "", flockView][n];
+    $("sceneOverlay").innerHTML = ["", alertView, alertView, chartView, "", flockView][n];
     $("timeline").hidden = n !== 2;
-    if (n === 1) playSqueeze();
-    if (n === 2) {
-      seek.value = "2";
+    if (n === 1 || n === 2) {
+      seek.value = n === 1 ? "0" : "2";
+      if (n === 1) $("ahead").remove();
       showMoment();
     }
     if (n === 5) perch();
@@ -279,18 +235,18 @@
             ? '<rect x="116" y="97" width="168" height="58" rx="25" fill="#253c60" stroke="#92aac5"/><text x="200" y="131" fill="white" text-anchor="middle">Eye mask</text>'
             : eye(167) + eye(233)) +
           "</g>") +
-      '<text x="200" y="284" fill="#97f1dd" text-anchor="middle" font-size="14">Still reporting: crane, breathing, oxygen 96%</text>';
+      '<text x="200" y="284" fill="#97f1dd" text-anchor="middle" font-size="14">Still reporting: breathing, oxygen 96%, crane</text>';
     $("opening").textContent = mode ? "—" : open + "%";
     $("tilt").textContent = mode === 2 ? "—" : tilt + "°";
     $("blinks").textContent = mode ? "—" : Math.round(17 - f * 0.12);
     $("vlev").textContent = mode
       ? "No guess from the camera"
       : SED[f < 20 ? 5 : f < 45 ? 4 : f < 70 ? 3 : f < 88 ? 2 : 1];
-    $("vchip").textContent = mode ? "Crane still on" : f >= 70 ? "Alert" : f >= 45 ? "Watch" : "Simulated";
+    $("vchip").textContent = mode ? "Three signals still on" : f >= 70 ? "Alert" : f >= 45 ? "Watch" : "Simulated";
     $("vchip").className = "badge " + (mode || (f >= 45 && f < 70) ? "watch" : f >= 70 ? "alert" : "");
     $("limitation").textContent = mode
-      ? "With no view of the eyes, the camera says so and stops guessing. Send a squeeze: the crane doesn’t need to see."
-      : "Slide toward drowsy, then send another squeeze.";
+      ? "With no view of the eyes, the camera says so and stops guessing. The radar, the oximeter and the crane don’t need to see."
+      : "Slide toward drowsy to see what the camera would pick up.";
   }
   function update() {
     clearTimeout(timer);

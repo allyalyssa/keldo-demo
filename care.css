@@ -5,154 +5,8 @@
 .hero h1 span {
   display: block;
 }
-.squeeze {
-  position: relative;
-  touch-action: manipulation;
-  transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.squeeze.held {
-  transform: scale(0.94);
-}
-#squeeze-say {
-  margin-top: 18px;
-  min-height: 3.2em;
-  max-width: 40ch;
-  font-size: 17px;
-  font-weight: 700;
-}
 .intro .small {
-  margin-top: 4px;
-}
-.product .shut {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-}
-.product.wink .shut {
-  opacity: 1;
-}
-.ring {
-  position: absolute;
-  width: 34%;
-  aspect-ratio: 1.5;
-  left: 47%;
-  top: 65%;
-  border-radius: 50%;
-  border: 3px solid var(--primary);
-  transform: translate(-50%, -50%) scale(0.7);
-  opacity: 0;
-  pointer-events: none;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .beat .ring {
-    animation: beat 1.5s cubic-bezier(0.16, 0.7, 0.3, 1);
-  }
-  .beat .ring:after {
-    content: "";
-    position: absolute;
-    inset: -3px;
-    border: 3px solid var(--primary);
-    border-radius: 50%;
-    animation: beat2 1.5s 0.16s cubic-bezier(0.16, 0.7, 0.3, 1);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .beat .ring {
-    opacity: 0.8;
-  }
-}
-@keyframes beat {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.72);
-  }
-  25% {
-    opacity: 0.95;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(1.35);
-  }
-}
-@keyframes beat2 {
-  0%,
-  20% {
-    transform: none;
-  }
-  100% {
-    transform: scale(1.25);
-  }
-}
-/* Story: the handpiece, seen by someone getting sleepy */
-#palm {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-#palm img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-#palm .ring {
-  left: 50%;
-  top: 48%;
-  width: 62%;
-}
-#palm .lids:before,
-#palm .lids:after {
-  content: "";
-  position: absolute;
-  left: -50%;
-  width: 200%;
-  height: 78%;
-  background: #071629;
-  border-radius: 0 0 50% 50%;
-  top: -78%;
-  transition: transform 1.3s ease-in-out;
-}
-#palm .lids:after {
-  top: auto;
-  bottom: -78%;
-  border-radius: 50% 50% 0 0;
-}
-#palm[data-sleep="1"] .lids:before {
-  transform: translateY(24%);
-}
-#palm[data-sleep="1"] .lids:after {
-  transform: translateY(-12%);
-}
-#palm[data-sleep="2"] .lids:before {
-  transform: translateY(58%);
-}
-#palm[data-sleep="2"] .lids:after {
-  transform: translateY(-36%);
-}
-#palm[data-sleep="3"] .lids:before {
-  transform: translateY(100%);
-}
-#palm[data-sleep="3"] .lids:after {
-  transform: translateY(-90%);
-}
-#answer {
-  position: absolute;
-  bottom: 8%;
-  left: 50%;
-  translate: -50% 0;
-  min-height: 60px;
-  min-width: 190px;
-  border: 0;
-  border-radius: 12px;
-  background: #fff;
-  color: var(--ink);
-  font-weight: 800;
-  font-size: 19px;
-  box-shadow: 0 8px 26px #0a1d3855;
-}
-#answer:disabled {
-  background: transparent;
-  color: #c4dcf8;
-  box-shadow: none;
+  margin-top: 16px;
 }
 /* Story: who gets the crane next */
 #flock {
@@ -492,15 +346,6 @@
   .hero h1 {
     font-size: clamp(42px, 11.4vw, 68px);
   }
-  #squeeze-say {
-    font-size: 16px;
-    margin-top: 14px;
-  }
-  .intro .cta .btn.squeeze {
-    min-height: 56px;
-    padding-inline: 26px;
-    font-size: 17px;
-  }
   .perches {
     gap: 6px;
   }
@@ -515,8 +360,7 @@
     font-size: 11.5px;
     line-height: 1.2;
   }
-  #sceneArt:has(#flock),
-  #sceneArt:has(#palm) {
+  #sceneArt:has(#flock) {
     aspect-ratio: 1.05;
     max-height: none;
   }
@@ -536,34 +380,11 @@
 .stage {
   grid-template-rows: auto 1fr;
 }
-#palm .ring {
-  z-index: 1;
-}
-#palm[data-sleep="3"] .ring {
-  border-color: #8fc4ff;
-}
-#palm[data-sleep="3"] .ring:after {
-  border-color: #8fc4ff;
-}
-#palm #answer {
-  z-index: 2;
-}
 #stage3d[data-inside="true"] {
   background: radial-gradient(ellipse at 46% 36%, #35608f, #14294a 78%);
 }
 @media (min-width: 801px) {
   #top {
     background: linear-gradient(90deg, var(--soft) 38%, #cfdae3 66%);
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .squeeze.beat {
-    animation: nudge 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-}
-@keyframes nudge {
-  30% {
-    scale: 1.06;
-    box-shadow: 0 0 0 7px #194de12e;
   }
 }

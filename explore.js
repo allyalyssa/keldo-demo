@@ -5,7 +5,7 @@
   const facts = [
     [
       "What if Jo wears an eye mask?",
-      "The camera admits it can’t see her eyes. The crane still squeezes, the radar still follows her breathing and the oximeter still reads her oxygen.",
+      "The camera admits it can’t see her eyes. The radar still follows her breathing, the oximeter still reads her oxygen and the crane still asks for a squeeze.",
       "#how",
       "Cover the camera",
     ],

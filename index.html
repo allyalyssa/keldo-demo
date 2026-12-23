@@ -4,15 +4,15 @@
     <meta charset="utf-8" />
     <meta name="robots" content="noindex" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Keldo • It squeezes your hand. You squeeze back.</title>
+    <title>Keldo • A second set of eyes on every patient.</title>
     <meta
       name="description"
-      content="Keldo is a chair-side camera and a soft, palm-sized crane for the drowsy hours after a treatment. Try the simulated demo."
+      content="A bedside unit designed to track breathing and oxygen between checks, and call the care team when someone’s needed. Try the simulated demo."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://allyalyssa.github.io/keldo-demo/" />
-    <meta property="og:title" content="Keldo: it squeezes your hand. You squeeze back." />
-    <meta property="og:description" content="A chair-side camera and a soft, palm-sized crane for the drowsy hours after a treatment. Try the demo." />
+    <meta property="og:title" content="Keldo: a second set of eyes on every patient." />
+    <meta property="og:description" content="A bedside unit designed to track breathing and oxygen between checks, and call the care team when someone’s needed. Try the simulated demo." />
     <meta property="og:image" content="https://allyalyssa.github.io/keldo-demo/share.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -51,20 +51,18 @@
       <section id="top">
         <div class="in hero">
           <div class="intro">
-            <h1>It squeezes your hand. <span>You squeeze back.</span></h1>
+            <h1>A second set of eyes <span>on every patient.</span></h1>
             <p class="lead">
-              Keldo is a chair-side camera and a soft, palm-sized crane, for the hours after a treatment that makes
-              people drowsy. It’s designed to ask for a squeeze every few minutes. If a patient stops
-              squeezing back, or a reading turns urgent, it would call the care team and start drafting the record.
+              Keldo is a bedside unit designed to track breathing and oxygen between checks, and call the care team
+              when someone’s needed. We’re starting in depression clinics, where every esketamine dose takes at least
+              2 hours of staff monitoring.
             </p>
             <div class="cta">
-              <button class="btn pri squeeze" id="squeeze">Squeeze back</button
-              ><a class="btn" id="meet-jo" href="#story">Meet Jo</a>
+              <a class="btn pri" href="#story">Meet Jo</a><a class="btn" href="#demo">Try the simulator</a>
             </div>
-            <p id="squeeze-say" aria-live="polite">The crane squeezes every few seconds. Answer it.</p>
             <p class="small">Concept in development. Patients and readings are simulated.</p>
           </div>
-          <figure class="product" id="hero-unit">
+          <figure class="product">
             <img
               src="unit-open.webp"
               alt="Keldo on the arm of a recliner: a white camera with a blue eye and a half-raised lid, and a cobalt paper crane resting below it"
@@ -72,8 +70,6 @@
               height="1100"
               fetchpriority="high"
             />
-            <img class="shut" src="unit-closed.webp" alt="" width="1100" height="1100" />
-            <span class="ring" aria-hidden="true"></span>
             <figcaption>Rendered from our CAD model</figcaption>
           </figure>
         </div>
@@ -105,8 +101,8 @@
                   Jo holds out a paper crane. Maya, her nurse, smiles. “Only if he takes a chair.”
                 </p>
                 <p id="context">
-                  Jo settles into Chair 4. Maya puts a second crane in her palm, a soft one. “This one squeezes
-                  your hand now and then. Squeeze back, and I’ll know you’re all right.”
+                  Jo settles into Chair 4. Maya clips an oximeter to her finger, rests a soft crane in her palm
+                  and turns Keldo toward the chair. “Now there are two of us watching.”
                 </p>
               </div>
               <label id="timeline" hidden
@@ -125,7 +121,7 @@
               <div class="actions">
                 <button id="save" aria-haspopup="dialog" aria-controls="keepsake" hidden>
                   Keep the crane</button
-                ><button class="btn pri" id="next">Hold the crane</button
+                ><button class="btn pri" id="next">Settle in</button
                 ><button id="back" hidden>Back</button>
               </div>
               <div class="progress">
@@ -389,21 +385,6 @@
             </figure>
             <div id="parts">
               <details open>
-                <summary>The crane</summary>
-                <p>
-                  A handpiece, soft in the final version. Once a nurse records the dose, it gives the same gentle squeeze every few minutes and feels for one in return. It keeps its own clock, whatever the other sensors say, and it never speaks or squeezes harder. A missed one gets a second try a minute later. It works in the dark, under an eye mask and with the camera closed. A patient can squeeze first to
-                  ask for someone.
-                </p>
-              </details>
-              <details>
-                <summary>The eye</summary>
-                <p>
-                  A wide camera with infrared light for dim rooms, watching posture and eyelids. It has a real
-                  lid. Close it, and everyone in the room can see it’s closed. Images are processed on the unit,
-                  with no face identification and no routine video storage.
-                </p>
-              </details>
-              <details>
                 <summary>The breathing radar</summary>
                 <p>
                   A small radio sensor follows the rise and fall of the chest through a blanket. It doesn’t take
@@ -415,6 +396,21 @@
                 <p>
                   A separate, FDA-cleared fingertip sensor reports oxygen and pulse. Keldo plans to connect to one
                   that already exists.
+                </p>
+              </details>
+              <details>
+                <summary>The eye</summary>
+                <p>
+                  A wide camera with infrared light for dim rooms, watching posture and eyelids. It has a real
+                  lid. Close it, and everyone in the room can see it’s closed. Images are processed on the unit,
+                  with no face identification and no routine video storage.
+                </p>
+              </details>
+              <details>
+                <summary>The crane</summary>
+                <p>
+                  A handpiece, soft in the final version. Once a nurse records the dose, it gives the same gentle squeeze every few minutes and feels for one in return. It keeps its own clock, whatever the other sensors say, and it never speaks or squeezes harder. A missed one gets a second try a minute later. It works in the dark, under an eye mask and with the camera closed. A patient can squeeze first to
+                  ask for someone.
                 </p>
               </details>
               <details>
@@ -430,8 +426,8 @@
           <div id="how">
             <h2>Now cover the camera.</h2>
             <p class="lead">
-              Put an eye mask on, or close the lid. The camera says what it can’t see and stops guessing. The
-              crane carries on.
+              Put an eye mask on, or close the lid. The camera says what it can’t see and stops guessing. Breathing
+              and oxygen carry on.
             </p>
             <div class="cam">
               <div class="feed">
@@ -442,7 +438,7 @@
                   aria-label="Synthetic face landmark model"
                 ></svg
                 ><span class="tag">Illustrative tracking model</span
-                ><span class="prompt" id="prompt" role="status" hidden>The crane is squeezing</span>
+                ><span class="prompt" id="prompt" role="status" hidden>The crane is asking</span>
               </div>
               <div class="ctrl">
                 <div id="modes">
@@ -455,12 +451,12 @@
                   <div><span>Eye opening</span><strong id="opening"></strong></div>
                   <div><span>Head tilt</span><strong id="tilt"></strong></div>
                   <div><span>Blinks per minute</span><strong id="blinks"></strong></div>
-                  <div><span>Squeeze back</span><strong id="response"></strong></div>
+                  <div><span>Crane response</span><strong id="response"></strong></div>
                 </div>
                 <div class="verdict" aria-live="polite">
                   <strong id="vlev"></strong><span class="badge" id="vchip"></span>
                 </div>
-                <div class="cta"><button class="btn pri" id="ask2">Send a squeeze</button></div>
+                <div class="cta"><button class="btn" id="ask2">Try the crane, too</button></div>
                 <p class="small" id="limitation"></p>
               </div>
             </div>
@@ -475,15 +471,6 @@
             <table class="spec">
               <tbody>
                 <tr>
-                  <th>Asking for a response</th>
-                  <td>
-                    In a study of 20 volunteers sedated with propofol, people stopped answering an automated prompt
-                    before they lost consciousness, and the test never gave a false all-clear.
-                    <a href="https://doi.org/10.1097/00000542-200104000-00010">Doufas, 2001</a>. We need to repeat
-                    that with the medicines our clinics use.
-                  </td>
-                </tr>
-                <tr>
                   <th>Watching with a camera</th>
                   <td>
                     In 15 patients after surgery, a camera estimated breathing within 2.4 breaths a minute on
@@ -497,6 +484,15 @@
                   <td>
                     In 30 healthy volunteers at rest, 97.2% of radar breathing rates fell within two breaths a minute
                     of the reference. <a href="https://doi.org/10.1038/s41598-026-42517-9">Trần, 2026</a>.
+                  </td>
+                </tr>
+                <tr>
+                  <th>Asking for a response</th>
+                  <td>
+                    In a study of 20 volunteers sedated with propofol, people stopped answering an automated prompt
+                    before they lost consciousness, and the test never gave a false all-clear.
+                    <a href="https://doi.org/10.1097/00000542-200104000-00010">Doufas, 2001</a>. We need to repeat
+                    that with the medicines our clinics use.
                   </td>
                 </tr>
                 <tr>
@@ -635,7 +631,7 @@
         <div class="in">
           <h2 id="reach">Anywhere someone is coming back around.</h2>
           <p class="lead">
-            We start in walk-in clinics that give esketamine and ketamine for depression, because patients there
+            We want every hospital patient to have a second set of eyes. We start in walk-in clinics that give esketamine and ketamine for depression, because patients there
             have to be watched after every single dose. They arrive awake, choose to be there and go home the same
             day. The same few hours happen in much bigger places.
           </p>
@@ -691,7 +687,7 @@
         <div class="in">
           <h2>Backing the first pilot.</h2>
           <p class="lead">
-            Keldo is raising $750K to build a working unit and crane, then test them alongside nurses. The figures
+            Keldo is raising $750K to build a working unit, then test it alongside nurses. The figures
             below are planning assumptions.
           </p>
           <div class="cta">
@@ -774,15 +770,14 @@
           </p>
           <h2 class="sub">Landscape and competition</h2>
           <p class="lead">
-            Plenty of companies can point a camera at a patient. We looked for one that also holds their hand and
-            waits for an answer.
+            Plenty of companies can point a camera at a patient. We looked for one that keeps going when the camera
+            is covered, and starts when the dose does.
           </p>
           <table class="tbl stack">
             <thead>
               <tr>
                 <th>Who</th>
                 <th>What they do</th>
-                <th>Asks the patient for a response</th>
                 <th>Works with the camera covered</th>
                 <th>Starts at the dose</th>
               </tr>
@@ -791,42 +786,36 @@
               <tr>
                 <td>LookDeep, care.ai, AvaSure</td>
                 <td>Hospital room cameras for falls and virtual sitting</td>
-                <td>By a remote sitter</td>
                 <td>No</td>
                 <td>None found</td>
               </tr>
               <tr>
                 <td>LIO Health (was Oxehealth)</td>
                 <td>Room camera that measures pulse and breathing, used on UK mental health wards</td>
-                <td>None found</td>
                 <td>No</td>
                 <td>None found</td>
               </tr>
               <tr>
                 <td>Videra Health</td>
                 <td>Video cart marketed to SPRAVATO clinics for REMS compliance</td>
-                <td>None found</td>
                 <td>No</td>
                 <td>Not stated</td>
               </tr>
               <tr>
                 <td>BIS, SedLine</td>
                 <td>Forehead EEG sedation monitors, used in anesthesia</td>
-                <td>No</td>
                 <td>No camera</td>
                 <td>No</td>
               </tr>
               <tr>
                 <td>Osmind</td>
                 <td>Records and REMS paperwork. A partner we’d like to connect to</td>
-                <td>No</td>
                 <td>No camera</td>
                 <td>Paperwork only</td>
               </tr>
               <tr class="us">
                 <td>Keldo (proposed)</td>
-                <td>Crane, camera, radar and oximeter at one chair, with the record drafted</td>
-                <td>Yes, by hand</td>
+                <td>Breathing radar, oximeter, camera and crane at one chair, with the record drafted</td>
                 <td>Yes</td>
                 <td>Yes</td>
               </tr>
@@ -872,8 +861,8 @@
               <b>Month 5</b><span>$227K spent</span>
               <h3>Do the signals hold up?</h3>
               <p>
-                Crane, radar and camera tested on volunteers against reference devices, with pass marks written down
-                first. Whatever fails comes out. The crane, oximeter and record can stand without the camera.
+                Radar, camera and crane tested on volunteers against reference devices, with pass marks written down
+                first. Whatever fails comes out. The oximeter, crane and record can stand without the camera.
               </p>
             </li>
             <li>
@@ -881,7 +870,7 @@
               <h3>Does it help a real room?</h3>
               <p>
                 Observational pilots beside normal care: missed events, false calls per chair each day, minutes of
-                charting, and what patients thought of the crane. Those results decide the seed round.
+                charting, and what patients thought of the unit. Those results decide the seed round.
               </p>
             </li>
           </ol>
@@ -944,7 +933,7 @@
             <div class="card">
               <h3>Larger companies following</h3>
               <p>
-                A camera company can copy a camera. Responses to a squeeze, paired with doses, breathing and nurses’
+                A camera company can copy a camera. Breathing, oxygen and responses, paired with doses and nurses’
                 scores, have to be collected one consenting patient at a time. We start early.
               </p>
               <p class="ans">Seed stage · Review evidence gaps with regulatory advisors.</p>
@@ -1021,7 +1010,7 @@
             <details>
               <summary>What if sedation scoring takes longer to prove?</summary>
               <p class="a">
-                Then we ship less, sooner. The crane, the oximeter link and the drafted record don’t depend on a
+                Then we ship less, sooner. The oximeter link, the crane and the drafted record don’t depend on a
                 camera scoring anyone, though they still need regulatory review.
               </p>
             </details>
@@ -1064,9 +1053,9 @@
             <details>
               <summary>Cameras that read faces already exist. What is different?</summary>
               <p class="a">
-                They watch. Keldo asks. The crane checks for a response by touch, so it still works in the dark, under an
-                eye mask or with the camera closed. It starts when a nurse records a dose, and it won’t start another
-                unless someone is free to respond.
+                Keldo doesn’t rely on the camera. The breathing radar and the oximeter are designed to keep going in the
+                dark, under an eye mask or with the camera closed. Monitoring starts when a nurse records a dose, and
+                another dose clock won’t start unless someone is free to respond.
               </p>
             </details>
           </div>
@@ -1160,7 +1149,6 @@
       const $ = (id) => document.getElementById(id);
     </script>
     <script src="room.js"></script>
-    <script src="crane.js"></script>
     <dialog id="keepsake" aria-labelledby="bird-title">
       <div class="bird-sheet">
         <button id="fold-close" aria-label="Close crane" autofocus>

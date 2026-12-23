@@ -218,7 +218,7 @@ function draw(force) {
       c.flags.assessed = false;
       note(
         c,
-        `Simulated call: no squeeze back, SpO2 ${v.spo2}%, ${SED[v.sed].toLowerCase()}.`,
+        `Simulated call: SpO2 ${v.spo2}%, ${SED[v.sed].toLowerCase()}.`,
         0,
         true,
       );
@@ -287,7 +287,7 @@ function draw(force) {
         ? alarmC.ev.reviewed
           ? STAFF[alarmC.ev.who] + " checked · awaiting follow-up"
           : STAFF[alarmC.ev.who] + " is at the chair"
-        : "No squeeze back · unclaimed");
+        : "Nobody has claimed this yet");
     $("nhot").dataset.i = id;
     $("ack").hidden = owner;
     $("ack").disabled = free < 0;
@@ -584,7 +584,7 @@ $("tour").onclick = () => {
   setRun(true);
   draw(true);
   showCap(
-    "It’s 10:30. Jo is in Chair 4. The number beside each chair is a simulated oxygen reading. Every few minutes the crane squeezes, and she squeezes back.",
+    "It’s 10:30. Jo is in Chair 4. The number beside each chair is a simulated oxygen reading.",
     false,
   );
   $("cap").scrollIntoView({ block: "start" });
@@ -593,14 +593,14 @@ function advanceTour() {
   if (tour === 0 && t >= 5) {
     tour = 1;
     sel = 3;
-    showCap("Watch Chair 4. When Jo misses two squeezes, one call reaches the whole team.", false);
+    showCap("Watch Chair 4. When Jo’s oxygen drops, one call reaches the whole team.", false);
   }
   if (tour === 1 && t >= 20) {
     tour = 2;
     sel = 3;
     setRun(false);
     $("play").disabled = true;
-    showCap("Jo didn’t squeeze back. Send Maya to Chair 4. Sam and Priya stay free for anyone else.", false);
+    showCap("Jo’s oxygen has dropped. Send Maya to Chair 4. Sam and Priya stay free for anyone else.", false);
     $("ack").focus({ preventScroll: true });
     $("nhot").scrollIntoView({ block: "center" });
   }

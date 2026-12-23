@@ -86,7 +86,7 @@
                 : "Unit down · backup called"
           : cut
             ? "On its own"
-            : "Squeezed back";
+            : "Readings steady";
     });
     $("dispatch").dataset.warn = short > 0 || cut;
     $("call-title").textContent = cut
@@ -202,7 +202,7 @@
       : needsCheck
         ? "Everything is back. The call stays open until a person has checked on Jo."
         : blind
-          ? "Camera eye closed. The crane, breathing and oxygen carry on without it."
+          ? "Camera eye closed. Breathing, oxygen and the crane carry on without it."
           : "All four agree. That still isn’t a diagnosis.";
     $("verify-signal").hidden = !!urgent || !needsCheck;
   }
