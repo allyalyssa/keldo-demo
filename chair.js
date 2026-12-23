@@ -285,7 +285,7 @@ window.createChair = function createChair() {
     [
       -0.62, 0.42, 1.1, -0.93, 1.62, 0.72,
       "The part you hold",
-      "96 millimeters from beak to tail. It squeezes, waits for an answer and squeezes again. It charges in its dock. This version is hard-edged. The real one will be soft, with a rounded beak.",
+      "96 millimeters from beak to tail. It gives the same gentle squeeze every few minutes and waits for one back. It charges in its dock. This version is hard-edged. The real one will be soft, with a rounded beak.",
     ],
     [
       1.5, 0.3, 1.45, -0.94, 1.9, 0.6,

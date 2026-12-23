@@ -51,7 +51,7 @@ const real = {"hold":{"hz":8,"lead":15.799999999999997,"trace":[-75,-75,-74,-73,
     if (!run.noticed && t >= hold.notice) {
       run.noticed = true;
       if (run.mine === null)
-        say.textContent = `${Math.round(hold.notice)} seconds. The alarm just noticed the volunteer. Here, the crane would squeeze and wait for an answer.`;
+        say.textContent = `${Math.round(hold.notice)} seconds. The alarm just noticed the volunteer. If the pause went on, Keldo would call someone.`;
     }
     if (run.mine === null && t >= hold.length) {
       if (run.speed > 1) run.mine = -1;

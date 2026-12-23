@@ -100,7 +100,7 @@
     </div>`;
   const people = [
     ["Ray", "After a scope", "Ray’s colonoscopy is done and he’s telling the nurse about the sandwich he’s going to have. He nods off at “mustard.” The crane squeezes. He squeezes back and finishes the order."],
-    ["Lena", "Infusion day", "Lena grades homework through every infusion. When her pen stops moving, the crane checks in. She squeezes back. She isn’t asleep. It’s just a very long essay."],
+    ["Lena", "Infusion day", "Lena grades homework through every infusion. Her pen has stopped moving when the crane squeezes. She squeezes back. She isn’t asleep. It’s just a very long essay."],
     ["Ivy", "The night after surgery", "Ivy asked for the camera’s eye to be closed, so it’s closed. At 3 a.m. the crane and her oximeter are still keeping her company."],
     ["Theo", "Wisdom teeth", "Theo wakes up convinced the crane is a real bird. He has named it. Nobody corrects him."],
   ];
