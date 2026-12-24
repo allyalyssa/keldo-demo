@@ -73,6 +73,15 @@
 .facts.three {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+.need-text {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 28px 36px;
+  margin-top: 36px;
+}
+.need-text p {
+  margin-top: 8px;
+}
 .proof-rest {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

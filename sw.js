@@ -1,7 +1,7 @@
 // Bump the release on every change to the demo or deck. Let older tabs finish
 // with their own bundle before activating an update.
 const prefix = "keldo-shell:" + self.registration.scope + ":";
-const current = prefix + "2026-12-23.2";
+const current = prefix + "2026-12-23.3";
 const files = [
   "index.html",
   "deck.html",
