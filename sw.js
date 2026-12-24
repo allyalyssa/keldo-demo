@@ -1,7 +1,7 @@
-// Bump the release on every change to the demo or deck. Let older tabs finish
-// with their own bundle before activating an update.
+// Bump the release on every change to the demo or deck. A new release takes over
+// right away and reloads tabs still showing an older one.
 const prefix = "keldo-shell:" + self.registration.scope + ":";
-const current = prefix + "2026-12-23.3";
+const current = prefix + "2026-12-23.4";
 const files = [
   "index.html",
   "deck.html",
@@ -31,6 +31,7 @@ const files = [
   "vendor/three.min.js",
 ].map((path) => new URL(path, self.registration.scope).href);
 self.addEventListener("install", (event) => {
+  self.skipWaiting();
   event.waitUntil(
     caches
       .open(current)
@@ -41,12 +42,14 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) =>
-        Promise.all(
-          keys.filter((key) => key.startsWith(prefix) && key !== current).map((key) => caches.delete(key)),
-        ),
-      )
-      .then(() => self.clients.claim()),
+      .then(async (keys) => {
+        const old = keys.filter((key) => key.startsWith(prefix) && key !== current);
+        await Promise.all(old.map((key) => caches.delete(key)));
+        await self.clients.claim();
+        if (!old.length) return;
+        const tabs = await self.clients.matchAll({ type: "window" });
+        for (const tab of tabs) tab.navigate(tab.url).catch(() => {});
+      }),
   );
 });
 self.addEventListener("fetch", (event) => {
