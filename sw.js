@@ -1,7 +1,7 @@
 // Bump the release on every change to the demo or deck. A new release takes over
 // right away and reloads tabs still showing an older one.
 const prefix = "keldo-shell:" + self.registration.scope + ":";
-const current = prefix + "2026-12-26.1";
+const current = prefix + "2026-12-30.1";
 const files = [
   "index.html",
   "deck.html",
